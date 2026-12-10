@@ -1256,6 +1256,19 @@
     .fx-defence-frame .drone-rig {
       transition: transform .25s ease-out;
     }
+    @media (max-width: 768px) {
+      html, body { overflow-x: hidden; }
+      .nav-pill { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+      .twocol { grid-template-columns: 1fr !important; }
+      .pledge { grid-template-columns: 1fr !important; justify-items: center; text-align: center; }
+      .pledge > div:last-child { width: 100%; text-align: left; }
+      .hud-bar4 { grid-template-columns: repeat(2, 1fr) !important; }
+      #founder img { width: min(260px, 100%) !important; height: auto !important; aspect-ratio: 1 / 1; }
+    }
+    @media (max-width: 480px) {
+      .hud-bar4 { grid-template-columns: 1fr !important; }
+      .hero-hud { grid-template-columns: repeat(2, 1fr) !important; }
+    }
   </style>
 </head>
 
@@ -1628,7 +1641,7 @@
             <img src="salem-al-shamsi.jpg" alt="Salem Al Shamsi, Founder &amp; Chairman"
               style="width:300px;height:300px;object-fit:cover;border-radius:16px;border:1px solid rgba(158,231,255,.35);box-shadow:0 0 36px rgba(158,231,255,.16);flex:none">
             <div style="flex:1;min-width:260px;display:flex;flex-direction:column;gap:18px">
-              <blockquote class="quote" style="margin-top:0">&ldquo;Humanity is at risk. Under the vision of the President of the UAE, we are building this as a gift to the world. Thirty percent of all profits will go to charity.&rdquo;</blockquote>
+              <blockquote class="quote" style="margin-top:0">&ldquo;Humanity is at risk. We are building this as a gift to the world.&rdquo;</blockquote>
               <div style="padding-left:20px;border-left:2px solid var(--cyan)">
                 <div style="font-size:24px;font-weight:600;color:#fff;letter-spacing:-.01em;line-height:1.2">Salem Al Shamsi</div>
                 <div class="mono" style="font-size:13px;letter-spacing:.14em;color:var(--cyan);text-transform:uppercase;margin-top:6px">Founder &amp; Chairman</div>
@@ -1662,16 +1675,7 @@
             </div>
             <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px">
               <div class="stat" style="display:flex;flex-direction:column;gap:6px">
-                <span class="mono" style="font-size:10px;letter-spacing:.14em;color:var(--cyan)">01 //
-                  PHILANTHROPY</span>
-                <b style="font-size:28px;color:#fff;line-height:1.1">30%</b>
-                <span style="font-size:13px;color:var(--muted)">All profits dedicated to global charity</span>
-                <div
-                  style="height:2px;background:linear-gradient(90deg,var(--cyan),transparent);margin-top:auto;opacity:.7">
-                </div>
-              </div>
-              <div class="stat" style="display:flex;flex-direction:column;gap:6px">
-                <span class="mono" style="font-size:10px;letter-spacing:.14em;color:var(--cyan)">02 // PATENTS</span>
+                <span class="mono" style="font-size:10px;letter-spacing:.14em;color:var(--cyan)">01 // PATENTS</span>
                 <b style="font-size:28px;color:#fff;line-height:1.1;white-space:nowrap"><span
                     data-count="9">0</span>+</b>
                 <span style="font-size:13px;color:var(--muted)">Registered AI, space &amp; defence patents</span>
@@ -1680,7 +1684,7 @@
                 </div>
               </div>
               <div class="stat" style="display:flex;flex-direction:column;gap:6px">
-                <span class="mono" style="font-size:10px;letter-spacing:.14em;color:var(--cyan)">03 // MISSION</span>
+                <span class="mono" style="font-size:10px;letter-spacing:.14em;color:var(--cyan)">02 // MISSION</span>
                 <b style="font-size:28px;color:#fff;line-height:1.1">UAE</b>
                 <span style="font-size:13px;color:var(--muted)">Built in Abu Dhabi as a gift to humanity</span>
                 <div
