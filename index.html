@@ -1258,7 +1258,10 @@
     }
     @media (max-width: 768px) {
       html, body { overflow-x: hidden; }
-      .nav-pill { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+      .nav { flex-wrap: wrap; gap: 10px; }
+      .nav-pill { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; scroll-snap-type: x proximity; padding: 4px; }
+      .nav-pill::-webkit-scrollbar { display: none; }
+      .nav-pill a { padding: 7px 11px; font-size: 12px; scroll-snap-align: start; }
       .twocol { grid-template-columns: 1fr !important; }
       .pledge { grid-template-columns: 1fr !important; justify-items: center; text-align: center; }
       .pledge > div:last-child { width: 100%; text-align: left; }
