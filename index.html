@@ -1260,12 +1260,13 @@
 </head>
 
 <body>
+  <canvas id="bgLines" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;z-index:5;pointer-events:none;opacity:.25"></canvas>
   <div id="ambient" aria-hidden="true"></div>
   <div id="progress" aria-hidden="true"></div>
 
   <main>
     <!-- 1. HERO -->
-    <section class="hero" id="top">
+    <section class="hero" id="top" style="z-index:10">
       <canvas id="heroStars" aria-hidden="true"></canvas>
       <video class="hero-video" autoplay muted loop playsinline aria-hidden="true">
         <source src="rocket-launch.mp4" type="video/mp4">
@@ -2616,6 +2617,49 @@
         el.addEventListener('click', () => setPillar(i));
       });
       setPillar(2);
+    })();
+  </script>
+  <script>
+    (() => {
+      const c = document.getElementById('bgLines');
+      if (!c) return;
+      const x = c.getContext('2d');
+      let w = 0, h = 0;
+      const lines = Array.from({ length: 22 }, () => ({
+        x: Math.random() * innerWidth,
+        y: Math.random() * innerHeight,
+        vx: (Math.random() - 0.5) * 1.6,
+        vy: (Math.random() - 0.5) * 1.6,
+        len: 60 + Math.random() * 140,
+        a: 0.35 + Math.random() * 0.45
+      }));
+      const resize = () => { w = c.width = innerWidth; h = c.height = innerHeight; };
+      resize();
+      addEventListener('resize', resize);
+      const hero = document.getElementById('top');
+      const draw = () => {
+        x.clearRect(0, 0, w, h);
+        for (const l of lines) {
+          l.x += l.vx; l.y += l.vy;
+          if (l.x < -200) l.x = w + 200; if (l.x > w + 200) l.x = -200;
+          if (l.y < -200) l.y = h + 200; if (l.y > h + 200) l.y = -200;
+          const mag = Math.hypot(l.vx, l.vy) || 1;
+          const tx = l.x - (l.vx / mag) * l.len;
+          const ty = l.y - (l.vy / mag) * l.len;
+          const g = x.createLinearGradient(tx, ty, l.x, l.y);
+          g.addColorStop(0, 'rgba(158,231,255,0)');
+          g.addColorStop(1, `rgba(158,231,255,${l.a})`);
+          x.strokeStyle = g;
+          x.lineWidth = 1;
+          x.beginPath(); x.moveTo(tx, ty); x.lineTo(l.x, l.y); x.stroke();
+        }
+        if (hero) {
+          const hb = hero.getBoundingClientRect().bottom;
+          if (hb > 0) x.clearRect(0, 0, w, hb);
+        }
+        requestAnimationFrame(draw);
+      };
+      requestAnimationFrame(draw);
     })();
   </script>
 </body>
