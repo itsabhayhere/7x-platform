@@ -620,7 +620,13 @@ a {
   grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 10px;
 }
-@media (max-width: 720px) { .fx-paths { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+@media (max-width: 720px) {
+  .fx-paths {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 .fx-path {
   display: flex;
   flex-direction: column;
@@ -631,8 +637,18 @@ a {
   border: 1px solid var(--line);
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
-.fx-path b { font-size: 11px; color: var(--blue-line); letter-spacing: 0.1em; }
-.fx-path i { font-style: normal; font-size: 12px; color: var(--ink); }
+
+.fx-path b {
+  font-size: 11px;
+  color: var(--blue-line);
+  letter-spacing: 0.1em;
+}
+
+.fx-path i {
+  font-style: normal;
+  font-size: 12px;
+  color: var(--ink);
+}
 
 /* Defence: Tactical Scanline Sweep */
 .fx-defence-frame .fx-scan {
@@ -643,9 +659,15 @@ a {
   pointer-events: none;
   animation: fxScan 4.5s ease-in-out infinite;
 }
+
 @keyframes fxScan {
-  0% { transform: translateX(-100%); }
-  100% { transform: translateX(460%); }
+  0% {
+    transform: translateX(-100%);
+  }
+
+  100% {
+    transform: translateX(460%);
+  }
 }
 
 /* Founder: Humanity Pledge & Patents */
@@ -654,13 +676,20 @@ a {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
 }
-@media (max-width: 640px) { .fx-pledge { grid-template-columns: 1fr; } }
+
+@media (max-width: 640px) {
+  .fx-pledge {
+    grid-template-columns: 1fr;
+  }
+}
+
 .fx-pledge-stat {
   padding: 18px;
   border-radius: 10px;
   background: var(--pill);
   border: 1px solid var(--line);
 }
+
 .fx-pledge-stat b {
   display: block;
   font-size: 28px;
@@ -668,7 +697,76 @@ a {
   color: var(--blue-line);
   margin-bottom: 4px;
 }
+
 .fx-pledge-stat span {
   font-size: 13px;
   color: var(--body);
+}
+
+/* ---------- Sci-Fi HUD Enhancements ---------- */
+.fx-frame {
+  transition: border-color .35s var(--ease), box-shadow .35s var(--ease), transform .35s var(--ease);
+}
+
+.fx-frame:hover {
+  border-color: rgba(var(--cyan-rgb), .38);
+  box-shadow: 0 0 32px rgba(var(--cyan-rgb), .08), inset 0 0 24px rgba(var(--cyan-rgb), .03);
+}
+
+.hud-cell {
+  transition: background .3s var(--ease), border-color .3s var(--ease);
+  position: relative;
+}
+
+.hud-cell:hover {
+  background: rgba(var(--cyan-rgb), .05);
+}
+
+.hud-cell:hover .hud-val {
+  color: var(--cyan);
+  text-shadow: 0 0 12px rgba(var(--cyan-rgb), .45);
+}
+
+.pledge .stat {
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, .02);
+  transition: border-color .3s var(--ease), background .3s var(--ease), transform .3s var(--ease);
+}
+
+.pledge .stat:hover {
+  border-color: rgba(var(--cyan-rgb), .4);
+  background: rgba(var(--cyan-rgb), .05);
+  transform: translateY(-2px);
+}
+
+.fx-meter i {
+  box-shadow: 0 0 10px rgba(var(--cyan-rgb), .65);
+}
+
+/* ---------- Drone Hover Flight (Enhanced) ---------- */
+.fx-defence-frame .drone-rig {
+  transform-origin: 160px 110px;
+  transition: transform .45s var(--ease);
+}
+
+.fx-defence-frame:hover .drone-rig {
+  animation: dronePatrol 2s ease-in-out infinite;
+}
+
+@keyframes dronePatrol {
+
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0deg) scale(1.05);
+  }
+
+  25% {
+    transform: translate(18px, -16px) rotate(6deg) scale(1.08);
+  }
+
+  75% {
+    transform: translate(-18px, -10px) rotate(-6deg) scale(1.08);
+  }
 }
