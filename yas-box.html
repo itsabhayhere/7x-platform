@@ -78,6 +78,13 @@
     #len { accent-color:#9ee7ff; width:min(260px,60vw); }
     @media (max-width:700px) { #world .wp text, #world .site text { display:none; } .lane { grid-template-columns:repeat(6,1fr); } }
     @media (prefers-reduced-motion:reduce) { #world .beam { animation:none; } #world .pk { display:none; } }
+    @media (max-width: 768px) {
+      html, body { overflow-x: hidden; }
+      .wrap { padding: 20px 16px 56px !important; }
+      .twocol, .caps { grid-template-columns: 1fr !important; }
+      .fx-hud-bar { flex-wrap: wrap; gap: 6px; font-size: 10px !important; }
+      svg, canvas { max-width: 100%; height: auto; }
+    }
   </style>
 </head>
 <body>

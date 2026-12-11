@@ -27,6 +27,13 @@
     .cap b { display:block; font-size:16px; color:#fff; margin-bottom:6px; }
     .cap span { font:500 12px var(--mono); color:var(--cyan); }
     .fx-frame{position:relative;box-shadow:0 0 28px rgba(158,231,255,.06);transition:border-color .3s,box-shadow .3s}.fx-frame:hover{border-color:rgba(158,231,255,.38);box-shadow:0 0 36px rgba(158,231,255,.12)}.fx-hud-bar::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 8px var(--cyan);margin-right:8px;display:inline-block}
+    @media (max-width: 768px) {
+      html, body { overflow-x: hidden; }
+      .wrap { padding: 20px 16px 56px !important; }
+      .twocol, .caps { grid-template-columns: 1fr !important; }
+      .fx-hud-bar { flex-wrap: wrap; gap: 6px; font-size: 10px !important; }
+      svg, canvas { max-width: 100%; height: auto; }
+    }
   </style>
 </head>
 <body>

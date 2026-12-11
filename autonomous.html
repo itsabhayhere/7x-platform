@@ -118,6 +118,13 @@
     #ops #queue rect { fill:#ffd37a; }
     #pkt { fill:#fff; filter:drop-shadow(0 0 8px #9ee7ff); }
     @media (max-width:700px) { #ops text { display:none; } }
+    @media (max-width: 768px) {
+      html, body { overflow-x: hidden; }
+      .wrap { padding: 20px 16px 56px !important; }
+      .twocol, .caps { grid-template-columns: 1fr !important; }
+      .fx-hud-bar { flex-wrap: wrap; gap: 6px; font-size: 10px !important; }
+      svg, canvas { max-width: 100%; height: auto; }
+    }
   </style>
 </head>
 <body>
