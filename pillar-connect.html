@@ -27,6 +27,95 @@
     .cap b { display:block; font-size:16px; color:#fff; margin-bottom:6px; }
     .cap span { font:500 12px var(--mono); color:var(--cyan); }
     .fx-frame{position:relative;box-shadow:0 0 28px rgba(158,231,255,.06);transition:border-color .3s,box-shadow .3s}.fx-frame:hover{border-color:rgba(158,231,255,.38);box-shadow:0 0 36px rgba(158,231,255,.12)}.fx-hud-bar::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 8px var(--cyan);margin-right:8px;display:inline-block}
+    /* ===== INTERLINK DIAGRAM ===== */
+    :root { --gold:#ffd37a; --gold-rgb:255,211,122; }
+    .il { display:grid; gap:14px; }
+    .il-title { text-align:center; padding:6px 0 4px; }
+    .il-title h2 { font-size:clamp(26px,4vw,40px); font-weight:600; letter-spacing:-.02em; }
+    .il-title h2 em { font-style:normal; color:var(--gold); }
+    .il-title p { color:var(--muted); font-size:14px; margin-top:2px; }
+    .il-main { display:grid; grid-template-columns:230px 1fr 230px; gap:14px; align-items:start; }
+    .il-col { display:grid; gap:12px; }
+    .il-box { border:1px solid rgba(var(--cyan-rgb),.22); border-radius:10px; background:rgba(255,255,255,.025); padding:14px 16px; }
+    .il-box h3 { font:600 15px var(--sans); color:var(--gold); margin-bottom:8px; display:flex; align-items:center; gap:8px; }
+    .il-box h3 i { font-style:normal; color:var(--cyan); font-size:15px; }
+    .il-box p, .il-box li { font-size:12.5px; line-height:1.45; color:#d8dee6; }
+    .il-box ul { gap:6px; }
+    .il-box li { padding-left:18px; }
+    .il-box li::before { content:'✓'; color:#6fe3a0; font-size:12px; }
+    .il-box li b { color:#fff; font-weight:600; }
+    .il-box li.warn::before { content:'!'; color:var(--gold); font-weight:700; }
+    .il-center { display:grid; grid-template-columns:1fr 150px 1fr; gap:10px; align-items:center; }
+    .il-list { display:grid; gap:6px; }
+    .il-list .hd { font:600 13px var(--sans); color:#fff; padding:0 4px 2px; }
+    .il-list .hd small { display:block; font:400 10.5px var(--sans); color:var(--muted); }
+    .il-item { border:1px solid rgba(var(--cyan-rgb),.22); border-radius:8px; padding:7px 10px; background:rgba(158,231,255,.04); font-size:12px; line-height:1.3; }
+    .il-item b { display:block; font-size:12.5px; color:#fff; }
+    .il-item span { color:var(--muted); font-size:10.5px; }
+    .il-orb { aspect-ratio:1; border-radius:50%; display:grid; place-items:center; text-align:center; padding:10px;
+      background:radial-gradient(circle at 50% 40%, rgba(var(--gold-rgb),.28), rgba(var(--cyan-rgb),.10) 55%, rgba(0,0,0,.6) 75%);
+      border:2px solid rgba(var(--gold-rgb),.7); box-shadow:0 0 40px rgba(var(--gold-rgb),.35), inset 0 0 30px rgba(var(--gold-rgb),.18); animation:ilPulse 3.2s ease-in-out infinite; }
+    .il-orb b { display:block; font:700 17px var(--sans); letter-spacing:.06em; color:#fff; }
+    .il-orb span { font-size:10.5px; color:#d8dee6; line-height:1.25; display:block; }
+    .il-orb .lg { font-size:26px; color:var(--gold); line-height:1; margin-bottom:4px; }
+    @keyframes ilPulse { 50% { box-shadow:0 0 58px rgba(var(--gold-rgb),.55), inset 0 0 36px rgba(var(--gold-rgb),.26); } }
+    .il-flow-wrap { border:1px solid rgba(var(--gold-rgb),.3); border-radius:10px; padding:14px 16px; background:rgba(var(--gold-rgb),.025); }
+    .il-flow-wrap h3 { text-align:center; font:600 17px var(--sans); margin-bottom:12px; }
+    .il-flow-wrap h3 em { font-style:normal; color:var(--gold); }
+    .il-flow { display:grid; grid-template-columns:repeat(10,1fr); gap:8px; }
+    .il-step { border:1px solid rgba(var(--gold-rgb),.35); border-radius:8px; padding:10px 6px; text-align:center; position:relative; background:rgba(255,255,255,.02); }
+    .il-step .n { font:600 10px var(--mono); color:var(--gold); }
+    .il-step .ic { font-size:20px; line-height:1.3; }
+    .il-step b { display:block; font:700 10.5px var(--sans); letter-spacing:.03em; color:#fff; }
+    .il-step span { display:block; font-size:10px; color:var(--muted); line-height:1.25; margin-top:2px; }
+    .il-step:not(:last-child)::after { content:'›'; position:absolute; right:-7px; top:50%; transform:translateY(-50%); color:var(--gold); font-size:14px; z-index:2; }
+    .il-bottom { display:grid; grid-template-columns:1.1fr 1.6fr 1fr; gap:14px; align-items:stretch; }
+    .il-layers { display:grid; gap:6px; }
+    .il-layer { padding:7px 12px; border-radius:6px; border:1px solid rgba(var(--cyan-rgb),.25); font-size:11.5px; color:#d8dee6; line-height:1.3; }
+    .il-layer b { display:block; font:700 11.5px var(--mono); letter-spacing:.08em; color:#fff; }
+    .il-layer:nth-child(1){background:linear-gradient(90deg,rgba(130,120,255,.30),transparent)}
+    .il-layer:nth-child(2){background:linear-gradient(90deg,rgba(100,150,255,.30),transparent)}
+    .il-layer:nth-child(3){background:linear-gradient(90deg,rgba(80,190,255,.28),transparent)}
+    .il-layer:nth-child(4){background:linear-gradient(90deg,rgba(var(--gold-rgb),.20),transparent)}
+    .il-layer:nth-child(5){background:linear-gradient(90deg,rgba(var(--gold-rgb),.28),transparent)}
+    .il-layer:nth-child(6){background:linear-gradient(90deg,rgba(var(--gold-rgb),.36),transparent)}
+    .il-markets { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+    .il-mk { border:1px solid rgba(var(--gold-rgb),.3); border-radius:8px; padding:10px 8px; text-align:center; background:rgba(255,255,255,.02); }
+    .il-mk .ic { font-size:20px; }
+    .il-mk b { display:block; font-size:13px; color:#fff; }
+    .il-mk span { font-size:10.5px; color:var(--muted); line-height:1.3; display:block; margin-top:3px; }
+    .il-tag { text-align:center; padding:14px 10px 4px; border-top:1px solid var(--line); }
+    .il-tag b { display:block; font:600 clamp(16px,2.4vw,22px) var(--mono); letter-spacing:.3em; color:var(--gold); }
+    .il-tag span { font-size:14px; color:#d8dee6; }
+    .il { position:relative; }
+    .il > * { position:relative; z-index:1; }
+    .il > svg.il-lines { position:absolute; inset:0; width:100%; height:100%; z-index:0; pointer-events:none; overflow:visible; }
+    .il-lines path { fill:none; stroke-linecap:round; }
+    .il-lines .ln { stroke:rgba(158,231,255,.38); stroke-width:1.2; }
+    .il-lines .ln.g { stroke:rgba(255,211,122,.55); }
+    .il-lines .fl { stroke:#9ee7ff; stroke-width:1.8; stroke-dasharray:3 16; animation:ilDash 1.6s linear infinite; filter:drop-shadow(0 0 3px #9ee7ff); }
+    .il-lines .fl.g { stroke:#ffd37a; filter:drop-shadow(0 0 3px #ffd37a); }
+    .il-lines .fl.rev { animation-direction:reverse; }
+    .il-lines circle { fill:#9ee7ff; filter:drop-shadow(0 0 4px #9ee7ff); }
+    .il-lines circle.g { fill:#ffd37a; filter:drop-shadow(0 0 4px #ffd37a); }
+    @keyframes ilDash { to { stroke-dashoffset:-19; } }
+    @media (max-width: 768px) { .il > svg.il-lines { display:none; } }
+    @media (prefers-reduced-motion: reduce) { .il-lines .fl, .il-orb { animation:none; } }
+    @media (max-width: 980px) {
+      .il-main { grid-template-columns:1fr 1fr; }
+      .il-main .il-center { grid-column:1 / -1; order:-1; }
+      .il-bottom { grid-template-columns:1fr; }
+      .il-flow { grid-template-columns:repeat(5,1fr); }
+      .il-step:nth-child(5)::after { display:none; }
+    }
+    @media (max-width: 768px) {
+      .il-main { grid-template-columns:1fr !important; }
+      .il-center { grid-template-columns:1fr !important; }
+      .il-orb { width:170px; margin:0 auto; order:-1; }
+      .il-flow { grid-template-columns:repeat(2,1fr) !important; }
+      .il-step::after { display:none !important; }
+      .il-markets { grid-template-columns:repeat(2,1fr) !important; }
+    }
     @media (max-width: 768px) {
       html, body { overflow-x: hidden; }
       .wrap { padding: 20px 16px 56px !important; }
@@ -90,6 +179,177 @@
       <div class="fx-hud-bar"><span>LIVE ADAPTER PROBE &amp; LATENCY GRAPH</span><span>ERP CONNECTOR · 1.4 MS</span></div>
       <div class="fx-body" style="padding:16px 20px">
         <canvas id="connGraph" style="width:100%;height:150px;display:block"></canvas>
+      </div>
+    </div>
+
+    <div class="fx-frame" style="margin-top:20px">
+      <div class="fx-hud-bar"><span>INTERLINK · UNIVERSAL INTELLIGENT CONNECTOR</span><span>ARCHITECTURE DIAGRAM</span></div>
+      <div class="fx-body il" id="il">
+
+        <div class="il-title">
+          <h2>UturnU <em>INTERLINK</em></h2>
+          <p style="font-size:18px;color:#fff;margin-top:2px">Hands-Free Intelligent Connectivity Software</p>
+          <p>The Universal Connection Fabric for AI, Software, Systems and Physical Devices</p>
+        </div>
+
+        <div class="il-main">
+          <!-- LEFT COLUMN -->
+          <div class="il-col">
+            <div class="il-box">
+              <h3><i>◈</i>What It Is</h3>
+              <p>A hands-free, intelligent software layer that discovers, understands, connects and operates with any supported system, platform, service or physical device — through one controlled core.</p>
+            </div>
+            <div class="il-box">
+              <h3><i>◎</i>The Core Idea</h3>
+              <ul>
+                <li>One core, many connectors</li>
+                <li>Connects to AI, software, enterprise systems, legacy platforms and physical devices</li>
+                <li>Automatically adapts to different interfaces</li>
+                <li>Operates, monitors and keeps connections working</li>
+                <li>Achieves the outcome without rebuilding UturnU for every provider or system</li>
+              </ul>
+            </div>
+            <div class="il-box">
+              <h3><i>⚙</i>Key Capabilities</h3>
+              <ul>
+                <li><b>Discover</b> – Find and identify available interfaces</li>
+                <li><b>Understand</b> – Read the interface, methods and data</li>
+                <li><b>Map</b> – Align inputs, outputs and data needed</li>
+                <li><b>Compose</b> – Select and prepare the right connection path</li>
+                <li><b>Configure</b> – Establish the secure, bound connector</li>
+                <li><b>Test</b> – Validate the interface and expected behavior</li>
+                <li><b>Operate</b> – Run transactions and workflows reliably</li>
+                <li><b>Observe</b> – Continuously monitor performance and health</li>
+                <li><b>Detect Drift</b> – Spot changes (e.g., API/version changes)</li>
+                <li><b>Recompose</b> – Adapt and re-establish the connection</li>
+                <li><b>Revalidate</b> – Prove it works and keep it in service</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- CENTER -->
+          <div class="il-center">
+            <div class="il-list">
+              <div class="hd">Connects To<small>(All Major Interface Types)</small></div>
+              <div class="il-item"><b>AI &amp; Models</b><span>(LLM / AI APIs)</span></div>
+              <div class="il-item"><b>MCP</b><span>(Model Context Protocol)</span></div>
+              <div class="il-item"><b>A2A</b><span>(Agent-to-Agent)</span></div>
+              <div class="il-item"><b>APIs</b><span>(REST / GraphQL / SOAP)</span></div>
+              <div class="il-item"><b>Events &amp; Webhooks</b><span>(Real-time integration)</span></div>
+              <div class="il-item"><b>SDKs &amp; Native Adapters</b><span>(Application / platform connectors)</span></div>
+              <div class="il-item"><b>Databases</b><span>(SQL / NoSQL / Data platforms)</span></div>
+              <div class="il-item"><b>Enterprise Systems</b><span>(ERP, CRM, HCM, Finance, SCM)</span></div>
+            </div>
+            <div class="il-orb">
+              <div>
+                <div class="lg">◈</div>
+                <b>INTERLINK<sup style="font-size:8px">®</sup></b>
+                <span>Universal Intelligent Connector</span>
+              </div>
+            </div>
+            <div class="il-list">
+              <div class="hd">Connects To<small>(Additional Interface Types)</small></div>
+              <div class="il-item"><b>SaaS Platforms</b><span>(Commercial cloud services)</span></div>
+              <div class="il-item"><b>Cloud &amp; Infrastructure</b><span>(AWS, Azure, GCP, private cloud)</span></div>
+              <div class="il-item"><b>Legacy Systems</b><span>(Older / non-standard systems)</span></div>
+              <div class="il-item"><b>Browser / UI Automation</b><span>(Controlled, compliant automation)</span></div>
+              <div class="il-item"><b>File &amp; EDI</b><span>(File exchange, B2B, EDI formats)</span></div>
+              <div class="il-item"><b>Edge &amp; Industrial</b><span>(OT / IoT / SCADA / industrial interfaces)</span></div>
+              <div class="il-item"><b>Robotics &amp; Physical Devices</b><span>(Robots, machines, site devices)</span></div>
+              <div class="il-item"><b>Payments &amp; Financial Systems</b><span>(Banking, payments, trading, custody)</span></div>
+            </div>
+          </div>
+
+          <!-- RIGHT COLUMN -->
+          <div class="il-col">
+            <div class="il-box">
+              <h3><i>▲</i>Why It Matters</h3>
+              <ul>
+                <li>Connect once, use widely</li>
+                <li>Reduces integration time and cost</li>
+                <li>Works across modern and legacy systems</li>
+                <li>Keeps connections healthy and current</li>
+                <li>Enables AI to operate in the real world (software, business and physical)</li>
+                <li>Builds a scalable, enterprise-grade integration foundation</li>
+              </ul>
+            </div>
+            <div class="il-box">
+              <h3><i>★</i>Proven Status</h3>
+              <ul>
+                <li>Universal connector architecture</li>
+                <li>Multiple heterogeneous interface classes tested</li>
+                <li>16/16 automated acceptance tests</li>
+                <li>Provider-neutral / connector-agnostic design</li>
+                <li>Automatic mapping &amp; recomposition concept</li>
+                <li class="warn">Every connector on Earth proven: <b>NO</b> (designed for broad interoperability, with ongoing expansion and real-world validation)</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- HOW IT WORKS -->
+        <div class="il-flow-wrap">
+          <h3>How It Works – <em>The End-to-End Flow</em> (Hands-Free)</h3>
+          <div class="il-flow">
+            <div class="il-step"><div class="n">01</div><div class="ic">⌕</div><b>DISCOVER</b><span>Find the interface</span></div>
+            <div class="il-step"><div class="n">02</div><div class="ic">◐</div><b>UNDERSTAND</b><span>Read and interpret</span></div>
+            <div class="il-step"><div class="n">03</div><div class="ic">⁂</div><b>MAP</b><span>Align data and methods</span></div>
+            <div class="il-step"><div class="n">04</div><div class="ic">◈</div><b>COMPOSE</b><span>Choose the right connection</span></div>
+            <div class="il-step"><div class="n">05</div><div class="ic">⚙</div><b>CONFIGURE</b><span>Establish secure link</span></div>
+            <div class="il-step"><div class="n">06</div><div class="ic">✓</div><b>TEST</b><span>Validate behavior</span></div>
+            <div class="il-step"><div class="n">07</div><div class="ic">▶</div><b>OPERATE</b><span>Run the outcome</span></div>
+            <div class="il-step"><div class="n">08</div><div class="ic">▮▮</div><b>OBSERVE</b><span>Monitor in real time</span></div>
+            <div class="il-step"><div class="n">09</div><div class="ic">⚠</div><b>DETECT DRIFT</b><span>Spot changes</span></div>
+            <div class="il-step"><div class="n">10</div><div class="ic">↻</div><b>RECOMPOSE</b><span>Adapt automatically</span></div>
+          </div>
+          <div style="display:flex;justify-content:center;margin-top:10px">
+            <div class="il-step" style="max-width:220px;width:100%"><div class="n">11</div><div class="ic">⛨</div><b>REVALIDATE</b><span>Prove and keep in service</span></div>
+          </div>
+        </div>
+
+        <!-- BOTTOM ROW -->
+        <div class="il-bottom">
+          <div class="il-box">
+            <h3 style="justify-content:center">Complete Operating Model in UturnU</h3>
+            <div class="il-layers">
+              <div class="il-layer"><b>SCOUT</b>Finds the right services, systems and providers</div>
+              <div class="il-layer"><b>INTERLINK</b>Understands and connects through the right interface</div>
+              <div class="il-layer"><b>AUTO</b>Decides how it fits the outcome and orchestrates it</div>
+              <div class="il-layer"><b>MULTI-SWARM</b>Coordinates specialized execution across domains</div>
+              <div class="il-layer"><b>CYBER SHADOW</b>Continuously watches security, identity, data and operations</div>
+              <div class="il-layer"><b>EVIDENCE &amp; ASSURANCE</b>Captures proof and verifies the final outcome</div>
+            </div>
+          </div>
+
+          <div class="il-box">
+            <h3 style="justify-content:center">Works Across Every UturnU Market</h3>
+            <div class="il-markets">
+              <div class="il-mk"><div class="ic">☺</div><b>Life</b><span>Travel, Home, Property, Mobility, Education, Lifestyle</span></div>
+              <div class="il-mk"><div class="ic">◍</div><b>Money</b><span>Banking, Payments, Insurance, Finance, Markets</span></div>
+              <div class="il-mk"><div class="ic">▤</div><b>Business</b><span>Company Setup, Hiring, Payroll, CX, Legal, Procurement, Operations</span></div>
+              <div class="il-mk"><div class="ic">▣</div><b>Technology</b><span>AI, Models, Agents, Compute, Cloud, Data, APIs, Cybersecurity</span></div>
+              <div class="il-mk"><div class="ic">⚒</div><b>Industry</b><span>Logistics, Manufacturing, Robotics, Construction, Energy</span></div>
+              <div class="il-mk"><div class="ic">◆</div><b>High-Value / Physical</b><span>Precious Metals, Custody, Specialist Logistics, Regulated Execution</span></div>
+            </div>
+          </div>
+
+          <div class="il-box">
+            <h3><i>◎</i>Key Principles</h3>
+            <ul>
+              <li>One Core + Many Connectors</li>
+              <li>Heterogeneous Outcomes (any domain)</li>
+              <li>Zero Core Forks (no need to rebuild UturnU)</li>
+              <li>Secure, Controlled and Observable</li>
+              <li>Outcome-Focused, Not Just Connectivity</li>
+              <li>Designed to Scale Globally</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="il-tag">
+          <b>INTERLINK</b>
+          <span>The Hands-Free Intelligent Connector That Turns UturnU Into a Truly Universal Outcome Platform.</span>
+        </div>
       </div>
     </div>
 
@@ -189,6 +449,113 @@
         };
         requestAnimationFrame(bDraw);
       }
+    })();
+  </script>
+  <script>
+    (() => {
+      const root = document.getElementById('il');
+      if (!root) return;
+      const NS = 'http://www.w3.org/2000/svg';
+      let svg = null;
+      const add = (tag, attrs, cls) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (cls) e.setAttribute('class', cls); svg.appendChild(e); return e; };
+      const R = () => root.getBoundingClientRect();
+      const box = (el) => { const r = el.getBoundingClientRect(), o = R(); return { l:r.left-o.left, r:r.right-o.left, t:r.top-o.top, b:r.bottom-o.top, cx:(r.left+r.right)/2-o.left, cy:(r.top+r.bottom)/2-o.top, w:r.width, h:r.height }; };
+      const link = (d, g, rev) => { add('path', { d }, 'ln' + (g ? ' g' : '')); add('path', { d }, 'fl' + (g ? ' g' : '') + (rev ? ' rev' : '')); };
+      const dot = (x, y, g) => add('circle', { cx:x, cy:y, r:2.6 }, g ? 'g' : '');
+
+      const draw = () => {
+        if (svg) svg.remove();
+        svg = document.createElementNS(NS, 'svg');
+        svg.setAttribute('class', 'il-lines');
+        root.insertBefore(svg, root.firstChild);
+        if (innerWidth <= 768) return;
+        const orbEl = root.querySelector('.il-orb');
+        const o = box(orbEl), rad = o.w / 2;
+        const stacked = innerWidth <= 980;
+
+        // 1. every interface item -> orb
+        if (!stacked) {
+          root.querySelectorAll('.il-center .il-list').forEach((list, li) => {
+            const left = li === 0;
+            list.querySelectorAll('.il-item').forEach(it => {
+              const b = box(it);
+              const sx = left ? b.r : b.l, sy = b.cy;
+              let vx = sx - o.cx, vy = sy - o.cy; const len = Math.hypot(vx, vy); vx /= len; vy /= len;
+              const ex = o.cx + vx * rad, ey = o.cy + vy * rad;
+              const c1x = sx + (left ? 1 : -1) * Math.abs(ex - sx) * .55, c1y = sy;
+              const c2x = o.cx + vx * (rad + 55), c2y = o.cy + vy * (rad + 55);
+              link(`M${sx},${sy} C${c1x},${c1y} ${c2x},${c2y} ${ex},${ey}`, false, !left);
+              dot(sx, sy); dot(ex, ey, true);
+            });
+          });
+        }
+
+        // 2. side columns -> centre block
+        const cols = root.querySelectorAll('.il-main > .il-col');
+        const ctr = box(root.querySelector('.il-center'));
+        if (!stacked && cols.length === 2) {
+          cols.forEach((col, i) => {
+            col.querySelectorAll('.il-box').forEach(bx => {
+              const b = box(bx), left = i === 0;
+              const sx = left ? b.r : b.l, ex = left ? ctr.l : ctr.r, y = b.cy;
+              const mx = (sx + ex) / 2;
+              link(`M${sx},${y} C${mx},${y} ${mx},${y} ${ex},${y}`, true, !left);
+              dot(sx, y, true);
+            });
+          });
+        }
+
+        // 3. orb -> flow -> bottom boxes
+        const flow = box(root.querySelector('.il-flow-wrap'));
+        link(`M${o.cx},${o.b} L${o.cx},${flow.t}`, true);
+        dot(o.cx, o.b, true); dot(o.cx, flow.t, true);
+        const bottoms = [...root.querySelectorAll('.il-bottom > .il-box')];
+        if (!stacked) {
+          bottoms.forEach(bx => {
+            const b = box(bx), sy = flow.b, ey = b.t, my = (sy + ey) / 2;
+            link(`M${o.cx},${sy} C${o.cx},${my} ${b.cx},${my} ${b.cx},${ey}`, true);
+            dot(b.cx, ey, true);
+          });
+          // 4. bottom boxes linked sideways
+          for (let i = 0; i < bottoms.length - 1; i++) {
+            const a = box(bottoms[i]), c = box(bottoms[i + 1]), y = a.cy;
+            link(`M${a.r},${y} L${c.l},${y}`, false);
+          }
+        }
+
+        // 5. flow rail through the steps
+        const steps = [...root.querySelectorAll('.il-flow .il-step')];
+        for (let i = 0; i < steps.length - 1; i++) {
+          const a = box(steps[i]), c = box(steps[i + 1]);
+          if (c.t > a.b - 4) { // wrapped to next row
+            const my = (a.b + c.t) / 2;
+            link(`M${a.cx},${a.b} C${a.cx},${my} ${c.cx},${my} ${c.cx},${c.t}`, true);
+          } else {
+            link(`M${a.r},${a.cy} L${c.l},${c.cy}`, true);
+          }
+        }
+        const last = steps[steps.length - 1], fin = root.querySelector('.il-flow-wrap > div:last-child .il-step');
+        if (last && fin) {
+          const a = box(last), c = box(fin), my = (a.b + c.t) / 2;
+          link(`M${a.cx},${a.b} C${a.cx},${my} ${c.cx},${my} ${c.cx},${c.t}`, true);
+          // close the loop: revalidate -> discover
+          const first = box(steps[0]);
+          link(`M${c.l},${c.cy} C${first.cx - 40},${c.cy} ${first.cx - 40},${first.b + 24} ${first.cx},${first.b}`, true, true);
+        }
+
+        // 6. operating-model layers chained
+        const layers = [...root.querySelectorAll('.il-layer')];
+        for (let i = 0; i < layers.length - 1; i++) {
+          const a = box(layers[i]), c = box(layers[i + 1]), x = a.l + 18;
+          link(`M${x},${a.b} L${x},${c.t}`, true);
+        }
+      };
+      let raf;
+      const sched = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(draw); };
+      addEventListener('resize', sched);
+      addEventListener('load', sched);
+      if (window.ResizeObserver) new ResizeObserver(sched).observe(root);
+      sched();
     })();
   </script>
   <script src="pillar-fx.js"></script>
