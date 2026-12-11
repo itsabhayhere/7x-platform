@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Autonomous A.I Control · YAS71</title>
+  <style>
+    :root { --bg:#050505; --fg:#fff; --muted:#9a9a9a; --line:rgba(255,255,255,.11); --cyan:#9ee7ff; --cyan-rgb:158,231,255; --mono:ui-monospace,SFMono-Regular,Menlo,monospace; --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { background:var(--bg); color:var(--fg); font-family:var(--sans); line-height:1.6; }
+    .wrap { max-width:1120px; margin:0 auto; padding:28px 24px 80px; }
+    .nav { display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; padding-bottom:28px; border-bottom:1px solid var(--line); }
+    .back { color:var(--cyan); text-decoration:none; font:500 13px var(--mono); letter-spacing:.08em; padding:8px 14px; border:1px solid rgba(var(--cyan-rgb),.3); border-radius:999px; }
+    .back:hover { background:rgba(var(--cyan-rgb),.1); }
+    .eyebrow { font:500 11px var(--mono); letter-spacing:.16em; color:var(--cyan); text-transform:uppercase; margin-top:36px; }
+    h1 { font-size:clamp(34px,5vw,56px); font-weight:600; letter-spacing:-.025em; margin-top:10px; }
+    .sub { font-size:18px; color:var(--muted); margin-top:8px; }
+    .twocol { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:20px; margin-top:32px; }
+    .fx-frame { border:1px solid var(--line); background:rgba(255,255,255,.02); border-radius:12px; overflow:hidden; }
+    .fx-hud-bar { display:flex; justify-content:space-between; align-items:center; padding:12px 18px; border-bottom:1px solid var(--line); font:500 11px var(--mono); letter-spacing:.12em; color:var(--cyan); background:rgba(255,255,255,.02); }
+    .fx-body { padding:20px 22px; }
+    ul { list-style:none; display:grid; gap:10px; }
+    li { padding-left:16px; position:relative; color:#d8dee6; font-size:15px; }
+    li::before { content:'›'; position:absolute; left:0; color:var(--cyan); }
+    .caps { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; margin-top:20px; }
+    .cap { border:1px solid var(--line); border-radius:10px; padding:18px; background:rgba(255,255,255,.02); }
+    .cap b { display:block; font-size:16px; color:#fff; margin-bottom:6px; }
+    .cap span { font:500 12px var(--mono); color:var(--cyan); }
+    .fx-frame{position:relative;box-shadow:0 0 28px rgba(158,231,255,.06);transition:border-color .3s,box-shadow .3s}.fx-frame:hover{border-color:rgba(158,231,255,.38);box-shadow:0 0 36px rgba(158,231,255,.12)}.fx-hud-bar::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 8px var(--cyan);margin-right:8px;display:inline-block}
+  
+    .btn { cursor:pointer; padding:9px 14px; border-radius:8px; border:1px solid var(--line); background:transparent; color:var(--muted); font:500 12px var(--mono); transition:.2s; }
+    .btn:hover { border-color:rgba(var(--cyan-rgb),.5); color:#fff; }
+    .btn:focus-visible { outline:2px solid var(--cyan); outline-offset:2px; }
+    .btn[aria-pressed="true"] { border-color:var(--cyan); background:rgba(var(--cyan-rgb),.14); color:#fff; }
+    .btn:disabled { opacity:.4; cursor:default; }
+    .row { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+    .stack { margin-top:20px; }
+    #net { width:100%; height:420px; display:block; cursor:pointer; touch-action:manipulation; }
+    .paths { display:grid; grid-template-columns:repeat(5,1fr); gap:10px; }
+    .paths .btn small { display:block; margin-top:3px; font-size:10px; opacity:.75; }
+    .paths .btn[aria-pressed="false"] { border-color:rgba(255,123,123,.5); color:#ff7b7b; background:rgba(255,123,123,.07); }
+    .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; }
+    .stat { border:1px solid var(--line); border-radius:8px; padding:12px 14px; }
+    .stat b { display:block; font:600 22px var(--mono); color:var(--cyan); }
+    .stat span { font-size:12px; color:var(--muted); }
+    .out { padding:14px 16px; border:1px solid var(--line); border-radius:8px; color:#d8dee6; font-size:14px; min-height:74px; }
+    .out b { font-family:var(--mono); color:var(--cyan); }
+    .links { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; }
+    .link { border:1px solid var(--line); border-radius:8px; padding:12px; font:500 11px var(--mono); color:var(--muted); transition:.25s; }
+    .link strong { display:block; font-size:22px; color:#fff; }
+    .link.yes { border-color:#4ade80; background:rgba(74,222,128,.07); color:#4ade80; }
+    .link.maybe { border-color:#ffd37a; background:rgba(255,211,122,.07); color:#ffd37a; }
+    .link.no { border-color:rgba(255,123,123,.45); color:#ff7b7b; }
+    #log { font:400 12.5px/1.8 var(--mono); color:#d8dee6; height:136px; overflow:auto; }
+    .note { margin-top:20px; border:1px solid rgba(255,211,122,.4); background:rgba(255,211,122,.05); border-radius:10px; padding:16px 18px; color:#d8dee6; font-size:14px; }
+    .cap p { font-size:14px; color:var(--muted); }
+    @media (max-width:700px) { #net { height:320px; } .paths { grid-template-columns:repeat(2,1fr); } .links { grid-template-columns:repeat(2,1fr); } }
+
+    #world { width:100%; height:auto; display:block; }
+    #world .beam { fill:none; stroke:rgba(158,231,255,.45); stroke-width:1.6; stroke-dasharray:8 7; animation:beam 1.4s linear infinite; }
+    #world .hit { fill:none; stroke:transparent; stroke-width:22; }
+    #world .wp { cursor:pointer; outline:none; }
+    #world .wp text { fill:#9a9a9a; font:500 13px var(--mono); }
+    #world .pk { fill:#fff; }
+    #world .wp:hover .beam, #world .wp:focus-visible .beam, #world .wp.sel .beam { stroke:#9ee7ff; stroke-width:3.5; }
+    #world .wp.sel text, #world .wp:focus-visible text { fill:#fff; }
+    #world .wp.cut .beam { stroke:#ff7b7b; stroke-dasharray:2 10; animation:none; }
+    #world .wp.cut text { fill:#ff7b7b; }
+    #world .wp.cut .pk { display:none; }
+    #world .site text { fill:#fff; font:600 14px var(--mono); }
+    @keyframes beam { to { stroke-dashoffset:-15; } }
+    .lane-title { font:500 11px var(--mono); letter-spacing:.1em; text-transform:uppercase; color:var(--muted); margin-bottom:8px; }
+    .lane { display:grid; grid-template-columns:repeat(12,1fr); gap:5px; }
+    .lane span { text-align:center; padding:10px 0; border-radius:6px; border:1px solid; font:600 12px var(--mono); transition:.25s; }
+    .lane .ok { color:#4ade80; background:rgba(74,222,128,.08); }
+    .lane .held { color:#ffd37a; background:rgba(255,211,122,.1); }
+    .lane .lost { color:#ff7b7b; background:rgba(255,123,123,.08); border-style:dashed; }
+    #len { accent-color:#9ee7ff; width:min(260px,60vw); }
+    @media (max-width:700px) { #world .wp text, #world .site text { display:none; } .lane { grid-template-columns:repeat(6,1fr); } }
+    @media (prefers-reduced-motion:reduce) { #world .beam { animation:none; } #world .pk { display:none; } }
+
+    #mesh { width:100%; height:440px; display:block; cursor:pointer; touch-action:manipulation; }
+    .loop { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; }
+    .loop div { border:1px solid var(--line); border-radius:8px; padding:12px; font-size:12px; color:var(--muted); transition:.3s; }
+    .loop b { display:block; font:600 13px var(--mono); color:var(--cyan); }
+    .loop div.on { border-color:var(--cyan); background:rgba(var(--cyan-rgb),.12); color:#fff; }
+    svg.viz { width:100%; height:auto; display:block; }
+    svg.viz text { fill:#fff; font:600 13px var(--mono); text-anchor:middle; }
+    svg.viz .side { cursor:pointer; outline:none; }
+    svg.viz .side line.l { stroke:#9ee7ff; stroke-width:2.5; stroke-dasharray:9 7; animation:dash 1.2s linear infinite; }
+    svg.viz .side line.h { stroke:transparent; stroke-width:30; }
+    svg.viz .side text { fill:#9a9a9a; font-weight:500; }
+    svg.viz .side.off line.l { stroke:#ff7b7b; stroke-dasharray:3 12; animation:none; }
+    svg.viz .side.off text { fill:#ff7b7b; }
+    svg.viz .side:focus-visible text { fill:#fff; }
+    @keyframes dash { to { stroke-dashoffset:-16; } }
+    .pipe { display:grid; grid-auto-flow:column; grid-auto-columns:1fr; gap:8px; }
+    .pipe div { border:1px solid var(--line); border-radius:8px; padding:14px 8px; text-align:center; font:500 11px var(--mono); color:var(--muted); transition:.3s; }
+    .pipe div.done { color:#4ade80; border-color:rgba(74,222,128,.45); }
+    .pipe div.on { color:#fff; border-color:var(--cyan); background:rgba(var(--cyan-rgb),.16); box-shadow:0 0 18px rgba(var(--cyan-rgb),.3); transform:translateY(-3px); }
+    #gate .g { transition:.3s; fill:#0b0d10; stroke:rgba(158,231,255,.6); }
+    #gate path { fill:none; stroke:rgba(158,231,255,.6); stroke-width:2.5; stroke-dasharray:9 7; animation:dash 1.2s linear infinite; transition:.3s; }
+    #gate path.down { stroke:#ff7b7b; stroke-dasharray:3 12; animation:none; }
+    #gate path.idle { stroke:rgba(255,255,255,.15); animation:none; }
+    #gate .g.down { stroke:#ff7b7b; fill:#1a0d0d; }
+    #gate .g.warn { stroke:#ffd37a; fill:#12100a; }
+    .three { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+    @media (max-width:700px) { #mesh { height:340px; } .loop { grid-template-columns:repeat(2,1fr); } .three { grid-template-columns:1fr; } .pipe { grid-auto-flow:row; } svg.viz text { font-size:20px; } svg.viz .side text { display:none; } }
+    @media (prefers-reduced-motion:reduce) { svg.viz line, #gate path { animation:none !important; } }
+  </style>
+</head>
+<body>
+  <canvas id="bgLines" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.25"></canvas>
+  <div class="wrap" style="position:relative;z-index:1">
+    <header class="nav">
+      <a class="back" href="index.html#control">← BACK TO 7X ECOSYSTEM</a>
+      <a class="back" href="yas-box.html">YAS BOX →</a>
+    </header>
+    <div class="eyebrow">Autonomous A.I control · Concept</div>
+    <h1 style="line-height:1.15">It finds the path.<br>People keep the final say.</h1>
+    <p class="sub">Satellites, drones and ground systems working as one network. The gateway picks a path, queues what cannot be sent, and holds when no route is approved.</p>
+    <div class="note"><b>Read this first.</b> Parts are built or simulated locally; others are designs. No real satellite terminal has been tested. The drone layer is a concept. Visuals on this page are illustrations, not live telemetry.</div>
+    <div class="fx-frame stack">
+      <div class="fx-hud-bar"><span>LIVE MESH · KNOCK OUT A NODE AND WATCH IT REROUTE</span><span id="meshTag">ROUTE FOUND</span></div>
+      <div class="fx-body" style="display:grid;gap:16px">
+        <canvas id="mesh" aria-label="Network of satellites, drones and ground nodes between a remote site and the core. Use the buttons below to switch nodes off."></canvas>
+        <div class="row" id="nodes"></div>
+        <div class="loop" id="loop"><div><b>1 · SENSE</b>Check every node and path</div><div><b>2 · DECIDE</b>Pick a route, or hold</div><div><b>3 · ACT</b>Send, or queue on the box</div><div><b>4 · RECORD</b>Write down the reason</div></div>
+        <div class="out" id="meshOut" aria-live="polite"></div>
+      </div>
+    </div>
+    <div class="fx-frame stack">
+      <div class="fx-hud-bar"><span>THE TRIANGLE · TAP A SIDE TO BREAK IT</span><span>THREE SYSTEMS</span></div>
+      <div class="fx-body" style="display:grid;gap:16px">
+        <svg class="viz" id="tri" viewBox="0 0 760 390" role="group" aria-label="Triangle linking iHead, Sky Connect and Interlink adapters"><g class="side" data-i="0" tabindex="0" role="button" aria-label="Toggle side 1"><line class="h" x1="380" y1="60" x2="150" y2="330"/><line class="l" x1="380" y1="60" x2="150" y2="330"/><text x="205" y="185">SIDE 1</text></g><g class="side" data-i="1" tabindex="0" role="button" aria-label="Toggle side 2"><line class="h" x1="150" y1="330" x2="610" y2="330"/><line class="l" x1="150" y1="330" x2="610" y2="330"/><text x="380" y="362">SIDE 2</text></g><g class="side" data-i="2" tabindex="0" role="button" aria-label="Toggle side 3"><line class="h" x1="610" y1="330" x2="380" y2="60"/><line class="l" x1="610" y1="330" x2="380" y2="60"/><text x="555" y="185">SIDE 3</text></g><circle cx="380" cy="60" r="26" fill="#0b0d10" stroke="#9ee7ff"/><circle cx="380" cy="60" r="7" fill="#9ee7ff"/><text x="380" y="22">iHead · people</text><circle cx="150" cy="330" r="26" fill="#0b0d10" stroke="#9ee7ff"/><circle cx="150" cy="330" r="7" fill="#9ee7ff"/><text x="150" y="382">Sky Connect · path</text><circle cx="610" cy="330" r="26" fill="#0b0d10" stroke="#9ee7ff"/><circle cx="610" cy="330" r="7" fill="#9ee7ff"/><text x="610" y="382">Interlink · systems</text></svg>
+        <div class="row" id="sides"></div>
+        <div class="out" id="triOut" aria-live="polite"></div>
+      </div>
+    </div>
+    <div class="fx-frame stack">
+      <div class="fx-hud-bar"><span>THREE FLOWS · PRESS ONE AND FOLLOW IT</span><span>ILLUSTRATION</span></div>
+      <div class="fx-body" style="display:grid;gap:16px">
+        <div class="row" id="flows"></div>
+        <div class="pipe" id="pipe"></div>
+        <div class="out" id="flowOut"></div>
+      </div>
+    </div>
+    <div class="fx-frame stack">
+      <div class="fx-hud-bar"><span>WHEN SOMETHING FAILS · SEVEN CASES</span><span>DESIGNED RESPONSE</span></div>
+      <div class="fx-body" style="display:grid;gap:16px">
+        <div class="row" id="cases"></div>
+        <svg class="viz" id="gate" viewBox="0 0 760 240" role="img" aria-label="Site gateway with a satellite uplink and a terrestrial uplink to the YAS core and your systems">
+<path id="lSat" d="M170 120 C 260 20, 330 30, 405 45 S 520 90, 540 120"/><path id="lTer" d="M170 120 C 260 215, 450 215, 540 120"/><path id="lSys" d="M640 120 H690"/>
+<rect class="g" id="nGate" x="40" y="90" width="130" height="60" rx="8"/><text x="105" y="125">GATEWAY</text>
+<rect class="g" id="nSat" x="340" y="22" width="130" height="46" rx="8"/><text x="405" y="50">SATELLITE</text>
+<rect class="g" id="nTer" x="290" y="168" width="150" height="46" rx="8"/><text x="365" y="196">4G / FIBRE</text>
+<rect class="g" id="nCore" x="540" y="90" width="100" height="60" rx="8"/><text x="590" y="125">CORE</text>
+<rect class="g" x="690" y="96" width="60" height="48" rx="8"/><text x="720" y="125">ERP</text></svg>
+        <div class="three" aria-live="polite">
+          <div class="stat"><span>HOW IT IS DETECTED</span><div id="cDet"></div></div>
+          <div class="stat"><span>WHAT THE SYSTEM DOES</span><div id="cDo"></div></div>
+          <div class="stat"><span>WHAT THE USER SEES</span><div id="cSee"></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="eyebrow">From the dish to your ERP</div>
+    <div class="caps"><div class="cap"><b>1 · People and the box</b><p>Phones use iHead over Wi-Fi. Local calls keep working.</p><span>● Built · tested locally</span></div><div class="cap"><b>2 · The dish</b><p>Satellite terminal with a clear view of the sky.</p><span>● Third-party · not tested by YAS</span></div><div class="cap"><b>3 · The satellite</b><p>Low Earth orbit; hands over as it moves.</p><span>● Carrier’s network</span></div><div class="cap"><b>4 · Ground station</b><p>Passes traffic to the internet.</p><span>● Carrier’s network</span></div><div class="cap"><b>5 · Core and systems</b><p>Applies rules, stores messages, reaches your ERP.</p><span>● ERP built · others to build</span></div></div>
+    <div class="eyebrow">What the tests show · YAS’s own local results</div>
+    <div class="caps"><div class="cap"><b>4 of 4</b><span>● Route scenarios · simulated</span></div><div class="cap"><b>14 of 14</b><span>● Queue checks · simulated</span></div><div class="cap"><b>1,000 of 2,000</b><span>● Submissions recovered in order · test</span></div><div class="cap"><b>17 of 17</b><span>● iHead core tests</span></div><div class="cap"><b>0</b><span>● Real satellite terminals tested</span></div></div>
+    <div class="twocol">
+<div class="fx-frame"><div class="fx-hud-bar"><span>BUILT AND TESTED</span><span>01</span></div><div class="fx-body"><ul><li>iHead site relay, Sky Connect agent, Space Crossbar queue</li><li>ERP connector end to end; other adapters are attachment points</li><li>YAS Govern and YAS Proof</li></ul></div></div>
+<div class="fx-frame"><div class="fx-hud-bar"><span>NOT YET, OR NEXT</span><span>02</span></div><div class="fx-body"><ul><li>Overlay tunnel and second core region are designs</li><li>A real terminal, carrier handover and the audible gap are unmeasured</li><li>Satellite availability and licensing per country to be confirmed</li></ul></div></div>
+    </div>
+    <p style="margin-top:20px;font-size:12px;color:var(--muted)">Interlink is YAS’s name for the satellite link. The carrier would be a commercial low-Earth-orbit service such as Starlink; Starlink and SpaceX are trademarks of their owner. No agreement with any carrier is assumed.</p>
+  </div>
+  <script>
+    (() => {
+      const $ = (id) => document.getElementById(id);
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const press = (host, i) => [...host.children].forEach((b, j) => b.setAttribute('aria-pressed', String(i === j)));
+      const button = (host, html, fn) => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'btn'; b.innerHTML = html; b.addEventListener('click', fn);
+        host.appendChild(b); return b;
+      };
+
+      /* ---------- mesh ---------- */
+      // name, x, y, kind
+      const N = [['SITE',.06,.8,'site'],['SAT 1',.28,.12,'sat'],['SAT 2',.68,.1,'sat'],['DRONE 1',.24,.48,'drone'],['DRONE 2',.5,.4,'drone'],['DRONE 3',.76,.5,'drone'],['TOWER 1',.36,.82,'tower'],['TOWER 2',.66,.84,'tower'],['CORE',.94,.76,'core']];
+      const E = [[0,1],[1,2],[2,8],[0,3],[3,4],[4,5],[5,8],[3,1],[5,2],[0,6],[6,7],[7,8],[6,4],[4,7]];
+      const on = N.map(() => true), cv = $('mesh'), c = cv.getContext('2d');
+      let W = 0, H = 0, path = [], queued = 0;
+      const P = (i) => [N[i][1] * W, N[i][2] * H];
+      const dist = (a, b) => Math.hypot(N[a][1] - N[b][1], N[a][2] - N[b][2]);
+      const route = () => {
+        const d = N.map(() => Infinity), prev = [], seen = new Set(); d[0] = 0;
+        for (;;) {
+          let u = -1; d.forEach((v, i) => { if (!seen.has(i) && v < Infinity && (u < 0 || v < d[u])) u = i; });
+          if (u < 0) break; seen.add(u);
+          E.forEach(([a, b]) => { const v = a === u ? b : b === u ? a : -1; if (v >= 0 && on[v] && d[u] + dist(u, v) < d[v]) { d[v] = d[u] + dist(u, v); prev[v] = u; } });
+        }
+        if (d[8] === Infinity) return [];
+        const p = [8]; while (p[0] !== 0) p.unshift(prev[p[0]]); return p;
+      };
+      const draw = (t) => {
+        c.clearRect(0, 0, W, H);
+        E.forEach(([a, b]) => {
+          const live = on[a] && on[b], used = path.some((v, i) => (v === a && path[i+1] === b) || (v === b && path[i+1] === a));
+          c.beginPath(); c.moveTo(...P(a)); c.lineTo(...P(b));
+          c.strokeStyle = used ? '#9ee7ff' : live ? 'rgba(158,231,255,.18)' : 'rgba(255,123,123,.18)';
+          c.lineWidth = used ? 2.5 : 1; c.setLineDash(used ? [10, 7] : live ? [] : [2, 8]); c.lineDashOffset = -t * .03; c.stroke(); c.setLineDash([]);
+        });
+        if (path.length) for (let k = 0; k < 3; k++) {
+          const u = ((t / 2600 + k / 3) % 1) * (path.length - 1), i = Math.floor(u), f = u - i, a = P(path[i]), b = P(path[i+1]);
+          c.shadowColor = '#9ee7ff'; c.shadowBlur = 14; c.fillStyle = '#fff';
+          c.beginPath(); c.arc(a[0] + (b[0]-a[0]) * f, a[1] + (b[1]-a[1]) * f, 4, 0, 6.283); c.fill(); c.shadowBlur = 0;
+        }
+        N.forEach(([name, , , kind], i) => {
+          const [x, y] = P(i), col = on[i] ? '#9ee7ff' : '#ff7b7b';
+          c.strokeStyle = col; c.fillStyle = '#0b0d10'; c.lineWidth = 1.5;
+          c.beginPath(); c.arc(x, y, W < 500 ? 13 : 20, 0, 6.283); c.fill(); c.stroke();
+          c.save(); c.translate(x, y); if (W < 500) c.scale(.65, .65); c.beginPath();
+          if (kind === 'sat') { c.rect(-4,-4,8,8); c.rect(-14,-3,7,6); c.rect(7,-3,7,6); }
+          else if (kind === 'drone') { [[-8,-6],[8,-6],[-8,6],[8,6]].forEach(([dx,dy]) => { c.moveTo(0,0); c.lineTo(dx,dy); c.moveTo(dx+5,dy); c.arc(dx,dy,5,0,6.283); }); }
+          else if (kind === 'tower') { c.moveTo(-8,11); c.lineTo(0,-10); c.lineTo(8,11); c.moveTo(-5,3); c.lineTo(5,3); }
+          else if (kind === 'site') { c.moveTo(-10,9); c.lineTo(-10,-2); c.lineTo(0,-10); c.lineTo(10,-2); c.lineTo(10,9); c.closePath(); }
+          else { c.rect(-9,-11,18,22); c.moveTo(-5,-4); c.lineTo(5,-4); c.moveTo(-5,3); c.lineTo(5,3); }
+          c.stroke(); c.restore();
+          c.fillStyle = on[i] ? '#fff' : '#ff7b7b'; c.font = `600 ${W < 500 ? 9 : 11}px ui-monospace,monospace`; c.textAlign = 'center';
+          c.fillText(name, x, y + (W < 500 ? 25 : 36));
+        });
+      };
+      let phase = 0, timers = [];
+      const decide = (why) => {
+        const before = path.length; path = route();
+        let msg;
+        if (path.length) {
+          msg = `<b>ROUTE:</b> ${path.map((i) => N[i][0]).join(' → ')}`;
+          if (!before && queued) { msg += `. ${queued} queued messages released in order.`; queued = 0; }
+          $('meshTag').textContent = 'ROUTE FOUND';
+        } else {
+          queued += 3; msg = `<b style="color:#ffd37a">HOLD:</b> no route to the core. ${queued} messages queued on the box, none guessed.`;
+          $('meshTag').textContent = 'HOLDING';
+        }
+        $('meshOut').innerHTML = (why ? why + ' ' : '') + msg;
+        timers.forEach(clearTimeout);
+        timers = [...$('loop').children].map((el, i) => { el.classList.remove('on'); return setTimeout(() => { [...$('loop').children].forEach((x, j) => x.classList.toggle('on', i === j)); }, i * 450); });
+        draw(0);
+      };
+      const toggle = (i) => {
+        if (i === 0 || i === 8) return;
+        on[i] = !on[i]; $('nodes').children[i - 1].setAttribute('aria-pressed', String(on[i]));
+        decide(`${N[i][0]} ${on[i] ? 'back online.' : 'lost.'}`);
+      };
+      N.slice(1, 8).forEach(([n], k) => button($('nodes'), n, () => toggle(k + 1)).setAttribute('aria-pressed', 'true'));
+      button($('nodes'), 'Restore all', () => { on.fill(true); [...$('nodes').children].slice(0, 7).forEach((b) => b.setAttribute('aria-pressed', 'true')); decide('All nodes restored.'); });
+      cv.addEventListener('click', (e) => {
+        const r = cv.getBoundingClientRect();
+        N.forEach((_, i) => { const [x, y] = P(i); if (Math.hypot(e.clientX - r.left - x, e.clientY - r.top - y) < 26) toggle(i); });
+      });
+      const size = () => { const d = Math.min(2, devicePixelRatio || 1); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * d; cv.height = H * d; c.setTransform(d, 0, 0, d, 0, 0); draw(0); };
+      size(); addEventListener('resize', size); decide('');
+      if (!reduce) { const loop = (t) => { draw(t); requestAnimationFrame(loop); }; requestAnimationFrame(loop); }
+
+      /* ---------- triangle ---------- */
+      const sides = [["iHead to Sky Connect", "Calls and messages ask which link to use; Sky Connect answers with a path and a reason, or holds.", "Calls have no path."], ["Sky Connect to Interlink adapters", "The route policy decides what may go over which link; the approved route carries adapter traffic.", "The path has no destination."], ["Interlink adapters to iHead", "A field request reaches your systems; the result, receipt and read-back come back.", "The request has no way back."]], broken = [false, false, false];
+      const sideEls = document.querySelectorAll('#tri .side');
+      const tri = (i) => {
+        press($('sides'), i);
+        const [name, does, lost] = sides[i];
+        $('triOut').innerHTML = `<b>SIDE ${i+1} · ${name.toUpperCase()}:</b> ${does}` + (broken[i] ? ` <span style="color:#ff7b7b">Broken: ${lost}</span>` : '');
+      };
+      const snap = (i) => { broken[i] = !broken[i]; sideEls[i].classList.toggle('off', broken[i]); tri(i); };
+      sides.forEach((s, i) => button($('sides'), `Side ${i+1}`, () => snap(i)));
+      sideEls.forEach((g, i) => {
+        g.addEventListener('click', () => snap(i));
+        g.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); snap(i); } });
+      });
+      tri(0);
+
+      /* ---------- flows ---------- */
+      const flows = [["A call", ["iHead", "Site relay", "Sky Connect picks path", "Tunnel (design)", "Other person"], "If the path fails, the design moves the tunnel to the other uplink with a short gap. Today the interrupted demo call needed a redial."], ["A message", ["Gets an ID", "Written to disk queue", "Approved path", "Core stores once", "Delivered + read receipts"], "The message waits on the gateway until an approved path is up."], ["Enterprise data", ["Request raised", "Interlink adapter", "YAS Govern decides", "Person approves", "ERP + read-back", "YAS Proof records"], "A person approves where policy says so."]];
+      let timer = 0;
+      const play = (i) => {
+        clearInterval(timer); press($('flows'), i);
+        const [, steps, text] = flows[i];
+        $('pipe').innerHTML = steps.map((s) => `<div>${s}</div>`).join('');
+        $('flowOut').textContent = text;
+        let k = 0;
+        const tick = () => { [...$('pipe').children].forEach((el, j) => { el.classList.toggle('on', j === k); el.classList.toggle('done', j < k); }); k = (k + 1) % steps.length; };
+        tick(); if (!reduce) timer = setInterval(tick, 1100);
+      };
+      flows.forEach(([n], i) => button($('flows'), n, () => play(i)));
+      play(1);
+
+      /* ---------- failure cases ---------- */
+      const cases = [["Satellite dropout", "Terminal status and active probes", "Moves to terrestrial if healthy; otherwise queues", "A short gap; to be measured", {"lSat": "down", "nSat": "down"}], ["Terrestrial down", "Probe loss over a threshold", "Satellite carries it; returns only once terrestrial is stable", "No change, or a short gap", {"lTer": "down", "nTer": "down"}], ["Both uplinks down", "No approved path", "Holds. Calls end. Messages stay on the gateway disk", "“Queued, not delivered”; delivered once, in order, on return", {"lSat": "down", "nSat": "down", "lTer": "down", "nTer": "down", "nGate": "warn"}], ["Core unreachable", "Tunnel health check", "Site keeps working locally; second core region takes over (design)", "Local only, with a banner", {"nCore": "down", "lSys": "down", "nGate": "warn"}], ["Key expiry", "Expiry monitor", "Rotation is a governed action with a second approver", "Nothing, if done in time", {"nGate": "warn", "nCore": "warn"}], ["Power loss", "UPS signal", "Gateway shuts down cleanly; queue is on disk and resumes", "Offline until power returns", {"nGate": "down", "lSat": "idle", "lTer": "idle"}], ["Policy says no", "Sky Rabdan policy", "Holds and records the reason in YAS Proof", "“Held by policy”", {"nGate": "warn", "lSat": "idle", "lTer": "idle"}]];
+      const fail = (i) => {
+        press($('cases'), i);
+        const [, det, does, see, marks] = cases[i];
+        document.querySelectorAll('#gate path, #gate .g').forEach((el) => { el.classList.remove('down', 'warn', 'idle'); if (marks[el.id]) el.classList.add(marks[el.id]); });
+        $('cDet').textContent = det; $('cDo').textContent = does; $('cSee').textContent = see;
+      };
+      cases.forEach(([n], i) => button($('cases'), n, () => fail(i)));
+      fail(0);
+
+      const bg = document.getElementById('bgLines');
+      if (bg) {
+        const bx = bg.getContext('2d');
+        let bw = 0, bh = 0;
+        const dirs = [[1,0],[0,1],[-1,0],[0,-1]];
+        const snakes = Array.from({ length: 14 }, () => {
+          const d = dirs[Math.floor(Math.random() * 4)];
+          return { pts: [{ x: Math.random() * innerWidth, y: Math.random() * innerHeight }], dx: d[0], dy: d[1], speed: 2.2 + Math.random() * 1.4, len: 18 + Math.floor(Math.random() * 20), turn: 0 };
+        });
+        const bResize = () => { bw = bg.width = innerWidth; bh = bg.height = innerHeight; };
+        bResize(); addEventListener('resize', bResize);
+        const bDraw = () => {
+          bx.clearRect(0, 0, bw, bh);
+          for (const s of snakes) {
+            const head = s.pts[s.pts.length - 1];
+            s.turn++;
+            if (s.turn > 22 && Math.random() < 0.08) {
+              s.turn = 0;
+              const perp = s.dx !== 0 ? [[0,1],[0,-1]] : [[1,0],[-1,0]];
+              const nd = perp[Math.floor(Math.random() * 2)];
+              s.dx = nd[0]; s.dy = nd[1];
+            }
+            let nx = head.x + s.dx * s.speed, ny = head.y + s.dy * s.speed;
+            if (nx < 0 || nx > bw || ny < 0 || ny > bh) {
+              nx = (nx + bw) % bw; ny = (ny + bh) % bh;
+              s.pts = [{ x: nx, y: ny }];
+            } else {
+              s.pts.push({ x: nx, y: ny });
+              if (s.pts.length > s.len) s.pts.shift();
+            }
+            if (s.pts.length > 1) {
+              bx.strokeStyle = 'rgba(158,231,255,.55)';
+              bx.lineWidth = 1.5;
+              bx.beginPath();
+              s.pts.forEach((p, i) => i ? bx.lineTo(p.x, p.y) : bx.moveTo(p.x, p.y));
+              bx.stroke();
+              bx.fillStyle = '#9ee7ff';
+              bx.beginPath(); bx.arc(nx, ny, 2.2, 0, 6.283); bx.fill();
+            }
+          }
+          requestAnimationFrame(bDraw);
+        };
+        requestAnimationFrame(bDraw);
+      }
+    })();
+  </script>
+</body>
+</html>
