@@ -1153,6 +1153,399 @@
       transform: none;
     }
 
+    /* ---------- 7. Partners & Compliance ---------- */
+    .pc-tabs {
+      display: none !important;
+      display: inline-flex;
+      gap: 4px;
+      padding: 5px;
+      margin-top: 30px;
+      border: 1px solid rgba(255, 255, 255, .14);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .05);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      max-width: 100%;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .pc-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .pc-tab {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--nav);
+      font: 500 13px 'Poppins', system-ui, sans-serif;
+      padding: 10px 20px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: color .2s, background .25s, box-shadow .25s;
+    }
+
+    .pc-tab i {
+      font: 500 10.5px var(--mono);
+      font-style: normal;
+      color: var(--cyan);
+      opacity: .8;
+    }
+
+    .pc-tab:hover {
+      color: #fff;
+      background: rgba(255, 255, 255, .08);
+    }
+
+    .pc-tab[aria-selected="true"] {
+      color: #050505;
+      background: linear-gradient(180deg, #fff, #e6e6e6);
+      box-shadow: 0 0 22px rgba(var(--cyan-rgb), .28);
+    }
+
+    .pc-tab[aria-selected="true"] i {
+      color: #050505;
+    }
+
+    .pc-tab:focus-visible {
+      outline: 2px solid var(--cyan);
+      outline-offset: 2px;
+    }
+
+    .pc-stage {
+      margin-top: 22px;
+    }
+
+    .pc-panel,
+    .pc-panel[hidden] {
+      display: block !important;
+      margin-bottom: 24px;
+    }
+
+    .pc-intro {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .pc-intro p {
+      max-width: 560px;
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: var(--muted);
+    }
+
+    .pc-intro .mono {
+      font-size: 11px;
+      letter-spacing: .14em;
+      color: var(--cyan);
+      text-transform: uppercase;
+    }
+
+    .pc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+    }
+
+    .pc-card {
+      --mx: 50%;
+      --my: 50%;
+      position: relative;
+      overflow: hidden;
+      padding: 22px;
+      min-height: 168px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, .02);
+      cursor: pointer;
+      text-align: left;
+      color: inherit;
+      font: inherit;
+      transform: perspective(800px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+      transition: transform .25s var(--ease), border-color .3s, box-shadow .3s;
+      opacity: 0;
+      animation: pcIn .7s var(--ease) forwards;
+      animation-delay: calc(var(--i, 0) * 70ms);
+    }
+
+    @keyframes pcIn {
+      from {
+        opacity: 0;
+        transform: translateY(22px) scale(.97);
+      }
+
+      to {
+        opacity: 1;
+        transform: perspective(800px);
+      }
+    }
+
+    .pc-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity .3s;
+      background: radial-gradient(260px circle at var(--mx) var(--my), rgba(var(--cyan-rgb), .16), transparent 65%);
+    }
+
+    .pc-card:hover,
+    .pc-card:focus-visible,
+    .pc-card.open {
+      border-color: rgba(var(--cyan-rgb), .5);
+      box-shadow: 0 14px 40px rgba(0, 0, 0, .5), 0 0 26px rgba(var(--cyan-rgb), .1);
+    }
+
+    .pc-card:hover::before,
+    .pc-card.open::before {
+      opacity: 1;
+    }
+
+    .pc-card:focus-visible {
+      outline: 2px solid var(--cyan);
+      outline-offset: 2px;
+    }
+
+    .pc-card::after {
+      content: '';
+      position: absolute;
+      top: -1px;
+      left: -1px;
+      width: 12px;
+      height: 12px;
+      border: 1px solid var(--cyan);
+      border-width: 1px 0 0 1px;
+      opacity: 0;
+      transition: opacity .3s;
+    }
+
+    .pc-card:hover::after,
+    .pc-card.open::after {
+      opacity: 1;
+    }
+
+    .pc-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .pc-logo {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 10px;
+      border: 1px solid rgba(var(--cyan-rgb), .25);
+      background: rgba(var(--cyan-rgb), .05);
+    }
+
+    .pc-logo img {
+      width: 24px;
+      height: 24px;
+      border-radius: 4px;
+    }
+
+    .pc-logo svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    .pc-tag {
+      font: 500 10px var(--mono);
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .pc-tag .fx-live {
+      width: 5px;
+      height: 5px;
+    }
+
+    .pc-name {
+      font-size: 17px;
+      font-weight: 500;
+      position: relative;
+      z-index: 1;
+    }
+
+    .pc-role {
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--muted);
+      position: relative;
+      z-index: 1;
+    }
+
+    .pc-more {
+      position: relative;
+      z-index: 1;
+      margin-top: auto;
+      font: 500 10.5px var(--mono);
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--nav);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .pc-more b {
+      color: var(--cyan);
+      font-weight: 500;
+      transition: transform .3s var(--ease);
+      display: inline-block;
+    }
+
+    .pc-card.open .pc-more b {
+      transform: rotate(45deg);
+    }
+
+    .pc-detail {
+      position: relative;
+      z-index: 1;
+      max-height: 0;
+      overflow: hidden;
+      font-size: 12.5px;
+      line-height: 1.6;
+      color: #d6d6d6;
+      transition: max-height .5s var(--ease), margin .3s;
+    }
+
+    .pc-card.open .pc-detail {
+      max-height: 140px;
+      margin-top: 2px;
+    }
+
+    .pc-shield path {
+      stroke-dasharray: 80;
+      stroke-dashoffset: 80;
+    }
+
+    .pc-shield path+path {
+      stroke-dasharray: 20;
+      stroke-dashoffset: 20;
+    }
+
+    .pc-panel.is-in .pc-shield path {
+      animation: pcDraw 1.1s var(--ease) forwards;
+      animation-delay: calc(var(--i, 0) * 90ms + .2s);
+    }
+
+    .pc-panel.is-in .pc-shield path+path {
+      animation-delay: calc(var(--i, 0) * 90ms + .75s);
+    }
+
+    @keyframes pcDraw {
+      to {
+        stroke-dashoffset: 0;
+      }
+    }
+
+    .pc-ok {
+      color: #4ade80 !important;
+    }
+
+    .pc-marquee {
+      margin-top: 34px;
+      display: grid;
+      gap: 10px;
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+      mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+      overflow: hidden;
+    }
+
+    .pc-row {
+      display: flex;
+      width: max-content;
+      gap: 10px;
+      animation: pcScroll 46s linear infinite;
+    }
+
+    .pc-row.rev {
+      animation-direction: reverse;
+      animation-duration: 58s;
+    }
+
+    .pc-marquee:hover .pc-row {
+      animation-play-state: paused;
+    }
+
+    .pc-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 16px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .03);
+      font: 12px var(--mono);
+      letter-spacing: .06em;
+      color: var(--nav);
+      white-space: nowrap;
+    }
+
+    .pc-chip img {
+      width: 16px;
+      height: 16px;
+      border-radius: 3px;
+    }
+
+    .pc-chip.std {
+      color: #bff3cf;
+      border-color: rgba(74, 222, 128, .25);
+    }
+
+    @keyframes pcScroll {
+      to {
+        transform: translateX(calc(-50% - 5px));
+      }
+    }
+
+    .pc-chain {
+      margin-top: 34px;
+    }
+
+    .pc-chain svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .pc-chain .node rect {
+      fill: #0b0d10;
+      stroke: rgba(var(--cyan-rgb), .45);
+      transition: all .3s;
+    }
+
+    .pc-chain .node:hover rect {
+      fill: rgba(var(--cyan-rgb), .1);
+      stroke: var(--cyan);
+    }
+
+    .pc-chain text {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
     @media (max-width: 900px) {
 
       .grid-3,
@@ -1222,6 +1615,15 @@
       .grid-7 {
         grid-template-columns: 1fr;
       }
+
+      .pc-tab {
+        padding: 9px 14px;
+        font-size: 12px;
+      }
+
+      .pc-tab i {
+        display: none;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -1240,8 +1642,19 @@
       .dash-flow,
       .sweep,
       .blip,
-      .gate-pulse {
+      .gate-pulse,
+      .pc-row {
         animation: none !important;
+      }
+
+      .pc-card {
+        animation: none !important;
+        opacity: 1 !important;
+      }
+
+      .pc-shield path {
+        animation: none !important;
+        stroke-dashoffset: 0 !important;
       }
 
       [data-reveal] {
@@ -1272,6 +1685,9 @@
       .hud-bar4 { grid-template-columns: 1fr !important; }
       .hero-hud { grid-template-columns: repeat(2, 1fr) !important; }
     }
+    .pc-logo { width: 68px !important; height: 68px !important; }
+    .pc-logo img, .pc-logo svg, .pc-shield { width: 44px !important; height: 44px !important; }
+    .pc-chip img, .pc-chip svg { width: 30px !important; height: 30px !important; }
   </style>
 </head>
 
@@ -1298,6 +1714,7 @@
             <a href="#box">YAS Box</a>
             <a href="#defence">Defence</a>
             <a href="#founder">Founder</a>
+            <a href="#partners">Partners</a>
           </div>
         </nav>
 
@@ -1713,17 +2130,90 @@
               proved.</p>
           </article>
         </div>
+      </div>
+    </section>
 
-        <div class="grid-2">
-          <article class="card" data-reveal>
-            <h3>Founder &amp; Chairman</h3>
-            <p>Chairs the program from Abu Dhabi, keeping all seven pillars working together as one ecosystem.</p>
-          </article>
-          <article class="card" data-reveal style="transition-delay:.08s">
-            <h3>9+ Technology Patents</h3>
-            <p>Turns long-range research across AI, space and defence into working systems that can be tested and
-              proved.</p>
-          </article>
+    <!-- 7. PARTNERS & COMPLIANCE -->
+    <section class="sec alt" id="partners">
+      <div class="wrap">
+        <div class="sec-head" data-reveal>
+          <div class="eyebrow">Ecosystem · Trust</div>
+          <h2>Partners &amp; Compliance</h2>
+          <p class="lede">Built to run across sovereign and global cloud infrastructure, leading AI models, and strict international standards.</p>
+
+          <div class="pc-tabs" role="tablist" aria-label="Partners and compliance">
+            <button class="pc-tab" role="tab" id="pcT0" aria-selected="true" aria-controls="pcP0" data-t="0"><i>01</i>Cloud</button>
+            <button class="pc-tab" role="tab" id="pcT1" aria-selected="false" aria-controls="pcP1" data-t="1" tabindex="-1"><i>02</i>A.I Models</button>
+            <button class="pc-tab" role="tab" id="pcT2" aria-selected="false" aria-controls="pcP2" data-t="2" tabindex="-1"><i>03</i>Compliance</button>
+          </div>
+        </div>
+
+        <div class="fx-frame pc-stage" data-reveal style="margin-top:0">
+          <div class="fx-hud-bar">
+            <span class="fx-live-wrap"><span class="fx-live"></span><span id="pcBarL">CLOUD PROVIDERS · PARTNERS</span></span>
+            <span class="dim" id="pcBarR">INFRASTRUCTURE</span>
+          </div>
+
+          <div class="fx-body">
+            <!-- CLOUD -->
+            <div class="pc-panel" id="pcP0" role="tabpanel" aria-labelledby="pcT0" data-l="CLOUD PROVIDERS · PARTNERS" data-r="INFRASTRUCTURE">
+              <div class="pc-intro">
+                <p>Run 7X where your data has to live: in a sovereign region, a private tenancy, or across several clouds at once.</p>
+                <span class="mono">Tap a card for detail</span>
+              </div>
+              <div class="pc-grid">
+                <button class="pc-card" style="--i:0"><div class="pc-top"><span class="pc-logo"><img src="https://www.google.com/s2/favicons?domain=aws.amazon.com&sz=64" alt="" width="24" height="24"></span><span class="pc-tag"><span class="fx-live"></span>Cloud</span></div><div class="pc-name">AWS</div><div class="pc-role">Global compute, storage and regional footprint.</div><div class="pc-detail">Deploy 7X workloads into your own AWS account and region, keeping data and keys under your control.</div><div class="pc-more"><span>Details</span><b>+</b></div></button>
+                <button class="pc-card" style="--i:1"><div class="pc-top"><span class="pc-logo"><img src="https://www.google.com/s2/favicons?domain=cloud.google.com&sz=64" alt="" width="24" height="24"></span><span class="pc-tag"><span class="fx-live"></span>Cloud</span></div><div class="pc-name">Google Cloud</div><div class="pc-role">Data, analytics and AI-ready infrastructure.</div><div class="pc-detail">Run alongside your existing analytics and data platforms without moving records out of your boundary.</div><div class="pc-more"><span>Details</span><b>+</b></div></button>
+                <button class="pc-card" style="--i:2"><div class="pc-top"><span class="pc-logo"><img src="https://www.google.com/s2/favicons?domain=azure.microsoft.com&sz=64" alt="" width="24" height="24"></span><span class="pc-tag"><span class="fx-live"></span>Cloud</span></div><div class="pc-name">Microsoft Azure</div><div class="pc-role">Enterprise and government-grade cloud.</div><div class="pc-detail">Fits organisations already standardised on Microsoft identity, tooling and governance.</div><div class="pc-more"><span>Details</span><b>+</b></div></button>
+                <button class="pc-card" style="--i:3"><div class="pc-top"><span class="pc-logo"><img src="https://www.google.com/s2/favicons?domain=oracle.com&sz=64" alt="" width="24" height="24"></span><span class="pc-tag"><span class="fx-live"></span>Cloud</span></div><div class="pc-name">Oracle Cloud</div><div class="pc-role">Databases and ERP-adjacent workloads.</div><div class="pc-detail">A natural home when the enterprise records 7X works on already sit in Oracle systems.</div><div class="pc-more"><span>Details</span><b>+</b></div></button>
+                <button class="pc-card" style="--i:4"><div class="pc-top"><span class="pc-logo"><img src="https://www.google.com/s2/favicons?domain=cloudflare.com&sz=64" alt="" width="24" height="24"></span><span class="pc-tag"><span class="fx-live"></span>Edge</span></div><div class="pc-name">Cloudflare</div><div class="pc-role">Edge network, delivery and protection.</div><div class="pc-detail">Puts a fast, protected edge in front of the ecosystem for users and sites everywhere.</div><div class="pc-more"><span>Details</span><b>+</b></div></button>
+              </div>
+            </div>
+
+            <!-- AI -->
+            <div class="pc-panel" id="pcP1" role="tabpanel" aria-labelledby="pcT1" data-l="A.I. COMPANIES · PARTNERS" data-r="FOUNDATION MODELS" hidden>
+              <div class="pc-intro">
+                <p>One governed model list. Pick the right model per task, and keep sensitive work inside your boundary.</p>
+                <span class="mono">Tap a card for detail</span>
+              </div>
+              <div class="pc-grid">
+                <button class="pc-card" style="--i:0"><div class="pc-top"><span class="pc-logo"><img src="https://www.google.com/s2/favicons?domain=openai.com&sz=64" alt="" width="24" height="24"></span><span class="pc-tag"><span class="fx-live"></span>Model</span></div><div class="pc-name">OpenAI</div><div class="pc-role">General-purpose frontier models.</div><div class="pc-detail">Available through the model governor, with policy deciding which data may reach which model.</div><div class="pc-more"><span>Details</span><b>+</b></div></button>
+                <button class="pc-card" style="--i:1"><div class="pc-top"><span class="pc-logo"><img src="https://www.google.com/s2/favicons?domain=anthropic.com&sz=64" alt="" width="24" height="24"></span><span class="pc-tag"><span class="fx-live"></span>Model</span></div><div class="pc-name">Anthropic</div><div class="pc-role">Reasoning, long documents and careful agents.</div><div class="pc-detail">Suited to analysis of long records and agent work where cited, checkable answers matter.</div><div class="pc-more"><span>Details</span><b>+</b></div></button>
+                <button class="pc-card" style="--i:2"><div class="pc-top"><span class="pc-logo"><img src="https://www.google.com/s2/favicons?domain=deepmind.google&sz=64" alt="" width="24" height="24"></span><span class="pc-tag"><span class="fx-live"></span>Model</span></div><div class="pc-name">Google DeepMind</div><div class="pc-role">Multimodal and research-grade models.</div><div class="pc-detail">Strong for mixed inputs such as imagery, documents and sensor data.</div><div class="pc-more"><span>Details</span><b>+</b></div></button>
+                <button class="pc-card" style="--i:3"><div class="pc-top"><span class="pc-logo"><img src="https://www.google.com/s2/favicons?domain=mistral.ai&sz=64" alt="" width="24" height="24"></span><span class="pc-tag"><span class="fx-live"></span>Model</span></div><div class="pc-name">Mistral AI</div><div class="pc-role">Efficient open-weight options.</div><div class="pc-detail">Models you can host privately, so sensitive prompts never leave your environment.</div><div class="pc-more"><span>Details</span><b>+</b></div></button>
+                <button class="pc-card" style="--i:4"><div class="pc-top"><span class="pc-logo"><img src="https://www.google.com/s2/favicons?domain=nvidia.com&sz=64" alt="" width="24" height="24"></span><span class="pc-tag"><span class="fx-live"></span>Compute</span></div><div class="pc-name">NVIDIA</div><div class="pc-role">GPU compute behind the models.</div><div class="pc-detail">The acceleration layer for private, on-premise and sovereign model hosting.</div><div class="pc-more"><span>Details</span><b>+</b></div></button>
+              </div>
+            </div>
+
+            <!-- COMPLIANCE -->
+            <div class="pc-panel" id="pcP2" role="tabpanel" aria-labelledby="pcT2" data-l="COMPLIANCE &amp; STANDARDS" data-r="VERIFIED" hidden>
+              <div class="pc-intro">
+                <p>The standards the ecosystem is built to meet, from information security to AI risk and UAE national requirements.</p>
+                <span class="mono">Tap a card for detail</span>
+              </div>
+              <div class="pc-grid">
+                <button class="pc-card" style="--i:0"><div class="pc-top"><span class="pc-logo"><svg class="pc-shield" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3.5 9.5h17M3.5 14.5h17"/></svg></span><span class="pc-tag pc-ok"><span class="fx-live" style="background:#4ade80;box-shadow:0 0 10px #4ade80"></span>Security</span></div><div class="pc-name">ISO/IEC 27001</div><div class="pc-role">Information security management.</div><div class="pc-detail">International standard for systematically managing and protecting sensitive information.</div><div class="pc-more"><span>Details</span><b>+</b></div></button>
+                <button class="pc-card" style="--i:1"><div class="pc-top"><span class="pc-logo"><svg class="pc-shield" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M9.5 12l1.8 1.8 3.5-3.5"/></svg></span><span class="pc-tag pc-ok"><span class="fx-live" style="background:#4ade80;box-shadow:0 0 10px #4ade80"></span>Controls</span></div><div class="pc-name">SOC 2 Type II</div><div class="pc-role">Service controls, tested over time.</div><div class="pc-detail">An independent audit of security, availability and confidentiality controls in operation.</div><div class="pc-more"><span>Details</span><b>+</b></div></button>
+                <button class="pc-card" style="--i:2"><div class="pc-top"><span class="pc-logo"><svg class="pc-shield" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" stroke-dasharray="2 3"/><rect x="8.5" y="11" width="7" height="5" rx="1"/><path d="M10 11V9a2 2 0 1 1 4 0v2"/></svg></span><span class="pc-tag pc-ok"><span class="fx-live" style="background:#4ade80;box-shadow:0 0 10px #4ade80"></span>Privacy</span></div><div class="pc-name">GDPR</div><div class="pc-role">European data protection.</div><div class="pc-detail">Rules for how personal data is collected, stored, moved and erased.</div><div class="pc-more"><span>Details</span><b>+</b></div></button>
+                <button class="pc-card" style="--i:3"><div class="pc-top"><span class="pc-logo"><svg class="pc-shield" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2"/><circle cx="6" cy="17" r="2"/><circle cx="18" cy="17" r="2"/><path d="M12 7v4m0 0l-4.5 4.5M12 11l4.5 4.5"/></svg></span><span class="pc-tag pc-ok"><span class="fx-live" style="background:#4ade80;box-shadow:0 0 10px #4ade80"></span>A.I Risk</span></div><div class="pc-name">NIST AI RMF</div><div class="pc-role">Managing risk in A.I systems.</div><div class="pc-detail">A framework for governing, mapping, measuring and managing A.I risk.</div><div class="pc-more"><span>Details</span><b>+</b></div></button>
+                <button class="pc-card" style="--i:4"><div class="pc-top"><span class="pc-logo"><svg class="pc-shield" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3Z"/><polygon points="12 8 13.5 11.5 17 12 13.5 12.5 12 16 10.5 12.5 7 12 10.5 11.5"/></svg></span><span class="pc-tag pc-ok"><span class="fx-live" style="background:#4ade80;box-shadow:0 0 10px #4ade80"></span>UAE</span></div><div class="pc-name">UAE NESA / IA</div><div class="pc-role">National information assurance.</div><div class="pc-detail">UAE requirements for protecting national and critical information systems.</div><div class="pc-more"><span>Details</span><b>+</b></div></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="pc-marquee" id="pcMarquee" aria-hidden="true"></div>
+          <div class="caption" style="padding-top:16px">Hover to pause · Tap cards for detail</div>
+        </div>
+
+        <div class="pc-chain" data-reveal>
+          <svg viewBox="0 0 760 110" fill="none" role="img" aria-label="Trust chain: cloud, models, standards, proof">
+            <line x1="90" y1="44" x2="670" y2="44" stroke="rgba(158,231,255,.5)" stroke-width="1.4" class="dash-flow"/>
+            <g class="node"><rect x="20" y="20" width="140" height="48" rx="4"/><text x="90" y="40" text-anchor="middle" fill="#fff" font-size="11">CLOUD</text><text x="90" y="56" text-anchor="middle" fill="#a7a6a6" font-size="9">sovereign or global</text></g>
+            <g class="node"><rect x="200" y="20" width="140" height="48" rx="4"/><text x="270" y="40" text-anchor="middle" fill="#fff" font-size="11">MODELS</text><text x="270" y="56" text-anchor="middle" fill="#a7a6a6" font-size="9">governed list</text></g>
+            <g class="node"><rect x="420" y="20" width="140" height="48" rx="4"/><text x="490" y="40" text-anchor="middle" fill="#9ee7ff" font-size="11">STANDARDS</text><text x="490" y="56" text-anchor="middle" fill="#a7a6a6" font-size="9">checked against</text></g>
+            <g class="node"><rect x="600" y="20" width="140" height="48" rx="4"/><text x="670" y="40" text-anchor="middle" fill="#fff" font-size="11">PROOF</text><text x="670" y="56" text-anchor="middle" fill="#a7a6a6" font-size="9">verifiable record</text></g>
+            <text x="380" y="98" text-anchor="middle" fill="#a7a6a6" font-size="10" letter-spacing="1.4">WHERE IT RUNS · WHAT IT USES · WHAT IT MEETS · HOW IT PROVES IT</text>
+          </svg>
         </div>
       </div>
     </section>
@@ -2241,6 +2731,57 @@
         requestAnimationFrame(draw);
       };
       requestAnimationFrame(draw);
+    })();
+  </script>
+  <script>
+    /* Partners & Compliance */
+    (() => {
+      const root = document.getElementById('partners');
+      if (!root) return;
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const tabs = [...root.querySelectorAll('.pc-tab')];
+      const panels = [...root.querySelectorAll('.pc-panel')];
+      const barL = root.querySelector('#pcBarL'), barR = root.querySelector('#pcBarR');
+
+      const show = (n, focus) => {
+        tabs.forEach((t, i) => { const on = i === n; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; if (on && focus) t.focus(); });
+        panels.forEach((p, i) => {
+          p.hidden = i !== n;
+          p.classList.remove('is-in');
+          p.querySelectorAll('.pc-card').forEach((c) => { c.classList.remove('open'); c.style.animation = 'none'; void c.offsetWidth; c.style.animation = ''; });
+          if (i === n) { void p.offsetWidth; p.classList.add('is-in'); barL.innerHTML = p.dataset.l; barR.innerHTML = p.dataset.r; }
+        });
+      };
+      tabs.forEach((t, i) => {
+        t.addEventListener('click', () => show(i));
+        t.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowRight') { e.preventDefault(); show((i + 1) % 3, true); }
+          if (e.key === 'ArrowLeft') { e.preventDefault(); show((i + 2) % 3, true); }
+        });
+      });
+
+      root.querySelectorAll('.pc-card').forEach((c) => {
+        c.addEventListener('mousemove', (e) => {
+          const r = c.getBoundingClientRect(), px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+          c.style.setProperty('--mx', (px * 100).toFixed(1) + '%');
+          c.style.setProperty('--my', (py * 100).toFixed(1) + '%');
+          if (!reduce) { c.style.setProperty('--ry', ((px - .5) * 7).toFixed(2) + 'deg'); c.style.setProperty('--rx', ((.5 - py) * 7).toFixed(2) + 'deg'); }
+        });
+        c.addEventListener('mouseleave', () => { c.style.setProperty('--rx', '0deg'); c.style.setProperty('--ry', '0deg'); });
+        c.addEventListener('click', () => c.classList.toggle('open'));
+      });
+
+      const items = [];
+      root.querySelectorAll('.pc-card').forEach((c) => {
+        const name = c.querySelector('.pc-name').textContent;
+        const img = c.querySelector('.pc-logo img');
+        items.push(img ? `<span class="pc-chip"><img src="${img.src}" alt="">${name}</span>` : `<span class="pc-chip std">✓ ${name}</span>`);
+      });
+      const m = root.querySelector('#pcMarquee');
+      const row = (arr, cls) => { const h = arr.join(''); return `<div class="pc-row ${cls}">${h}${h}</div>`; };
+      m.innerHTML = row(items.slice(0, 10), '') + row(items.slice().reverse(), 'rev');
+
+      panels[0].classList.add('is-in');
     })();
   </script>
 </body>
