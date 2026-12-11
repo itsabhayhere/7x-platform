@@ -1328,7 +1328,7 @@
       <div class="wrap">
         <div class="sec-head" data-reveal>
           <div class="eyebrow">The Ecosystem</div>
-          <h2>World&rsquo;s most capable A.I ecosystem</h2>
+          <h2>7X Enterprise (7X Pillar)</h2>
           <p class="lede">Seven pillars orbit one core. Hover a pillar to see where it sits in the system.</p>
         </div>
 
@@ -1345,13 +1345,13 @@
           </div>
           <div style="display:flex;flex-direction:column;gap:18px;height:100%" data-reveal>
             <div class="grid-7" id="pillarList">
-              <div class="pillar" data-i="0"><span>01</span>Connect</div>
-              <div class="pillar" data-i="1"><span>02</span>Enterprise</div>
-              <div class="pillar" data-i="2"><span>03</span>Rabadan</div>
-              <div class="pillar" data-i="3"><span>04</span>Flow</div>
-              <div class="pillar" data-i="4"><span>05</span>Cybersecurity</div>
-              <div class="pillar" data-i="5"><span>06</span>Govern</div>
-              <div class="pillar" data-i="6"><span>07</span>Proof</div>
+              <div class="pillar" data-i="0"><span>01</span>YAS Connect</div>
+              <div class="pillar" data-i="1"><span>02</span>YAS Enterprise</div>
+              <div class="pillar" data-i="2"><span>03</span>YAS Rabadan</div>
+              <div class="pillar" data-i="3"><span>04</span>YAS Flow</div>
+              <div class="pillar" data-i="4"><span>05</span>YAS Cybersecurity</div>
+              <div class="pillar" data-i="5"><span>06</span>YAS Govern</div>
+              <div class="pillar" data-i="6"><span>07</span>YAS Proof</div>
             </div>
             <div class="fx-frame" id="pillarDetail" style="margin-top:0;flex:1;display:flex;flex-direction:column">
               <div class="fx-hud-bar">
@@ -1393,7 +1393,7 @@
     <section class="sec alt" id="control">
       <div class="wrap">
         <div class="sec-head" data-reveal>
-          <div class="eyebrow">Autonomous</div>
+          <div class="eyebrow">Autonomous · BIOM</div>
           <h2>Autonomous A.I control</h2>
           <p class="lede">Drones, satellites and the systems on the ground, working as one network.</p>
         </div>
@@ -1913,7 +1913,7 @@
       (() => {
         const svg = $('orbitSvg');
         const names = ['CONNECT', 'ENTERPRISE', 'RABADAN', 'FLOW', 'CYBERSECURITY', 'GOVERN', 'PROOF'];
-        const cx = 200, cy = 200, R = 138;
+        const cx = 200, cy = 200, R = 122;
         let h = `<defs><radialGradient id="coreG"><stop offset="0" stop-color="#9ee7ff" stop-opacity=".35"/><stop offset="1" stop-color="#9ee7ff" stop-opacity="0"/></radialGradient></defs>
           <circle cx="${cx}" cy="${cy}" r="90" fill="url(#coreG)"/>
           <circle class="rot slow" cx="${cx}" cy="${cy}" r="${R + 34}" stroke="rgba(${CY},.18)" stroke-dasharray="2 8"/>
@@ -1924,12 +1924,18 @@
         names.forEach((n, i) => {
           const [x, y, a] = pos[i], lx = cx + Math.cos(a) * (R + 22), ly = cy + Math.sin(a) * (R + 22) + 3;
           const anchor = Math.abs(Math.cos(a)) < .2 ? 'middle' : Math.cos(a) > 0 ? 'start' : 'end';
-          h += `<g class="orbit-node" data-i="${i}"><circle class="dot" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="8"/><text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="${anchor}">${String(i + 1).padStart(2, '0')}</text></g>`;
+          h += `<g class="orbit-node" data-i="${i}"><circle class="dot" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="8"/><text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="${anchor}" font-size="9.5">${String(i + 1).padStart(2, '0')} · ${n}</text></g>`;
         });
         h += `<circle cx="${cx}" cy="${cy}" r="34" fill="#0b0d10" stroke="rgba(${CY},.7)"/>
           <text x="${cx}" y="${cy + 8}" text-anchor="middle" fill="#fff" font-size="22" font-weight="600" font-family="Poppins, sans-serif">7<tspan fill="#9ee7ff">X</tspan></text>`;
         svg.innerHTML = h;
         const nodes = svg.querySelectorAll('.orbit-node'), pillars = document.querySelectorAll('#pillarList .pillar');
+        const urls = ['pillar-connect.html','pillar-enterprise.html','pillar-rabadan.html','pillar-flow.html','pillar-cybersecurity.html','pillar-govern.html','pillar-proof.html'];
+        nodes.forEach((n, i) => {
+          n.style.cursor = 'pointer';
+          n.addEventListener('mouseenter', () => { const p = pillars[i]; if (p) p.dispatchEvent(new Event('mouseenter')); });
+          n.addEventListener('click', () => { location.href = urls[i]; });
+        });
         const set = (i, on) => { nodes[i].classList.toggle('on', on); pillars[i].classList.toggle('on', on); };
         pillars.forEach((p) => {
           const i = +p.dataset.i;
@@ -1996,7 +2002,19 @@
             const [px, py] = P(n, t), big = n.l === 0;
             x.strokeStyle = `rgba(${CY},.7)`; x.fillStyle = '#0b0d10'; x.lineWidth = 1.2;
             if (n.l === 0) { x.beginPath(); x.arc(px, py, 7, 0, 6.283); x.fill(); x.stroke(); x.fillStyle = '#9ee7ff'; x.beginPath(); x.arc(px, py, 2.2, 0, 6.283); x.fill(); }
-            else if (n.l === 1) { x.beginPath(); x.moveTo(px, py - 6); x.lineTo(px + 6, py); x.lineTo(px, py + 6); x.lineTo(px - 6, py); x.closePath(); x.fill(); x.stroke(); }
+            else if (n.l === 1) {
+              // Sleek tactical UAV drone on AERIAL layer
+              x.save(); x.translate(px, py);
+              x.fillStyle = '#0b0d10'; x.strokeStyle = '#9ee7ff'; x.lineWidth = 1.4;
+              x.beginPath();
+              x.moveTo(0, -10); x.lineTo(3, -3); x.lineTo(14, 3); x.lineTo(14, 5);
+              x.lineTo(3, 3); x.lineTo(2, 9); x.lineTo(5, 11); x.lineTo(-5, 11);
+              x.lineTo(-2, 9); x.lineTo(-3, 3); x.lineTo(-14, 5); x.lineTo(-14, 3);
+              x.lineTo(-3, -3); x.closePath();
+              x.fill(); x.stroke();
+              x.fillStyle = '#9ee7ff'; x.beginPath(); x.arc(0, -4, 1.8, 0, 6.283); x.fill();
+              x.restore();
+            }
             else { x.fillRect(px - 5, py - 5, 10, 10); x.strokeRect(px - 5, py - 5, 10, 10); }
           });
         };
@@ -2155,13 +2173,13 @@
     })();
     (() => {
       const data = [
-        ['01 · CONNECT', 'ONLINE', '7X Connect Mesh', 'Unified orbital, aerial, and ground communications with automatic multi-path failover.', '1.8 ms', '99.99%', 'MULTI-LINK'],
-        ['02 · ENTERPRISE', 'SYNCED', 'Enterprise Operations', 'Mission-critical resource planning, fleet scheduling, and live operational visibility.', '2.1 ms', '99.98%', 'SYNCED'],
-        ['03 · RABADAN', 'ACTIVE', 'Rabadan Autonomous Core', 'Real-time orchestration across orbital, aerial, and ground assets with deterministic fallback.', '1.4 ms', '99.99%', 'AUTONOMOUS'],
-        ['04 · FLOW', 'NOMINAL', 'Flow Data Pipeline', 'High-throughput telemetry routing from edge sensors to command centers without bottlenecks.', '0.9 ms', '99.99%', 'STREAMING'],
-        ['05 · CYBERSECURITY', 'ARMED', 'Zero-Trust Defence', 'End-to-end encrypted links, hardware attestation, and continuous anomaly isolation.', '1.1 ms', '100.0%', 'HARDENED'],
-        ['06 · GOVERN', 'VERIFIED', 'Rules & Governance', 'Enforces rules of engagement and holds high-stakes decisions for human authorization.', '1.5 ms', '99.99%', 'ROE LOCKED'],
-        ['07 · PROOF', 'IMMUTABLE', 'Cryptographic Audit', 'Every action, telemetry packet, and human approval is sealed into an immutable audit trail.', '0.6 ms', '100.0%', 'VERIFIED']
+        ['01 · YAS CONNECT', 'BUILT', 'Connect your existing systems', 'Proven adapters, second-person approval, and one-step rollback without rewriting legacy systems.', 'ERP · CRM', 'SEPARATION', 'HOLD · NEVER GUESS', 'pillar-connect.html'],
+        ['02 · YAS ENTERPRISE', 'BUILT', 'Work on your enterprise data', 'Agents with named owners, role-limited tools, and cited answers from your own records.', '49 TESTS', 'LIVE ERP', 'LEADER + WORKER', 'pillar-enterprise.html'],
+        ['03 · YAS RABADAN', 'BUILT', 'Run it on a private LLM', 'Eleven models in one list with a model governor that keeps sensitive data inside your boundary.', '11 MODELS', 'LOCAL + CLOUD', 'MODEL GOVERNOR', 'pillar-rabadan.html'],
+        ['04 · YAS FLOW', 'BUILT', 'Deliver agentic workflows', 'Tested workflows with human checkpoints, read-back verification, and durable inbox/outbox.', '5 STEPS', 'DURABLE', 'HUMAN GATE', 'pillar-flow.html'],
+        ['05 · YAS CYBERSECURITY', 'BUILT', 'Protect every step', 'Eight code checks outside the model, encrypted secrets, and fail-closed enforcement.', '8 CHECKS', 'FAIL CLOSED', 'POST-QUANTUM', 'pillar-cybersecurity.html'],
+        ['06 · YAS GOVERN', 'BUILT', 'Decide what every agent may do', 'Policy as code outside the model: allow, hold for a named person, or block by default.', 'ED25519', 'SHA-256', 'DEFAULT DENY', 'pillar-govern.html'],
+        ['07 · YAS PROOF', 'BUILT', 'Prove what happened', 'Every decision signed into a tamper-evident SHA-256 hash chain verifiable offline.', 'AGOV-AUDIT/1', 'OFFLINE', 'TAMPER-EVIDENT', 'pillar-proof.html']
       ];
       const list = document.querySelectorAll('#pillarList .pillar');
       const setPillar = (idx) => {
@@ -2173,7 +2191,7 @@
       list.forEach((el, i) => {
         el.style.cursor = 'pointer';
         el.addEventListener('mouseenter', () => setPillar(i));
-        el.addEventListener('click', () => setPillar(i));
+        el.addEventListener('click', () => { location.href = data[i][7]; });
       });
       setPillar(2);
     })();
@@ -2361,7 +2379,7 @@
       (() => {
         const svg = $('orbitSvg');
         const names = ['CONNECT', 'ENTERPRISE', 'RABADAN', 'FLOW', 'CYBERSECURITY', 'GOVERN', 'PROOF'];
-        const cx = 200, cy = 200, R = 138;
+        const cx = 200, cy = 200, R = 122;
         let h = `<defs><radialGradient id="coreG"><stop offset="0" stop-color="#9ee7ff" stop-opacity=".35"/><stop offset="1" stop-color="#9ee7ff" stop-opacity="0"/></radialGradient></defs>
           <circle cx="${cx}" cy="${cy}" r="90" fill="url(#coreG)"/>
           <circle class="rot slow" cx="${cx}" cy="${cy}" r="${R + 34}" stroke="rgba(${CY},.18)" stroke-dasharray="2 8"/>
@@ -2372,12 +2390,18 @@
         names.forEach((n, i) => {
           const [x, y, a] = pos[i], lx = cx + Math.cos(a) * (R + 22), ly = cy + Math.sin(a) * (R + 22) + 3;
           const anchor = Math.abs(Math.cos(a)) < .2 ? 'middle' : Math.cos(a) > 0 ? 'start' : 'end';
-          h += `<g class="orbit-node" data-i="${i}"><circle class="dot" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="8"/><text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="${anchor}">${String(i + 1).padStart(2, '0')}</text></g>`;
+          h += `<g class="orbit-node" data-i="${i}"><circle class="dot" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="8"/><text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="${anchor}" font-size="9.5">${String(i + 1).padStart(2, '0')} · ${n}</text></g>`;
         });
         h += `<circle cx="${cx}" cy="${cy}" r="34" fill="#0b0d10" stroke="rgba(${CY},.7)"/>
           <text x="${cx}" y="${cy + 8}" text-anchor="middle" fill="#fff" font-size="22" font-weight="600" font-family="Poppins, sans-serif">7<tspan fill="#9ee7ff">X</tspan></text>`;
         svg.innerHTML = h;
         const nodes = svg.querySelectorAll('.orbit-node'), pillars = document.querySelectorAll('#pillarList .pillar');
+        const urls = ['pillar-connect.html','pillar-enterprise.html','pillar-rabadan.html','pillar-flow.html','pillar-cybersecurity.html','pillar-govern.html','pillar-proof.html'];
+        nodes.forEach((n, i) => {
+          n.style.cursor = 'pointer';
+          n.addEventListener('mouseenter', () => { const p = pillars[i]; if (p) p.dispatchEvent(new Event('mouseenter')); });
+          n.addEventListener('click', () => { location.href = urls[i]; });
+        });
         const set = (i, on) => { nodes[i].classList.toggle('on', on); pillars[i].classList.toggle('on', on); };
         pillars.forEach((p) => {
           const i = +p.dataset.i;
@@ -2444,7 +2468,19 @@
             const [px, py] = P(n, t), big = n.l === 0;
             x.strokeStyle = `rgba(${CY},.7)`; x.fillStyle = '#0b0d10'; x.lineWidth = 1.2;
             if (n.l === 0) { x.beginPath(); x.arc(px, py, 7, 0, 6.283); x.fill(); x.stroke(); x.fillStyle = '#9ee7ff'; x.beginPath(); x.arc(px, py, 2.2, 0, 6.283); x.fill(); }
-            else if (n.l === 1) { x.beginPath(); x.moveTo(px, py - 6); x.lineTo(px + 6, py); x.lineTo(px, py + 6); x.lineTo(px - 6, py); x.closePath(); x.fill(); x.stroke(); }
+            else if (n.l === 1) {
+              // Sleek tactical UAV drone on AERIAL layer
+              x.save(); x.translate(px, py);
+              x.fillStyle = '#0b0d10'; x.strokeStyle = '#9ee7ff'; x.lineWidth = 1.4;
+              x.beginPath();
+              x.moveTo(0, -10); x.lineTo(3, -3); x.lineTo(14, 3); x.lineTo(14, 5);
+              x.lineTo(3, 3); x.lineTo(2, 9); x.lineTo(5, 11); x.lineTo(-5, 11);
+              x.lineTo(-2, 9); x.lineTo(-3, 3); x.lineTo(-14, 5); x.lineTo(-14, 3);
+              x.lineTo(-3, -3); x.closePath();
+              x.fill(); x.stroke();
+              x.fillStyle = '#9ee7ff'; x.beginPath(); x.arc(0, -4, 1.8, 0, 6.283); x.fill();
+              x.restore();
+            }
             else { x.fillRect(px - 5, py - 5, 10, 10); x.strokeRect(px - 5, py - 5, 10, 10); }
           });
         };
@@ -2603,13 +2639,13 @@
     })();
     (() => {
       const data = [
-        ['01 · CONNECT', 'ONLINE', '7X Connect Mesh', 'Unified orbital, aerial, and ground communications with automatic multi-path failover.', '1.8 ms', '99.99%', 'MULTI-LINK'],
-        ['02 · ENTERPRISE', 'SYNCED', 'Enterprise Operations', 'Mission-critical resource planning, fleet scheduling, and live operational visibility.', '2.1 ms', '99.98%', 'SYNCED'],
-        ['03 · RABADAN', 'ACTIVE', 'Rabadan Autonomous Core', 'Real-time orchestration across orbital, aerial, and ground assets with deterministic fallback.', '1.4 ms', '99.99%', 'AUTONOMOUS'],
-        ['04 · FLOW', 'NOMINAL', 'Flow Data Pipeline', 'High-throughput telemetry routing from edge sensors to command centers without bottlenecks.', '0.9 ms', '99.99%', 'STREAMING'],
-        ['05 · CYBERSECURITY', 'ARMED', 'Zero-Trust Defence', 'End-to-end encrypted links, hardware attestation, and continuous anomaly isolation.', '1.1 ms', '100.0%', 'HARDENED'],
-        ['06 · GOVERN', 'VERIFIED', 'Rules & Governance', 'Enforces rules of engagement and holds high-stakes decisions for human authorization.', '1.5 ms', '99.99%', 'ROE LOCKED'],
-        ['07 · PROOF', 'IMMUTABLE', 'Cryptographic Audit', 'Every action, telemetry packet, and human approval is sealed into an immutable audit trail.', '0.6 ms', '100.0%', 'VERIFIED']
+        ['01 · YAS CONNECT', 'BUILT', 'Connect your existing systems', 'Proven adapters, second-person approval, and one-step rollback without rewriting legacy systems.', 'ERP · CRM', 'SEPARATION', 'HOLD · NEVER GUESS', 'pillar-connect.html'],
+        ['02 · YAS ENTERPRISE', 'BUILT', 'Work on your enterprise data', 'Agents with named owners, role-limited tools, and cited answers from your own records.', '49 TESTS', 'LIVE ERP', 'LEADER + WORKER', 'pillar-enterprise.html'],
+        ['03 · YAS RABADAN', 'BUILT', 'Run it on a private LLM', 'Eleven models in one list with a model governor that keeps sensitive data inside your boundary.', '11 MODELS', 'LOCAL + CLOUD', 'MODEL GOVERNOR', 'pillar-rabadan.html'],
+        ['04 · YAS FLOW', 'BUILT', 'Deliver agentic workflows', 'Tested workflows with human checkpoints, read-back verification, and durable inbox/outbox.', '5 STEPS', 'DURABLE', 'HUMAN GATE', 'pillar-flow.html'],
+        ['05 · YAS CYBERSECURITY', 'BUILT', 'Protect every step', 'Eight code checks outside the model, encrypted secrets, and fail-closed enforcement.', '8 CHECKS', 'FAIL CLOSED', 'POST-QUANTUM', 'pillar-cybersecurity.html'],
+        ['06 · YAS GOVERN', 'BUILT', 'Decide what every agent may do', 'Policy as code outside the model: allow, hold for a named person, or block by default.', 'ED25519', 'SHA-256', 'DEFAULT DENY', 'pillar-govern.html'],
+        ['07 · YAS PROOF', 'BUILT', 'Prove what happened', 'Every decision signed into a tamper-evident SHA-256 hash chain verifiable offline.', 'AGOV-AUDIT/1', 'OFFLINE', 'TAMPER-EVIDENT', 'pillar-proof.html']
       ];
       const list = document.querySelectorAll('#pillarList .pillar');
       const setPillar = (idx) => {
@@ -2621,7 +2657,7 @@
       list.forEach((el, i) => {
         el.style.cursor = 'pointer';
         el.addEventListener('mouseenter', () => setPillar(i));
-        el.addEventListener('click', () => setPillar(i));
+        el.addEventListener('click', () => { location.href = data[i][7]; });
       });
       setPillar(2);
     })();
