@@ -1546,6 +1546,107 @@
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     }
 
+
+    /* ---------- Unified Ecosystem diagram ---------- */
+    .ue { position:relative; margin-top:0; margin-bottom:28px; }
+    .ue .fx-body { position:relative; display:grid; gap:18px; padding:22px; }
+    .ue .fx-body > * { position:relative; z-index:1; }
+    .ue .ue-svg { position:absolute; inset:0; width:100%; height:100%; z-index:0; pointer-events:none; overflow:visible; }
+    .ue-svg path { fill:none; stroke-linecap:round; }
+    .ue-svg .ln { stroke:rgba(var(--cyan-rgb),.32); stroke-width:1.2; }
+    .ue-svg .fl { stroke:var(--cyan); stroke-width:1.8; stroke-dasharray:3 16; animation:ueDash 1.6s linear infinite; filter:drop-shadow(0 0 3px var(--cyan)); }
+    .ue-svg .fl.rev { animation-direction:reverse; }
+    .ue-svg circle { fill:var(--cyan); filter:drop-shadow(0 0 4px var(--cyan)); }
+    @keyframes ueDash { to { stroke-dashoffset:-19; } }
+
+    .ue-title { text-align:center; }
+    .ue-title h3 { font-size:clamp(22px,3vw,34px); font-weight:500; letter-spacing:-.02em; }
+    .ue-title h3 b { color:var(--cyan); font-weight:500; }
+    .ue-title p { margin:4px auto 0; max-width:640px; font-size:13.5px; color:var(--muted); line-height:1.6; }
+
+    .ue-flow { display:grid; grid-template-columns:repeat(4,1fr); gap:34px; }
+    .ue-chip { border:1px solid rgba(var(--cyan-rgb),.3); background:rgba(8,9,12,.85); padding:12px 16px; display:flex; gap:12px; align-items:center; }
+    .ue-chip .g { width:34px; height:34px; flex:none; display:grid; place-items:center; border:1px solid rgba(var(--cyan-rgb),.35); background:rgba(var(--cyan-rgb),.07); color:var(--cyan); font:500 16px var(--mono); }
+    .ue-chip b { display:block; font:500 12px var(--mono); letter-spacing:.1em; color:#fff; text-transform:uppercase; }
+    .ue-chip span { display:block; font-size:12px; color:var(--muted); line-height:1.35; }
+
+    .ue-main { display:grid; grid-template-columns:230px 1fr 230px; gap:44px; align-items:stretch; }
+    .ue-panel { border:1px solid rgba(var(--cyan-rgb),.22); background:rgba(8,9,12,.85); padding:14px; display:flex; flex-direction:column; gap:8px; }
+    .ue-panel > h4 { font:500 11px var(--mono); letter-spacing:.14em; text-transform:uppercase; color:var(--cyan); text-align:center; }
+    .ue-panel > h4 small { display:block; margin-top:2px; font-size:10px; letter-spacing:.06em; color:var(--nav); text-transform:none; }
+    .ue-item { flex:1; display:flex; gap:10px; align-items:center; border:1px solid var(--line); background:rgba(255,255,255,.02); padding:7px 10px; transition:border-color .3s, background .3s; }
+    .ue-item:hover { border-color:rgba(var(--cyan-rgb),.5); background:rgba(var(--cyan-rgb),.06); }
+    .ue-item .g { width:26px; height:26px; flex:none; display:grid; place-items:center; color:var(--cyan); font-size:14px; border:1px solid rgba(var(--cyan-rgb),.3); }
+    .ue-item b { display:block; font-size:12.5px; font-weight:500; color:#fff; line-height:1.25; }
+    .ue-item span { display:block; font-size:10.5px; color:var(--muted); line-height:1.3; }
+
+    .ue-core { border:1px solid rgba(var(--cyan-rgb),.45); background:rgba(var(--cyan-rgb),.03); padding:16px; display:flex; flex-direction:column; gap:8px; box-shadow:0 0 36px rgba(var(--cyan-rgb),.1), inset 0 0 40px rgba(var(--cyan-rgb),.04); }
+    .ue-core > h4 { text-align:center; font-size:20px; font-weight:500; letter-spacing:-.01em; }
+    .ue-core > h4 b { color:var(--cyan); font-weight:500; }
+    .ue-core > h4 small { display:block; font:500 10.5px var(--mono); letter-spacing:.14em; color:var(--nav); text-transform:uppercase; margin-top:2px; }
+    .ue-pill { display:grid; grid-template-columns:34px 1fr auto; gap:12px; align-items:center; border:1px solid rgba(var(--cyan-rgb),.25); background:linear-gradient(90deg,rgba(var(--cyan-rgb),.10),rgba(255,255,255,.015)); padding:8px 14px; flex:1; transition:transform .3s var(--ease), border-color .3s, box-shadow .3s; }
+    .ue-pill:hover, .ue-pill.on { transform:translateX(4px); border-color:rgba(var(--cyan-rgb),.75); box-shadow:0 0 22px rgba(var(--cyan-rgb),.16); }
+    .ue-pill .n { font:500 12px var(--mono); color:var(--cyan); }
+    .ue-pill b { display:block; font-size:14.5px; font-weight:500; letter-spacing:.01em; }
+    .ue-pill small { display:block; font-size:11.5px; color:var(--muted); line-height:1.35; }
+    .ue-pill i { font-style:normal; color:var(--cyan); opacity:.7; }
+    .ue-fabric { text-align:center; border:1px dashed rgba(var(--cyan-rgb),.4); padding:9px 12px; }
+    .ue-fabric b { font:500 13px var(--mono); letter-spacing:.2em; color:var(--cyan); }
+    .ue-fabric span { display:block; font-size:11.5px; color:var(--muted); margin-top:2px; }
+
+    .ue-box { border:1px solid rgba(var(--cyan-rgb),.22); background:rgba(8,9,12,.85); padding:14px 16px; }
+    .ue-box > h4 { font:500 11px var(--mono); letter-spacing:.14em; text-transform:uppercase; color:var(--cyan); margin-bottom:12px; display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+    .ue-box > h4 small { color:var(--nav); letter-spacing:.08em; text-transform:none; font-size:10.5px; }
+
+    .ue-proc { display:grid; grid-template-columns:repeat(6,1fr); gap:14px; }
+    .ue-step { border:1px solid var(--line); background:rgba(255,255,255,.02); padding:10px 8px; text-align:center; }
+    .ue-step .n { font:500 10px var(--mono); color:var(--cyan); letter-spacing:.1em; }
+    .ue-step b { display:block; font-size:12px; font-weight:500; margin-top:3px; }
+    .ue-step span { display:block; font-size:10.5px; color:var(--muted); line-height:1.3; margin-top:2px; }
+
+    .ue-lower { display:grid; grid-template-columns:1.35fr 1fr; gap:18px; align-items:stretch; }
+    .ue-case { display:grid; grid-template-columns:repeat(6,1fr); gap:14px; }
+    .ue-node { border:1px solid rgba(var(--cyan-rgb),.28); background:rgba(255,255,255,.02); padding:10px 6px; text-align:center; transition:border-color .35s, background .35s, box-shadow .35s; }
+    .ue-node .g { display:block; font-size:20px; color:var(--cyan); line-height:1.2; }
+    .ue-node b { display:block; font-size:12px; font-weight:500; margin-top:3px; }
+    .ue-node span { display:block; font-size:10px; color:var(--muted); line-height:1.3; margin-top:2px; }
+    .ue-node em { display:block; font:500 9px var(--mono); font-style:normal; letter-spacing:.1em; color:var(--cyan); margin-top:5px; text-transform:uppercase; }
+    .ue-node.on { border-color:var(--cyan); background:rgba(var(--cyan-rgb),.12); box-shadow:0 0 22px rgba(var(--cyan-rgb),.3); }
+    .ue-note { margin-top:12px; font-size:12px; line-height:1.6; color:var(--muted); border-top:1px solid var(--line); padding-top:10px; }
+    .ue-note b { color:#fff; font-weight:500; }
+    .ue-trio { display:grid; gap:10px; }
+    .ue-trio > div { border:1px solid var(--line); background:rgba(255,255,255,.02); padding:10px 12px; }
+    .ue-trio b { font:500 12px var(--mono); letter-spacing:.1em; color:var(--cyan); }
+    .ue-trio b small { font:500 10px var(--sans, inherit); letter-spacing:0; color:var(--nav); margin-left:6px; }
+    .ue-trio p { font-size:12px; line-height:1.5; color:var(--muted); margin-top:3px; }
+
+    .ue-bottom { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+    .ue-tags { display:flex; flex-wrap:wrap; gap:8px; }
+    .ue-tag { display:inline-flex; flex-direction:column; border:1px solid var(--line); background:rgba(255,255,255,.02); padding:7px 12px; font-size:12px; font-weight:500; line-height:1.25; }
+    .ue-tag small { font-size:10.5px; font-weight:400; color:var(--muted); }
+    .ue-tag.ok { border-color:rgba(74,222,128,.25); }
+    .ue-tag.ok::before { content:'✓ '; color:#4ade80; }
+    .ue-tag.ok { display:inline-block; }
+    .ue-tag.ok small { display:block; }
+    .ue-tagline { text-align:center; font:500 12px var(--mono); letter-spacing:.3em; color:var(--nav); padding-top:4px; }
+    .ue-tagline b { color:var(--cyan); font-weight:500; }
+
+    @media (max-width: 1060px) {
+      .ue-main { grid-template-columns:1fr 1fr; gap:18px; }
+      .ue-main .ue-core { grid-column:1 / -1; order:-1; }
+      .ue-flow { grid-template-columns:repeat(2,1fr); gap:14px; }
+      .ue-proc, .ue-case { grid-template-columns:repeat(3,1fr); }
+      .ue-lower, .ue-bottom { grid-template-columns:1fr; }
+    }
+    @media (max-width: 700px) {
+      .ue .ue-svg { display:none; }
+      .ue-main { grid-template-columns:1fr; }
+      .ue-flow { grid-template-columns:1fr; }
+      .ue-proc, .ue-case { grid-template-columns:repeat(2,1fr); }
+      .ue .fx-body { padding:14px; }
+    }
+    @media (prefers-reduced-motion: reduce) { .ue-svg .fl { animation:none !important; } }
+
     @media (max-width: 900px) {
 
       .grid-3,
@@ -1749,6 +1850,132 @@
           <p class="lede">Seven pillars orbit one core. Hover a pillar to see where it sits in the system.</p>
         </div>
 
+        <!-- UNIFIED ECOSYSTEM DIAGRAM -->
+        <div class="fx-frame ue" id="ue">
+          <div class="fx-hud-bar">
+            <span class="fx-live-wrap"><span class="fx-live"></span>YAS ECOSYSTEM // UNIFIED MAP</span>
+            <span class="dim">DATA → VERIFIED OUTCOMES</span>
+          </div>
+          <div class="fx-body">
+
+            <div class="ue-title">
+              <h3>7X <b>Ecosystem</b></h3>
+              <p>Seven pillars, one core: Interlink connects, Sky Rabadan carries, iHead hands off to the field. From data to verified outcomes.</p>
+            </div>
+
+            <div class="ue-flow">
+              <div class="ue-chip"><span class="g">◧</span><div><b>Data comes from</b><span>Multiple sources</span></div></div>
+              <div class="ue-chip"><span class="g">⚙</span><div><b>Processes</b><span>7 pillars, unified</span></div></div>
+              <div class="ue-chip"><span class="g">◎</span><div><b>Outcome</b><span>Execute, orchestrate, deliver</span></div></div>
+              <div class="ue-chip"><span class="g">▲</span><div><b>Benefits</b><span>Measurable impact</span></div></div>
+            </div>
+
+            <div class="ue-main">
+              <div class="ue-panel" id="ueIn">
+                <h4>Data inputs<small>Structured &amp; unstructured</small></h4>
+                <div class="ue-item"><span class="g">◉</span><div><b>People &amp; Identity</b><span>Users, roles, access</span></div></div>
+                <div class="ue-item"><span class="g">▤</span><div><b>Enterprise Systems</b><span>ERP, CRM, HR, Finance</span></div></div>
+                <div class="ue-item"><span class="g">⚒</span><div><b>Operations &amp; Assets</b><span>IT, OT, IoT, Facilities</span></div></div>
+                <div class="ue-item"><span class="g">◍</span><div><b>Customer &amp; Market Data</b><span>Interactions, demand, trends</span></div></div>
+                <div class="ue-item"><span class="g">⚖</span><div><b>Government &amp; Regulatory</b><span>Policies, compliance, standards</span></div></div>
+                <div class="ue-item"><span class="g">✦</span><div><b>Space &amp; Geospatial</b><span>Satellite, EO, location</span></div></div>
+                <div class="ue-item"><span class="g">⛁</span><div><b>External Data</b><span>Suppliers, partners, open data</span></div></div>
+              </div>
+
+              <div class="ue-core" id="ueCore">
+                <h4>YAS · <b>7 Pillars</b><small>Integrated processing &amp; orchestration</small></h4>
+                <a class="ue-pill" href="pillar-connect.html"><span class="n">01</span><div><b>YAS Connect</b><small>Connect your existing systems · Interlink</small></div><i>→</i></a>
+                <a class="ue-pill" href="pillar-enterprise.html"><span class="n">02</span><div><b>YAS Enterprise</b><small>Work on your enterprise data</small></div><i>→</i></a>
+                <a class="ue-pill" href="pillar-rabadan.html"><span class="n">03</span><div><b>YAS Rabadan</b><small>Run it on a private LLM</small></div><i>→</i></a>
+                <a class="ue-pill" href="pillar-flow.html"><span class="n">04</span><div><b>YAS Flow</b><small>Deliver agentic workflows</small></div><i>→</i></a>
+                <a class="ue-pill" href="pillar-cybersecurity.html"><span class="n">05</span><div><b>YAS Cybersecurity</b><small>Protect every step</small></div><i>→</i></a>
+                <a class="ue-pill" href="pillar-govern.html"><span class="n">06</span><div><b>YAS Govern</b><small>Decide what every agent may do</small></div><i>→</i></a>
+                <a class="ue-pill" href="pillar-proof.html"><span class="n">07</span><div><b>YAS Proof</b><small>Prove what happened</small></div><i>→</i></a>
+                <div class="ue-fabric"><b>INTERLINK</b><span>The universal connection fabric · Discover · Map · Configure · Connect · Orchestrate · Verify</span></div>
+              </div>
+
+              <div class="ue-panel" id="ueOut">
+                <h4>Outcomes<small>Real-world execution</small></h4>
+                <div class="ue-item"><span class="g">✈</span><div><b>Connected Services</b><span>Travel, logistics, mobility</span></div></div>
+                <div class="ue-item"><span class="g">▥</span><div><b>Operational Excellence</b><span>Enterprise, assets, supply chain</span></div></div>
+                <div class="ue-item"><span class="g">⛨</span><div><b>Compliance &amp; Security</b><span>Regulatory, risk, cyber</span></div></div>
+                <div class="ue-item"><span class="g">✦</span><div><b>Space &amp; Remote Operations</b><span>Connectivity, monitoring, response</span></div></div>
+                <div class="ue-item"><span class="g">▲</span><div><b>Business Growth</b><span>Revenue, cost, productivity</span></div></div>
+                <div class="ue-item"><span class="g">◍</span><div><b>Citizen &amp; Customer Experience</b><span>Faster, simpler, personalised</span></div></div>
+                <div class="ue-item"><span class="g">✓</span><div><b>Verified Outcomes</b><span>Evidence, audit, certification</span></div></div>
+              </div>
+            </div>
+
+            <div class="ue-box" id="ueProcBox">
+              <h4>Unified processing<small>Same path for every request</small></h4>
+              <div class="ue-proc">
+                <div class="ue-step"><div class="n">01</div><b>Ingest &amp; Integrate</b><span>Connect &amp; collect</span></div>
+                <div class="ue-step"><div class="n">02</div><b>Clean &amp; Enrich</b><span>Quality &amp; context</span></div>
+                <div class="ue-step"><div class="n">03</div><b>Analyze &amp; Understand</b><span>AI &amp; intelligence</span></div>
+                <div class="ue-step"><div class="n">04</div><b>Decide &amp; Orchestrate</b><span>Policy, authority, control</span></div>
+                <div class="ue-step"><div class="n">05</div><b>Execute</b><span>Digital, human, physical</span></div>
+                <div class="ue-step"><div class="n">06</div><b>Verify &amp; Prove</b><span>Evidence &amp; audit</span></div>
+              </div>
+            </div>
+
+            <div class="ue-lower">
+              <div class="ue-box" id="ueCaseBox">
+                <h4>Use case · Remote asset operation<small>e.g. Oil &amp; Gas</small></h4>
+                <div class="ue-case" id="ueCase">
+                  <div class="ue-node"><span class="g">▣</span><b>Command</b><span>Enterprise</span><em>YAS Enterprise</em></div>
+                  <div class="ue-node"><span class="g">∞</span><b>Interlink</b><span>Map &amp; connect</span><em>YAS Connect</em></div>
+                  <div class="ue-node"><span class="g">✦</span><b>Sky Rabadan</b><span>Satellite route</span><em>YAS Rabadan</em></div>
+                  <div class="ue-node"><span class="g">⌁</span><b>iHead</b><span>Site gateway</span><em>Field edge</em></div>
+                  <div class="ue-node"><span class="g">⚒</span><b>Asset</b><span>Operate &amp; collect</span><em>Remote site</em></div>
+                  <div class="ue-node"><span class="g">✓</span><b>Verified outcome</b><span>Signed record</span><em>YAS Proof</em></div>
+                </div>
+                <p class="ue-note"><b>On every step:</b> YAS Govern authorises, YAS Cybersecurity protects, YAS Flow holds the human checkpoints, and YAS Proof records. If the terrestrial link drops, Interlink switches the route to satellite and the operation continues.</p>
+              </div>
+
+              <div class="ue-box">
+                <h4>Interlink × Sky Rabadan × iHead<small>How they work together</small></h4>
+                <div class="ue-trio">
+                  <div><b>INTERLINK<small>the intelligence connector</small></b><p>Understands the request, maps the right interface, picks the best route (fibre, cloud, cellular or satellite) and orchestrates the flow end to end.</p></div>
+                  <div><b>SKY RABADAN<small>the sovereign transport</small></b><p>Secure, resilient satellite connectivity for remote, mobile and hard-to-reach locations on land, sea and air.</p></div>
+                  <div><b>iHEAD<small>the field handoff</small></b><p>Connects phones, sensors, machines, vehicles and industrial systems to execute, collect and return real-time data.</p></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="ue-bottom">
+              <div class="ue-box">
+                <h4>The result · Measurable benefits</h4>
+                <div class="ue-tags">
+                  <span class="ue-tag ok">Faster execution<small>Time-to-outcome ↓</small></span>
+                  <span class="ue-tag ok">Lower cost<small>Efficiency ↑</small></span>
+                  <span class="ue-tag ok">Higher security<small>Resilience &amp; trust ↑</small></span>
+                  <span class="ue-tag ok">Better decisions<small>AI-driven &amp; governed</small></span>
+                  <span class="ue-tag ok">Improved experience<small>Citizen, customer, employee</small></span>
+                  <span class="ue-tag ok">Sovereign &amp; scalable<small>UAE → Global</small></span>
+                  <span class="ue-tag ok">Verified &amp; compliant<small>Evidence, audit, standards</small></span>
+                </div>
+              </div>
+              <div class="ue-box">
+                <h4>Applicable sectors</h4>
+                <div class="ue-tags">
+                  <span class="ue-tag">Government &amp; Public</span>
+                  <span class="ue-tag">Energy · Oil &amp; Gas</span>
+                  <span class="ue-tag">Aviation &amp; Space</span>
+                  <span class="ue-tag">Defence &amp; Security</span>
+                  <span class="ue-tag">Logistics &amp; Supply Chain</span>
+                  <span class="ue-tag">Finance &amp; Insurance</span>
+                  <span class="ue-tag">Healthcare &amp; Life Sciences</span>
+                  <span class="ue-tag">Smart Cities</span>
+                  <span class="ue-tag">Manufacturing &amp; Industry</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="ue-tagline">ONE ECOSYSTEM · SEVEN PILLARS · <b>VERIFIED OUTCOMES</b></div>
+          </div>
+          <div class="caption">Illustrative diagram</div>
+        </div>
+
         <div class="eco-layout">
           <div class="fx-frame" data-reveal>
             <div class="fx-hud-bar">
@@ -1802,6 +2029,32 @@
             ACTIVE &nbsp;//&nbsp; <b>04</b> FLOW · NOMINAL &nbsp;//&nbsp; <b>05</b> CYBERSECURITY · ARMED &nbsp;//&nbsp;
             <b>06</b> GOVERN · VERIFIED &nbsp;//&nbsp; <b>07</b> PROOF · IMMUTABLE &nbsp;//&nbsp;
           </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2.5. ECOSYSTEM GALLERY -->
+    <section class="sec" id="gallery" style="padding-top:20px">
+      <div class="wrap">
+        <div class="fx-frame" data-reveal style="margin-top:0">
+          <div class="fx-hud-bar">
+            <span class="fx-live-wrap"><span class="fx-live"></span>ECOSYSTEM VISUALS · LIVE PREVIEW</span>
+            <span class="dim" id="galTitle">Neon YAS Ecosystem Dashboard</span>
+          </div>
+          <div style="position:relative;overflow:hidden;aspect-ratio:16/9">
+            <div id="galTrack" style="position:relative;width:100%;height:100%">
+              <img src="public/Neon YAS Ecosystem Dashboard.png" alt="Neon YAS Ecosystem Dashboard" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:1;transition:opacity .9s ease">
+              <img src="public/YAS Connect Neon Ecosystem Dashboard.png" alt="YAS Connect Neon Ecosystem Dashboard" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s ease">
+              <img src="public/YAS Cybersecurity Neon Ecosystem Dashboard.png" alt="YAS Cybersecurity Neon Ecosystem Dashboard" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s ease">
+              <img src="public/YAS Database Neon Ecosystem Infographic.png" alt="YAS Database Neon Ecosystem Infographic" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s ease">
+              <img src="public/YAS Ecosystem Neon Intelligence Dashboard.png" alt="YAS Ecosystem Neon Intelligence Dashboard" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s ease">
+              <img src="public/YAS Govern Neon Governance Dashboard.png" alt="YAS Govern Neon Governance Dashboard" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s ease">
+              <img src="public/YAS Rabdaan Neon Connectivity Ecosystem.png" alt="YAS Rabdaan Neon Connectivity Ecosystem" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s ease">
+            </div>
+            <button id="galPrev" aria-label="Previous slide" style="position:absolute;left:14px;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;border:1px solid rgba(158,231,255,.35);background:rgba(5,5,5,.75);color:#fff;cursor:pointer;font:16px var(--mono)">‹</button>
+            <button id="galNext" aria-label="Next slide" style="position:absolute;right:14px;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;border:1px solid rgba(158,231,255,.35);background:rgba(5,5,5,.75);color:#fff;cursor:pointer;font:16px var(--mono)">›</button>
+          </div>
+          <div id="galDots" style="display:flex;justify-content:center;gap:8px;padding:12px;border-top:1px solid var(--line)"></div>
         </div>
       </div>
     </section>
@@ -2782,6 +3035,124 @@
       m.innerHTML = row(items.slice(0, 10), '') + row(items.slice().reverse(), 'rev');
 
       panels[0].classList.add('is-in');
+    })();
+  </script>
+  <script>
+    (() => {
+      const root = document.getElementById('ue');
+      if (!root) return;
+      const body = root.querySelector('.fx-body');
+      const NS = 'http://www.w3.org/2000/svg';
+      let svg = null;
+      const O = () => body.getBoundingClientRect();
+      const box = (el) => { const r = el.getBoundingClientRect(), o = O(); return { l:r.left-o.left, r:r.right-o.left, t:r.top-o.top, b:r.bottom-o.top, cx:(r.left+r.right)/2-o.left, cy:(r.top+r.bottom)/2-o.top }; };
+      const add = (tag, a, cls) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); if (cls) e.setAttribute('class', cls); svg.appendChild(e); return e; };
+      const link = (d, rev) => { add('path', { d }, 'ln'); add('path', { d }, 'fl' + (rev ? ' rev' : '')); };
+      const dot = (x, y) => add('circle', { cx:x, cy:y, r:2.5 });
+      const q = (sel) => [...root.querySelectorAll(sel)];
+
+      const draw = () => {
+        if (svg) svg.remove();
+        svg = document.createElementNS(NS, 'svg');
+        svg.setAttribute('class', 'ue-svg');
+        svg.setAttribute('aria-hidden', 'true');
+        body.insertBefore(svg, body.firstChild);
+        if (innerWidth <= 700) return;
+        const wide = innerWidth > 1060;
+
+        // top flow chips
+        const chips = q('.ue-chip');
+        for (let i = 0; i < chips.length - 1; i++) {
+          const a = box(chips[i]), c = box(chips[i + 1]);
+          if (Math.abs(a.cy - c.cy) < 4) { link(`M${a.r},${a.cy} L${c.l},${c.cy}`); dot(a.r, a.cy); dot(c.l, c.cy); }
+        }
+
+        const core = box(root.querySelector('#ueCore'));
+        if (wide) {
+          // inputs -> core, core -> outcomes
+          q('#ueIn .ue-item').forEach(it => {
+            const b = box(it), y = Math.min(Math.max(b.cy, core.t + 14), core.b - 14);
+            link(`M${b.r},${b.cy} C${b.r + 24},${b.cy} ${core.l - 24},${y} ${core.l},${y}`);
+            dot(b.r, b.cy); dot(core.l, y);
+          });
+          q('#ueOut .ue-item').forEach(it => {
+            const b = box(it), y = Math.min(Math.max(b.cy, core.t + 14), core.b - 14);
+            link(`M${core.r},${y} C${core.r + 24},${y} ${b.l - 24},${b.cy} ${b.l},${b.cy}`);
+            dot(core.r, y); dot(b.l, b.cy);
+          });
+        }
+
+        // core -> processing -> use case
+        const proc = box(root.querySelector('#ueProcBox'));
+        link(`M${core.cx},${core.b} L${core.cx},${proc.t}`); dot(core.cx, core.b); dot(core.cx, proc.t);
+        const caseB = box(root.querySelector('#ueCaseBox'));
+        if (wide) {
+          link(`M${caseB.cx},${proc.b} L${caseB.cx},${caseB.t}`);
+          dot(caseB.cx, proc.b); dot(caseB.cx, caseB.t);
+        }
+
+        // processing steps and use-case nodes chained
+        [q('.ue-proc .ue-step'), q('.ue-case .ue-node')].forEach(arr => {
+          for (let i = 0; i < arr.length - 1; i++) {
+            const a = box(arr[i]), c = box(arr[i + 1]);
+            if (Math.abs(a.cy - c.cy) < 4) { link(`M${a.r},${a.cy} L${c.l},${c.cy}`); dot(c.l, c.cy); }
+          }
+        });
+      };
+
+      let raf;
+      const sched = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(draw); };
+      addEventListener('resize', sched);
+      addEventListener('load', sched);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(sched);
+      if (window.ResizeObserver) new ResizeObserver(sched).observe(body);
+      sched();
+
+      // use-case packet: light the nodes in sequence
+      const nodes = q('.ue-case .ue-node');
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        let k = 0, paused = false;
+        const step = () => { if (paused) return; nodes.forEach((n, i) => n.classList.toggle('on', i === k)); k = (k + 1) % nodes.length; };
+        nodes.forEach((n, i) => {
+          n.addEventListener('mouseenter', () => { paused = true; nodes.forEach((m, j) => m.classList.toggle('on', j === i)); });
+          n.addEventListener('mouseleave', () => { paused = false; k = (i + 1) % nodes.length; });
+        });
+        step(); setInterval(step, 1300);
+      } else nodes[nodes.length - 1].classList.add('on');
+    })();
+  </script>
+  <script>
+    (() => {
+      const track = document.getElementById('galTrack');
+      const dotsWrap = document.getElementById('galDots');
+      const title = document.getElementById('galTitle');
+      if (!track || !dotsWrap) return;
+      const imgs = [...track.querySelectorAll('img')];
+      let idx = 0, timer = 0;
+      imgs.forEach((_, i) => {
+        const b = document.createElement('button');
+        b.setAttribute('aria-label', `Slide ${i + 1}`);
+        b.style.cssText = 'width:8px;height:8px;border-radius:999px;border:0;cursor:pointer;transition:all .3s;background:rgba(255,255,255,.2)';
+        b.addEventListener('click', () => go(i));
+        dotsWrap.appendChild(b);
+      });
+      const dots = [...dotsWrap.children];
+      const go = (n) => {
+        idx = (n + imgs.length) % imgs.length;
+        imgs.forEach((im, i) => { im.style.opacity = i === idx ? '1' : '0'; });
+        if (title) title.textContent = imgs[idx].alt;
+        dots.forEach((d, i) => {
+          d.style.width = i === idx ? '22px' : '8px';
+          d.style.background = i === idx ? '#9ee7ff' : 'rgba(255,255,255,.2)';
+        });
+      };
+      const start = () => { stop(); timer = setInterval(() => go(idx + 1), 3500); };
+      const stop = () => clearInterval(timer);
+      document.getElementById('galPrev')?.addEventListener('click', () => { go(idx - 1); start(); });
+      document.getElementById('galNext')?.addEventListener('click', () => { go(idx + 1); start(); });
+      track.parentElement.addEventListener('mouseenter', stop);
+      track.parentElement.addEventListener('mouseleave', start);
+      go(0); start();
     })();
   </script>
 </body>
