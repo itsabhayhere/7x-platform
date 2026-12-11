@@ -107,6 +107,17 @@
     .three { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
     @media (max-width:700px) { #mesh { height:340px; } .loop { grid-template-columns:repeat(2,1fr); } .three { grid-template-columns:1fr; } .pipe { grid-auto-flow:row; } svg.viz text { font-size:20px; } svg.viz .side text { display:none; } }
     @media (prefers-reduced-motion:reduce) { svg.viz line, #gate path { animation:none !important; } }
+
+    #ops { width:100%; height:auto; display:block; }
+    #ops .ic { fill:#0b0d10; stroke:#9ee7ff; stroke-width:1.3; }
+    #ops text { fill:#9a9a9a; font:600 13px var(--mono); text-anchor:middle; }
+    #ops #up { fill:none; stroke:rgba(158,231,255,.6); stroke-width:2.5; stroke-dasharray:9 7; }
+    #ops #up.down { stroke:#ff7b7b; stroke-dasharray:3 12; }
+    #ops #radio { stroke:#ffd37a; stroke-width:1.5; stroke-dasharray:4 6; }
+    #ops #valve.found { fill:#ff7b7b; stroke:#ff7b7b; }
+    #ops #queue rect { fill:#ffd37a; }
+    #pkt { fill:#fff; filter:drop-shadow(0 0 8px #9ee7ff); }
+    @media (max-width:700px) { #ops text { display:none; } }
   </style>
 </head>
 <body>
@@ -119,7 +130,7 @@
     <div class="eyebrow">Autonomous A.I control · Concept</div>
     <h1 style="line-height:1.15">It finds the path.<br>People keep the final say.</h1>
     <p class="sub">Satellites, drones and ground systems working as one network. The gateway picks a path, queues what cannot be sent, and holds when no route is approved.</p>
-    <div class="note"><b>Read this first.</b> Parts are built or simulated locally; others are designs. No real satellite terminal has been tested. The drone layer is a concept. Visuals on this page are illustrations, not live telemetry.</div>
+    <div class="note"><b>Read this first.</b> Parts are built or simulated locally; others are designs. No real satellite terminal has been tested. The drone layer is a concept: no drone or dock test has been run. Visuals on this page are illustrations, not live telemetry.</div>
     <div class="fx-frame stack">
       <div class="fx-hud-bar"><span>LIVE MESH · KNOCK OUT A NODE AND WATCH IT REROUTE</span><span id="meshTag">ROUTE FOUND</span></div>
       <div class="fx-body" style="display:grid;gap:16px">
@@ -127,8 +138,54 @@
         <div class="row" id="nodes"></div>
         <div class="loop" id="loop"><div><b>1 · SENSE</b>Check every node and path</div><div><b>2 · DECIDE</b>Pick a route, or hold</div><div><b>3 · ACT</b>Send, or queue on the box</div><div><b>4 · RECORD</b>Write down the reason</div></div>
         <div class="out" id="meshOut" aria-live="polite"></div>
+        <p style="font-size:12px;color:var(--muted)">Drones as relay nodes are an idea for the future network. Drone operations below cover data backhaul only.</p>
       </div>
     </div>
+    <div class="eyebrow" style="margin-top:48px">Drone operations · Concept</div>
+    <h2 style="font-size:clamp(26px,3.6vw,40px);line-height:1.2;margin-top:8px">Drones fly. The data still gets home.</h2>
+    <p class="sub">Interlink carries what the drone collects, queues it when links drop, sends items to the right systems, and has a person approve what matters.</p>
+    <div class="note"><b>Flight control stays outside.</b> Interlink is not a flight controller or a command-and-control link. Flight control, geofencing and detect-and-avoid stay on the drone’s own systems and must meet the aviation regulator’s rules. No drone or dock test has been run.</div>
+    <div class="fx-frame stack">
+      <div class="fx-hud-bar"><span>DOCK MISSION · RELEASE IT, THEN CUT THE LINK HOME</span><span>ILLUSTRATION</span></div>
+      <div class="fx-body" style="display:grid;gap:16px">
+        <svg id="ops" viewBox="0 0 960 420" role="img" aria-label="A drone flies from its dock, then the dock box sends the data home">
+<path d="M0 360 Q 480 335 960 360 V420 H0Z" fill="#07121a" stroke="rgba(158,231,255,.3)"/>
+<path id="route" d="M190 322 C 190 120, 300 90, 400 130 S 560 170, 520 90 S 200 100, 190 322" fill="none" stroke="rgba(255,255,255,.14)" stroke-dasharray="3 8"/>
+<g class="ic"><rect x="330" y="270" width="70" height="72" rx="8"/><path d="M330 290H400" fill="none"/><path d="M430 325H610M470 325V342M560 325V342" fill="none" stroke-width="3"/><circle id="valve" cx="520" cy="325" r="11"/></g>
+<g class="ic"><path d="M130 345H250L235 322H145Z"/><rect x="262" y="305" width="40" height="40" rx="5"/></g>
+<line id="radio" x1="80" y1="300" x2="190" y2="322"/><g class="ic"><circle cx="70" cy="292" r="9"/><path d="M54 345Q54 308 70 308T86 345Z"/></g>
+<path id="up" d="M290 305 L640 55 L850 270"/>
+<g class="ic" transform="translate(640 55)"><rect x="-9" y="-9" width="18" height="18" rx="3"/><rect x="-34" y="-5" width="20" height="10"/><rect x="14" y="-5" width="20" height="10"/></g>
+<g class="ic"><rect x="815" y="270" width="75" height="75" rx="6"/><path d="M830 290h45M830 306h45M830 322h45" fill="none"/></g>
+<text x="70" y="378">PILOT · OWN RADIO</text><text x="210" y="378">DOCK + BOX</text><text x="500" y="378">PIPELINE SITE</text><text x="852" y="378">DESK · ERP</text><text x="640" y="26">LINK HOME</text>
+<g id="queue"></g><circle id="pkt" r="7" opacity="0"/><g id="uav" transform="translate(190 322)"><g class="ic"><path d="M-22 -9L22 9M-22 9L22 -9" fill="none"/><rect x="-8" y="-6" width="16" height="12" rx="3"/><ellipse cx="-22" cy="-9" rx="12" ry="4"/><ellipse cx="22" cy="-9" rx="12" ry="4"/><ellipse cx="-22" cy="9" rx="12" ry="4"/><ellipse cx="22" cy="9" rx="12" ry="4"/></g></g></svg>
+        <div class="row">
+          <button class="btn" id="mGo">1 · Release mission (named person)</button>
+          <button class="btn" id="mLink" aria-pressed="false">Cut link home</button>
+          <button class="btn" id="mOk" disabled>2 · Approve work request</button>
+        </div>
+        <div class="stats">
+          <div class="stat"><b id="mQ">0</b><span>waiting on the dock</span></div>
+          <div class="stat"><b id="mD">0</b><span>delivered, once each, in order</span></div>
+          <div class="stat"><b id="mS">READY</b><span>mission state</span></div>
+        </div>
+        <div class="out" id="mOut" aria-live="polite"></div>
+      </div>
+    </div>
+    <div class="fx-frame stack">
+      <div class="fx-hud-bar"><span>WHAT GOES OVER THE LINK, AND WHAT NEVER DOES</span><span>PICK A TYPE</span></div>
+      <div class="fx-body" style="display:grid;gap:16px">
+        <div class="row" id="tr"></div>
+        <div class="out" id="trOut" aria-live="polite"></div>
+      </div>
+    </div>
+    <div class="eyebrow">Four places it fits</div>
+    <div class="caps"><div class="cap"><b>A dock at a remote site</b><p>Clips and telemetry wait in the box’s disk queue until an approved link is up.</p></div><div class="cap"><b>Inspection to action</b><p>A finding, such as a damaged valve, becomes a maintenance request in the ERP.</p></div><div class="cap"><b>Releasing a mission</b><p>A new mission goes live only after a named person approves it.</p></div><div class="cap"><b>Several docks</b><p>Each dock has its own box and terminal; one core receives them all.</p><span>● Design</span></div></div>
+    <div class="eyebrow">Drone realities</div>
+    <div class="caps"><div class="cap"><b>Bandwidth</b><p>Video is large. A weak link may carry stills and telemetry only.</p></div><div class="cap"><b>Drops mid-upload</b><p>A clip may need to restart. Resumable uploads are a design to build.</p></div><div class="cap"><b>Regulation</b><p>Beyond-line-of-sight rules and local aviation law decide what may fly.</p></div><div class="cap"><b>Power and weather</b><p>A dock needs power and a clear sky view for the dish.</p></div></div>
+    <div class="eyebrow">How it would be proved</div>
+    <div class="caps"><div class="cap"><b>1 · On a desk</b><p>A simulated dock sends clips while each link is unplugged. Count items lost or doubled.</p></div><div class="cap"><b>2 · One real dock</b><p>A real dock and terminal, with flight control on its own link.</p></div><div class="cap"><b>3 · Several docks</b><p>Only once one dock works, with targets agreed first.</p></div></div>
+    <div class="eyebrow" style="margin-top:48px">Under the hood</div>
     <div class="fx-frame stack">
       <div class="fx-hud-bar"><span>THE TRIANGLE · TAP A SIDE TO BREAK IT</span><span>THREE SYSTEMS</span></div>
       <div class="fx-body" style="display:grid;gap:16px">
@@ -166,10 +223,10 @@
     <div class="eyebrow">From the dish to your ERP</div>
     <div class="caps"><div class="cap"><b>1 · People and the box</b><p>Phones use iHead over Wi-Fi. Local calls keep working.</p><span>● Built · tested locally</span></div><div class="cap"><b>2 · The dish</b><p>Satellite terminal with a clear view of the sky.</p><span>● Third-party · not tested by YAS</span></div><div class="cap"><b>3 · The satellite</b><p>Low Earth orbit; hands over as it moves.</p><span>● Carrier’s network</span></div><div class="cap"><b>4 · Ground station</b><p>Passes traffic to the internet.</p><span>● Carrier’s network</span></div><div class="cap"><b>5 · Core and systems</b><p>Applies rules, stores messages, reaches your ERP.</p><span>● ERP built · others to build</span></div></div>
     <div class="eyebrow">What the tests show · YAS’s own local results</div>
-    <div class="caps"><div class="cap"><b>4 of 4</b><span>● Route scenarios · simulated</span></div><div class="cap"><b>14 of 14</b><span>● Queue checks · simulated</span></div><div class="cap"><b>1,000 of 2,000</b><span>● Submissions recovered in order · test</span></div><div class="cap"><b>17 of 17</b><span>● iHead core tests</span></div><div class="cap"><b>0</b><span>● Real satellite terminals tested</span></div></div>
+    <div class="caps"><div class="cap"><b>4 of 4</b><span>● Route scenarios · simulated</span></div><div class="cap"><b>14 of 14</b><span>● Queue checks · simulated</span></div><div class="cap"><b>1,000 of 2,000</b><span>● Submissions recovered in order · test</span></div><div class="cap"><b>17 of 17</b><span>● iHead core tests</span></div><div class="cap"><b>0</b><span>● Real satellite terminals tested</span></div><div class="cap"><b>0</b><span>● Drone or dock tests run</span></div></div>
     <div class="twocol">
 <div class="fx-frame"><div class="fx-hud-bar"><span>BUILT AND TESTED</span><span>01</span></div><div class="fx-body"><ul><li>iHead site relay, Sky Connect agent, Space Crossbar queue</li><li>ERP connector end to end; other adapters are attachment points</li><li>YAS Govern and YAS Proof</li></ul></div></div>
-<div class="fx-frame"><div class="fx-hud-bar"><span>NOT YET, OR NEXT</span><span>02</span></div><div class="fx-body"><ul><li>Overlay tunnel and second core region are designs</li><li>A real terminal, carrier handover and the audible gap are unmeasured</li><li>Satellite availability and licensing per country to be confirmed</li></ul></div></div>
+<div class="fx-frame"><div class="fx-hud-bar"><span>NOT YET, OR NEXT</span><span>02</span></div><div class="fx-body"><ul><li>Overlay tunnel and second core region are designs</li><li>A real terminal, carrier handover and the audible gap are unmeasured</li><li>Satellite availability and licensing per country to be confirmed</li><li>No drone or dock test; resumable uploads and multi-terminal use are designs</li></ul></div></div>
     </div>
     <p style="margin-top:20px;font-size:12px;color:var(--muted)">Interlink is YAS’s name for the satellite link. The carrier would be a commercial low-Earth-orbit service such as Starlink; Starlink and SpaceX are trademarks of their owner. No agreement with any carrier is assumed.</p>
   </div>
@@ -303,6 +360,72 @@
       };
       cases.forEach(([n], i) => button($('cases'), n, () => fail(i)));
       fail(0);
+
+      /* ---------- dock mission ---------- */
+      (() => {
+        const items = ['telemetry', 'inspection clip', 'photo', 'finding: damaged valve'];
+        let state = 'ready', q = [], done = 0, up = true, start = 0, sendAt = 0, approved = false;
+        const route = $('route'), len = route.getTotalLength();
+        const say = (m) => { $('mOut').innerHTML = m; };
+        const place = (x, y) => { $('uav').setAttribute('transform', `translate(${x} ${y})`); $('radio').setAttribute('x2', x); $('radio').setAttribute('y2', y); };
+        const paint = () => {
+          $('mQ').textContent = q.length; $('mD').textContent = done; $('mS').textContent = state === 'sending' && !up ? 'WAITING' : state.toUpperCase();
+          $('queue').innerHTML = q.map((_, i) => `<rect x="${262 + (i % 2) * 22}" y="${280 - Math.floor(i / 2) * 22}" width="17" height="17" rx="3"/>`).join('');
+          $('up').setAttribute('class', up ? '' : 'down');
+          $('mGo').disabled = state === 'flying' || state === 'sending';
+        };
+        const land = () => { state = 'sending'; q = items.slice(); place(190, 322); say('<b>LANDED:</b> 4 items written to the dock’s disk queue.' + (up ? '' : ' The link is down, so they wait.')); sendAt = performance.now() + 700; paint(); };
+        const deliver = () => {
+          const item = q.shift(); done++;
+          if (item.startsWith('finding')) { $('mOk').disabled = false; say('<b>FINDING ARRIVED:</b> damaged valve. A person approves before it becomes a work request.'); }
+          else say(`<b>DELIVERED:</b> ${item}.`);
+          if (!q.length) state = 'ready';
+          paint();
+        };
+        $('mGo').addEventListener('click', () => {
+          state = 'flying'; done = 0; approved = false; start = performance.now(); $('mOk').disabled = true; $('valve').setAttribute('class', '');
+          say('<b>RELEASED:</b> approved plan sent to the dock and recorded. The drone flies on its own radio link.');
+          if (!up) say('<b>HELD:</b> the link home is down, so the approved plan cannot reach the dock yet.'), state = 'held';
+          paint(); if (reduce && state === 'flying') land();
+        });
+        $('mLink').addEventListener('click', () => {
+          up = !up; $('mLink').setAttribute('aria-pressed', String(!up));
+          if (!up) say(state === 'flying' ? '<b>LINK CUT:</b> flight is not affected. It never used this link.' : '<b>LINK CUT:</b> anything not sent stays on the dock.');
+          else if (state === 'held') { state = 'flying'; start = performance.now(); say('<b>LINK BACK:</b> the approved plan reached the dock. Flying.'); if (reduce) land(); }
+          else say('<b>LINK BACK:</b> the queue drains in order.');
+          sendAt = performance.now() + 500; paint();
+        });
+        $('mOk').addEventListener('click', () => { approved = true; $('mOk').disabled = true; say('<b>APPROVED:</b> work request sent to the ERP through the adapter, with approver and record.'); });
+        const tick = (t) => {
+          if (state === 'flying') {
+            const u = Math.min(1, (t - start) / 5200), pt = route.getPointAtLength(u * len);
+            place(pt.x, pt.y);
+            if (u > .45) $('valve').setAttribute('class', 'found');
+            if (u === 1) land();
+          }
+          const sending = state === 'sending' && up && q.length;
+          if (sending) {
+            const path = $('up'), k = Math.max(0, Math.min(1, 1 - (sendAt - t) / 900)), pt = path.getPointAtLength(k * path.getTotalLength());
+            $('pkt').setAttribute('cx', pt.x); $('pkt').setAttribute('cy', pt.y);
+            if (t >= sendAt) { deliver(); sendAt = t + 900; }
+          }
+          $('pkt').setAttribute('opacity', sending && !reduce ? 1 : 0);
+          requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+        say('Press <b>Release mission</b> to start. Nothing flies until a named person approves it.');
+        paint();
+      })();
+
+      /* ---------- drone traffic ---------- */
+      const tr = [["Telemetry summaries", "YES", "Small, queued, sent once each."], ["Clips and photos", "WHEN BANDWIDTH ALLOWS", "Queued and sent in order. Resuming after a drop is a design to build."], ["Mission approvals", "YES", "Small, released by a named person, recorded."], ["Findings and work requests", "YES", "Through an adapter to the ERP, with approval where policy says."], ["Live video", "ONLY IF THE LINK ALLOWS", "Unmeasured; may need to be limited."], ["Flight control", "NEVER", "Flight control and collision avoidance stay on the drone’s own link and systems."]];
+      const trPick = (i) => {
+        press($('tr'), i);
+        const [n, v, how] = tr[i];
+        $('trOut').innerHTML = `<b>${n.toUpperCase()}:</b> <span style="color:${v === 'NEVER' ? '#ff7b7b' : v === 'YES' ? '#4ade80' : '#ffd37a'};font-weight:600">${v}</span>. ${how}`;
+      };
+      tr.forEach(([n], i) => button($('tr'), n, () => trPick(i)));
+      trPick(0);
 
       const bg = document.getElementById('bgLines');
       if (bg) {
