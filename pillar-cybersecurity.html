@@ -27,13 +27,51 @@
     .cap b { display:block; font-size:16px; color:#fff; margin-bottom:6px; }
     .cap span { font:500 12px var(--mono); color:var(--cyan); }
     .fx-frame{position:relative;box-shadow:0 0 28px rgba(158,231,255,.06);transition:border-color .3s,box-shadow .3s}.fx-frame:hover{border-color:rgba(158,231,255,.38);box-shadow:0 0 36px rgba(158,231,255,.12)}.fx-hud-bar::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 8px var(--cyan);margin-right:8px;display:inline-block}
+    /* PQC scene */
+    .pqc-modes{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line)}
+    .pqc-modes button{cursor:pointer;padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);font:600 12px var(--mono);letter-spacing:.08em;transition:all .25s}
+    .pqc-modes button:focus-visible,.pqc-year input:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+    .pqc-modes button.on[data-m="classic"]{border-color:#ff7b7b;color:#ff7b7b;background:rgba(255,123,123,.12);box-shadow:0 0 18px rgba(255,123,123,.25)}
+    .pqc-modes button.on[data-m="pqc"]{border-color:#4ade80;color:#4ade80;background:rgba(74,222,128,.1);box-shadow:0 0 18px rgba(74,222,128,.25)}
+    .pqc-status{margin-left:auto;font:600 11px var(--mono);letter-spacing:.12em;padding:6px 12px;border-radius:6px;border:1px solid;transition:all .3s}
+    .pqc-stage{position:relative;height:clamp(340px,46vw,540px);background:radial-gradient(ellipse at 50% 45%,rgba(158,231,255,.07),transparent 70%),#040608;transition:background .5s}
+    .pqc-stage.bad{background:radial-gradient(ellipse at 50% 45%,rgba(255,123,123,.1),transparent 70%),#080405}
+    .pqc-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+    .pqc-vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.55) 100%),repeating-linear-gradient(to bottom,transparent 0,transparent 3px,rgba(158,231,255,.018) 4px)}
+    .pqc-chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;padding:14px;border-top:1px solid var(--line)}
+    .pqc-chip{border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:linear-gradient(160deg,rgba(158,231,255,.07),rgba(255,255,255,.01))}
+    .pqc-chip i{font:500 10px var(--mono);font-style:normal;letter-spacing:.12em}
+    .pqc-chip b{display:block;font:600 12px var(--mono);letter-spacing:.1em;margin:2px 0 4px}
+    .pqc-chip small{display:block;font:400 12.5px var(--sans);color:var(--muted)}
+    .pqc-note{padding:0 18px 12px;font:500 10.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#7d8791}
+    /* harvest-now-decrypt-later timeline */
+    .pqc-year{padding:20px 22px;display:grid;gap:14px}
+    .pqc-year p{color:#d8dee6;font-size:14.5px;max-width:70ch}
+    .pqc-year input{width:100%;accent-color:#9ee7ff;cursor:pointer}
+    .pqc-ticks{display:flex;justify-content:space-between;font:500 10.5px var(--mono);color:#7d8791;letter-spacing:.08em}
+    .pqc-lane{display:grid;grid-template-columns:130px 1fr;gap:12px;align-items:center;font:600 11px var(--mono);letter-spacing:.1em}
+    .pqc-track{height:34px;border-radius:8px;border:1px solid var(--line);background:rgba(255,255,255,.03);position:relative;overflow:hidden}
+    .pqc-track i{position:absolute;inset:0 auto 0 0;display:flex;align-items:center;padding-left:12px;font:600 11px var(--mono);font-style:normal;letter-spacing:.08em;white-space:nowrap;transition:width .45s cubic-bezier(.2,.8,.2,1),background .4s}
+    .pqc-out{padding:12px 14px;border-radius:8px;border:1px solid var(--line);font:500 13px var(--sans);color:#d8dee6;background:rgba(255,255,255,.02)}
+    /* comparison */
+    .pqc-cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;margin-top:20px}
+    .pqc-row{display:grid;grid-template-columns:1fr auto auto;gap:6px 16px;padding:9px 0;border-bottom:1px dashed var(--line);font:500 12px var(--mono);align-items:center}
+    .pqc-row:last-child{border:0}
+    .pqc-row span:first-child{color:var(--muted);letter-spacing:.06em}
+    .pqc-row .r{color:#ff7b7b}.pqc-row .g{color:#4ade80}
+    .pqc-row.h{color:#7d8791;font-size:10.5px;letter-spacing:.12em;padding-top:0}
+    .pqc-row.h span{color:#7d8791!important}
     @media (max-width: 768px) {
       html, body { overflow-x: hidden; }
       .wrap { padding: 20px 16px 56px !important; }
       .twocol, .caps { grid-template-columns: 1fr !important; }
       .fx-hud-bar { flex-wrap: wrap; gap: 6px; font-size: 10px !important; }
       svg, canvas { max-width: 100%; height: auto; }
+      .pqc-stage canvas { height: 100%; }
+      .pqc-status{margin-left:0;width:100%;text-align:center}
+      .pqc-lane{grid-template-columns:1fr;gap:6px}
     }
+    @media (prefers-reduced-motion: reduce){ .pqc-track i{transition:none} }
   </style>
 </head>
 <body>
@@ -81,7 +119,7 @@
           <button data-s="3" style="cursor:pointer;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--muted);font:500 12px var(--mono)">4. Fails Closed</button>
         </div>
         <div id="connOut" style="padding:14px 16px;border:1px solid var(--line);border-radius:8px;background:rgba(255,255,255,.02);font:400 14px var(--sans);color:#d8dee6">
-          TWO-STEP SIGN-IN & RBAC: Passwords alone are not enough; people and agents see only what their role allows.
+          <b style="color:var(--cyan);font-family:var(--mono)">TWO-STEP SIGN-IN &amp; RBAC:</b> Passwords alone are not enough; people and agents see only what their role allows.
         </div>
       </div>
     </div>
@@ -91,16 +129,70 @@
       <div class="fx-body" style="padding:16px 20px">
         <svg viewBox="0 0 720 90" fill="none" style="width:100%;height:auto;margin-bottom:14px"><circle cx="360" cy="45" r="36" stroke="rgba(158,231,255,.35)" stroke-dasharray="4 4"/><circle cx="360" cy="45" r="24" stroke="#ffd37a"/><circle cx="360" cy="45" r="10" fill="#9ee7ff"/><line x1="60" y1="45" x2="324" y2="45" stroke="rgba(158,231,255,.4)" stroke-dasharray="5 5"/><line x1="396" y1="45" x2="660" y2="45" stroke="rgba(74,222,128,.5)" stroke-dasharray="5 5"/></svg>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;font:500 11px ui-monospace,monospace;text-align:center">
-    <div style="padding:10px;border:1px solid rgba(158,231,255,.35);border-radius:6px;color:#9ee7ff">2-STEP SIGN-IN</div>
-    <div style="padding:10px;border:1px solid rgba(158,231,255,.35);border-radius:6px;color:#9ee7ff">RBAC</div>
-    <div style="padding:10px;border:1px solid #ffd37a;border-radius:6px;color:#ffd37a;background:#12100a">8 CODE CHECKS</div>
-    <div style="padding:10px;border:1px solid rgba(158,231,255,.35);border-radius:6px;color:#9ee7ff">ENCRYPTED SECRETS</div>
-    <div style="padding:10px;border:1px solid #ff7b7b;border-radius:6px;color:#ff7b7b">FAILS CLOSED</div>
-  </div>
+          <div style="padding:10px;border:1px solid rgba(158,231,255,.35);border-radius:6px;color:#9ee7ff">2-STEP SIGN-IN</div>
+          <div style="padding:10px;border:1px solid rgba(158,231,255,.35);border-radius:6px;color:#9ee7ff">RBAC</div>
+          <div style="padding:10px;border:1px solid #ffd37a;border-radius:6px;color:#ffd37a;background:#12100a">8 CODE CHECKS</div>
+          <div style="padding:10px;border:1px solid rgba(158,231,255,.35);border-radius:6px;color:#9ee7ff">ENCRYPTED SECRETS</div>
+          <div style="padding:10px;border:1px solid #ff7b7b;border-radius:6px;color:#ff7b7b">FAILS CLOSED</div>
+        </div>
       </div>
     </div>
 
     <div id="fxMount" data-pillar="cybersecurity" style="margin-top:20px"></div>
+
+    <!-- POST-QUANTUM SCENE -->
+    <div class="fx-frame" style="margin-top:20px">
+      <div class="fx-hud-bar"><span>POST-QUANTUM CRYPTOGRAPHY (PQC) · PRIVATE LLM BOUNDARY</span><span>ML-KEM · ML-DSA</span></div>
+      <div class="pqc-modes" role="group" aria-label="Choose the encryption to attack">
+        <button type="button" data-m="classic" aria-pressed="false">TODAY · RSA / ECDH</button>
+        <button type="button" data-m="pqc" class="on" aria-pressed="true">POST-QUANTUM · ML-KEM + ML-DSA</button>
+        <span class="pqc-status" id="pqcStatus" role="status" aria-live="polite">SHIELD HOLDS</span>
+      </div>
+      <div class="pqc-stage" id="pqcStage"><canvas id="pqcCanvas" aria-label="Animated post-quantum encryption scene: a prompt travels through ML-KEM and ML-DSA gates to a private LLM while a quantum adversary is deflected. Switch to today's RSA and ECDH to see the same attack succeed."></canvas><div class="pqc-vig"></div></div>
+      <div class="pqc-chips">
+        <div class="pqc-chip" style="border-color:rgba(255,211,122,.35)"><i style="color:#ffd37a">STEP 1</i><b style="color:#ffd37a">KEY EXCHANGE · ML-KEM</b><small>Agrees a shared secret a quantum computer cannot recover (FIPS 203).</small></div>
+        <div class="pqc-chip" style="border-color:rgba(158,231,255,.35)"><i style="color:#9ee7ff">STEP 2</i><b style="color:#9ee7ff">SIGNED · ML-DSA</b><small>Proves every request and model route is genuine (FIPS 204).</small></div>
+        <div class="pqc-chip" style="border-color:rgba(74,222,128,.35)"><i style="color:#4ade80">STEP 3</i><b style="color:#4ade80">STAYS PRIVATE</b><small>Prompts reach the local LLM without leaving your boundary.</small></div>
+      </div>
+      <div class="pqc-note">Illustrative simulation · not live telemetry</div>
+    </div>
+
+    <!-- HARVEST NOW, DECRYPT LATER -->
+    <div class="fx-frame" style="margin-top:20px">
+      <div class="fx-hud-bar"><span>HARVEST NOW, DECRYPT LATER · TRY IT</span><span>SLIDE THE YEAR</span></div>
+      <div class="pqc-year">
+        <p>An attacker can copy encrypted traffic today and wait. Drag the slider to the year a large quantum computer arrives, and see what happens to a prompt recorded in 2026.</p>
+        <label for="pqcYear" style="font:600 12px var(--mono);letter-spacing:.1em;color:var(--cyan)">QUANTUM COMPUTER ARRIVES IN: <span id="pqcYearVal">2032</span></label>
+        <input type="range" id="pqcYear" min="2027" max="2040" value="2032" step="1">
+        <div class="pqc-ticks" aria-hidden="true"><span>2027</span><span>2030</span><span>2033</span><span>2036</span><span>2040</span></div>
+        <div class="pqc-lane"><span style="color:#ff7b7b">RSA / ECDH</span><div class="pqc-track"><i id="pqcBarC"></i></div></div>
+        <div class="pqc-lane"><span style="color:#4ade80">ML-KEM</span><div class="pqc-track"><i id="pqcBarP"></i></div></div>
+        <div class="pqc-out" id="pqcOut"></div>
+      </div>
+      <div class="pqc-note">Illustrative timeline · the arrival year is your assumption, not a forecast</div>
+    </div>
+
+    <!-- COMPARISON -->
+    <div class="pqc-cmp">
+      <div class="fx-frame">
+        <div class="fx-hud-bar"><span>KEY EXCHANGE</span><span>FIPS 203</span></div>
+        <div class="fx-body" style="padding:14px 22px">
+          <div class="pqc-row h"><span></span><span>X25519</span><span>ML-KEM-768</span></div>
+          <div class="pqc-row"><span>Public key</span><span class="r">32 B</span><span class="g">1,184 B</span></div>
+          <div class="pqc-row"><span>Ciphertext</span><span class="r">32 B</span><span class="g">1,088 B</span></div>
+          <div class="pqc-row"><span>Safe vs quantum</span><span class="r">NO</span><span class="g">YES</span></div>
+        </div>
+      </div>
+      <div class="fx-frame">
+        <div class="fx-hud-bar"><span>SIGNATURES</span><span>FIPS 204</span></div>
+        <div class="fx-body" style="padding:14px 22px">
+          <div class="pqc-row h"><span></span><span>RSA-2048</span><span>ML-DSA-65</span></div>
+          <div class="pqc-row"><span>Public key</span><span class="r">256 B</span><span class="g">1,952 B</span></div>
+          <div class="pqc-row"><span>Signature</span><span class="r">256 B</span><span class="g">3,309 B</span></div>
+          <div class="pqc-row"><span>Safe vs quantum</span><span class="r">NO</span><span class="g">YES</span></div>
+        </div>
+      </div>
+    </div>
 
     <div class="eyebrow" style="margin-top:36px">Three Capabilities That Matter Most</div>
     <div class="caps">
@@ -111,12 +203,13 @@
   </div>
 
   <script>
+    /* simulator */
     (() => {
       const msgs = [
-        ['STEP 1 OF 4', 'TWO-STEP SIGN-IN & RBAC: Passwords alone are not enough; people and agents see only what their role allows.'],
-        ['STEP 2 OF 4', '<b style="color:var(--cyan);font-family:var(--mono)">MAP (INTERLINK):</b> Maps legacy fields to the shared YAS vocabulary so agents speak one language.'],
-        ['STEP 3 OF 4', '<b style="color:var(--cyan);font-family:var(--mono)">QUALIFY:</b> Runs real test calls against the live system and verifies health probes.'],
-        ['STEP 4 OF 4', '<b style="color:#ffd37a;font-family:var(--mono)">APPROVE (SEPARATION OF DUTIES):</b> A second person signs off (the creator cannot). Versioned for 1-step rollback.']
+        ['STEP 1 OF 4', '<b style="color:var(--cyan);font-family:var(--mono)">TWO-STEP SIGN-IN &amp; RBAC:</b> Passwords alone are not enough; people and agents see only what their role allows.'],
+        ['STEP 2 OF 4', '<b style="color:#ffd37a;font-family:var(--mono)">EIGHT CODE CHECKS:</b> Every action passes eight checks in code, outside the model, so talking the model round cannot get past them.'],
+        ['STEP 3 OF 4', '<b style="color:var(--cyan);font-family:var(--mono)">ENCRYPTED SECRETS:</b> Credentials are encrypted and used only inside the connector. A model never sees them.'],
+        ['STEP 4 OF 4', '<b style="color:#ff7b7b;font-family:var(--mono)">FAILS CLOSED:</b> If any check cannot run, the answer is no.']
       ];
       const btns = document.querySelectorAll('#connSteps button');
       btns.forEach((b, i) => b.addEventListener('click', () => {
@@ -128,74 +221,185 @@
         document.getElementById('connBadge').textContent = msgs[i][0];
         document.getElementById('connOut').innerHTML = msgs[i][1];
       }));
+    })();
 
-      const c = document.getElementById('connGraph');
-      if (!c) return;
-      const x = c.getContext('2d');
-      const pts = Array.from({ length: 42 }, (_, i) => 0.45 + 0.18 * Math.sin(i * 0.4));
-      const resize = () => { c.width = c.clientWidth * (devicePixelRatio || 1); c.height = 150 * (devicePixelRatio || 1); };
-      resize(); addEventListener('resize', resize);
-      const draw = (t) => {
-        const w = c.width, h = c.height;
-        x.clearRect(0, 0, w, h);
-        x.strokeStyle = 'rgba(158,231,255,.08)'; x.lineWidth = 1;
-        for (let i = 1; i < 4; i++) { const y = (h / 4) * i; x.beginPath(); x.moveTo(0, y); x.lineTo(w, y); x.stroke(); }
-        pts.shift(); pts.push(0.42 + 0.18 * Math.sin(t * 0.004) + (Math.random() - 0.5) * 0.08);
-        x.strokeStyle = '#9ee7ff'; x.lineWidth = 2; x.shadowColor = 'rgba(158,231,255,.7)'; x.shadowBlur = 10;
-        x.beginPath();
-        pts.forEach((p, i) => {
-          const px = (i / (pts.length - 1)) * w, py = h - p * h;
-          i ? x.lineTo(px, py) : x.moveTo(px, py);
-        });
-        x.stroke(); x.shadowBlur = 0;
-        requestAnimationFrame(draw);
-      };
-      requestAnimationFrame(draw);
-
-      const bg = document.getElementById('bgLines');
-      if (bg) {
-        const bx = bg.getContext('2d');
-        let bw = 0, bh = 0;
-        const dirs = [[1,0],[0,1],[-1,0],[0,-1]];
-        const snakes = Array.from({ length: 14 }, () => {
-          const d = dirs[Math.floor(Math.random() * 4)];
-          return { pts: [{ x: Math.random() * innerWidth, y: Math.random() * innerHeight }], dx: d[0], dy: d[1], speed: 2.2 + Math.random() * 1.4, len: 18 + Math.floor(Math.random() * 20), turn: 0 };
-        });
-        const bResize = () => { bw = bg.width = innerWidth; bh = bg.height = innerHeight; };
-        bResize(); addEventListener('resize', bResize);
-        const bDraw = () => {
-          bx.clearRect(0, 0, bw, bh);
-          for (const s of snakes) {
-            const head = s.pts[s.pts.length - 1];
-            s.turn++;
-            if (s.turn > 22 && Math.random() < 0.08) {
-              s.turn = 0;
-              const perp = s.dx !== 0 ? [[0,1],[0,-1]] : [[1,0],[-1,0]];
-              const nd = perp[Math.floor(Math.random() * 2)];
-              s.dx = nd[0]; s.dy = nd[1];
-            }
-            let nx = head.x + s.dx * s.speed, ny = head.y + s.dy * s.speed;
-            if (nx < 0 || nx > bw || ny < 0 || ny > bh) {
-              nx = (nx + bw) % bw; ny = (ny + bh) % bh;
-              s.pts = [{ x: nx, y: ny }];
-            } else {
-              s.pts.push({ x: nx, y: ny });
-              if (s.pts.length > s.len) s.pts.shift();
-            }
-            if (s.pts.length > 1) {
-              bx.strokeStyle = 'rgba(158,231,255,.55)';
-              bx.lineWidth = 1.5;
-              bx.beginPath();
-              s.pts.forEach((p, i) => i ? bx.lineTo(p.x, p.y) : bx.moveTo(p.x, p.y));
-              bx.stroke();
-              bx.fillStyle = '#9ee7ff';
-              bx.beginPath(); bx.arc(nx, ny, 2.2, 0, 6.283); bx.fill();
-            }
+    /* animated background lines */
+    (() => {
+      const bg = document.getElementById('bgLines'); if (!bg) return;
+      const bx = bg.getContext('2d'); let bw = 0, bh = 0;
+      const dirs = [[1,0],[0,1],[-1,0],[0,-1]];
+      const snakes = Array.from({ length: 14 }, () => {
+        const d = dirs[Math.floor(Math.random() * 4)];
+        return { pts: [{ x: Math.random() * innerWidth, y: Math.random() * innerHeight }], dx: d[0], dy: d[1], speed: 2.2 + Math.random() * 1.4, len: 18 + Math.floor(Math.random() * 20), turn: 0 };
+      });
+      const bResize = () => { bw = bg.width = innerWidth; bh = bg.height = innerHeight; };
+      bResize(); addEventListener('resize', bResize);
+      const bDraw = () => {
+        bx.clearRect(0, 0, bw, bh);
+        for (const s of snakes) {
+          const head = s.pts[s.pts.length - 1];
+          s.turn++;
+          if (s.turn > 22 && Math.random() < 0.08) {
+            s.turn = 0;
+            const perp = s.dx !== 0 ? [[0,1],[0,-1]] : [[1,0],[-1,0]];
+            const nd = perp[Math.floor(Math.random() * 2)]; s.dx = nd[0]; s.dy = nd[1];
           }
-          requestAnimationFrame(bDraw);
-        };
+          let nx = head.x + s.dx * s.speed, ny = head.y + s.dy * s.speed;
+          if (nx < 0 || nx > bw || ny < 0 || ny > bh) { nx = (nx + bw) % bw; ny = (ny + bh) % bh; s.pts = [{ x: nx, y: ny }]; }
+          else { s.pts.push({ x: nx, y: ny }); if (s.pts.length > s.len) s.pts.shift(); }
+          if (s.pts.length > 1) {
+            bx.strokeStyle = 'rgba(158,231,255,.55)'; bx.lineWidth = 1.5; bx.beginPath();
+            s.pts.forEach((p, i) => i ? bx.lineTo(p.x, p.y) : bx.moveTo(p.x, p.y)); bx.stroke();
+            bx.fillStyle = '#9ee7ff'; bx.beginPath(); bx.arc(nx, ny, 2.2, 0, 6.283); bx.fill();
+          }
+        }
         requestAnimationFrame(bDraw);
-      }
+      };
+      requestAnimationFrame(bDraw);
+    })();
+
+    /* PQC cinematic scene — with TODAY vs POST-QUANTUM attack toggle */
+    (() => {
+      const cv = document.getElementById('pqcCanvas'); if (!cv) return;
+      const c = cv.getContext('2d'), TAU = Math.PI * 2, MONO = 'ui-monospace,SFMono-Regular,Menlo,monospace', HEX = '0123456789abcdef';
+      const CL = { cy: '158,231,255', am: '255,211,122', gr: '74,222,128', rd: '255,123,123', wh: '255,255,255' };
+      const rg = (k, a) => `rgba(${CL[k]},${a})`;
+      const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), lerp = (a, b, k) => a + (b - a) * k;
+      const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let W = 0, H = 0, mode = 'pqc', modeT = -1e9, breach = -1e9;
+      const stage = document.getElementById('pqcStage'), status = document.getElementById('pqcStatus'), mb = document.querySelectorAll('.pqc-modes button');
+      const setStatus = () => {
+        const bad = mode === 'classic';
+        status.textContent = bad ? 'BREACHED · DATA EXPOSED' : 'SHIELD HOLDS';
+        status.style.color = bad ? '#ff7b7b' : '#4ade80'; status.style.borderColor = bad ? 'rgba(255,123,123,.6)' : 'rgba(74,222,128,.5)'; status.style.background = bad ? 'rgba(255,123,123,.1)' : 'rgba(74,222,128,.08)';
+        stage.classList.toggle('bad', bad);
+      };
+      mb.forEach((b) => b.addEventListener('click', () => {
+        mode = b.dataset.m; modeT = performance.now(); breach = -1e9; bm.length = 0; sp.length = 0;
+        mb.forEach((x) => { const on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); });
+        setStatus(); if (reduced) draw(4500);
+      }));
+      const size = () => { const d = Math.min(2, devicePixelRatio || 1), r = cv.getBoundingClientRect(); W = r.width; H = r.height; cv.width = Math.round(W * d); cv.height = Math.round(H * d); c.setTransform(d, 0, 0, d, 0, 0); };
+      const T = (s, x, y, sz, k, a = 1, al = 'center', wt = 500) => { c.font = `${wt} ${sz}px ${MONO}`; c.textAlign = al; c.textBaseline = 'middle'; c.fillStyle = rg(k, a); c.fillText(s, x, y); };
+      const G = (x, y, r, k, a) => { const g = c.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, rg(k, .8 * a)); g.addColorStop(1, rg(k, 0)); c.fillStyle = g; c.beginPath(); c.arc(x, y, r, 0, TAU); c.fill(); };
+      const hx = (x, y, r, rot) => { c.beginPath(); for (let i = 0; i < 6; i++) { const a = rot + i * TAU / 6; i ? c.lineTo(x + Math.cos(a) * r, y + Math.sin(a) * r) : c.moveTo(x + Math.cos(a) * r, y + Math.sin(a) * r); } c.closePath(); };
+      const dot = (x, y, r, k) => { G(x, y, r * 3.2, k, .9); c.fillStyle = rg('wh', .95); c.beginPath(); c.arc(x, y, r * .55, 0, TAU); c.fill(); };
+      const stroke = (k, a, w, dash, off) => { c.strokeStyle = rg(k, a); c.lineWidth = w; c.setLineDash(dash || []); c.lineDashOffset = off || 0; c.stroke(); c.setLineDash([]); };
+      const pk = [], bm = [], sp = []; let lp = 0, lb = 0, lt = 0, flash = -1e9;
+
+      const gate = (x, y, r, k, t, fl, l1, l2, s, dir, broken) => {
+        G(x, y, r * 2.1, k, .16 + fl * .3);
+        c.save(); c.translate(x, y); c.rotate(t * .0006 * dir);
+        c.beginPath(); c.arc(0, 0, r * 1.35, 0, TAU); stroke(k, .45, 1, [3, 8]);
+        c.restore();
+        c.fillStyle = '#0b0d10'; c.shadowColor = rg(k, .9); c.shadowBlur = 10 + fl * 22; hx(x, y, r, t * .0005 * dir); c.fill(); stroke(k, broken && Math.sin(t * .03) > .3 ? .3 : 1, 2); c.shadowBlur = 0;
+        c.strokeStyle = rg(k, 1); c.lineWidth = 2; c.fillStyle = rg(k, .9);
+        if (broken) { c.beginPath(); c.moveTo(x - 6 * s, y - 9 * s); c.lineTo(x + 1 * s, y - 1 * s); c.lineTo(x - 3 * s, y + 2 * s); c.lineTo(x + 6 * s, y + 10 * s); c.stroke(); }
+        else if (dir > 0) { c.fillRect(x - 7 * s, y - 2 * s, 14 * s, 11 * s); c.beginPath(); c.arc(x, y - 3 * s, 5 * s, Math.PI, 0); c.stroke(); }
+        else { c.beginPath(); c.moveTo(x - 9 * s, y); c.lineTo(x - 3 * s, y + 7 * s); c.lineTo(x + 9 * s, y - 8 * s); c.stroke(); }
+        T(l1, x, y + r + 26 * s, 11.5 * s + 1, k, 1, 'center', 700); T(l2, x, y + r + 42 * s, 9 * s + 1, 'wh', .55);
+      };
+
+      const draw = (t) => {
+        const dt = Math.min(60, t - lt); lt = t;
+        const bad = mode === 'classic', bf = clamp(1 - (t - breach) / 900, 0, 1);
+        c.clearRect(0, 0, W, H);
+        const s = clamp(W / 1000, .6, 1.1), ty = H * .64, px = W * .09, kx = W * .35, dx = W * .62, lx = W * .9, x0 = W * .16, x1 = W * .82;
+        // grid + HUD
+        c.strokeStyle = rg(bad ? 'rd' : 'cy', .045); c.lineWidth = 1; const g = 48, off = (t * .01) % g;
+        for (let x = -off; x < W; x += g) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x, H); c.stroke(); }
+        for (let y = 0; y < H; y += g) { c.beginPath(); c.moveTo(0, y); c.lineTo(W, y); c.stroke(); }
+        c.strokeStyle = rg(bad ? 'rd' : 'cy', .7); c.lineWidth = 1.5; const m = 14, L = 22;
+        [[m, m, 1, 1], [W - m, m, -1, 1], [m, H - m, 1, -1], [W - m, H - m, -1, -1]].forEach(([x, y, a, b]) => { c.beginPath(); c.moveTo(x, y + L * b); c.lineTo(x, y); c.lineTo(x + L * a, y); c.stroke(); });
+
+        // shield dome (cracked and dim when classical)
+        const sf = clamp(1 - (t - flash) / 350, 0, 1), rx = W * .37, ry = H * .34, sk = bad ? 'rd' : 'cy';
+        c.save(); c.shadowColor = rg(sk, .9); c.shadowBlur = bad ? 4 : 8 + sf * 20; c.beginPath(); c.ellipse(W * .5, ty, rx, ry, 0, Math.PI, TAU);
+        bad ? stroke('rd', .35, 1.5, [2, 16], -t * .02) : stroke('cy', .35 + sf * .55, 1.5 + sf * 2, [6, 7], -t * .02); c.restore();
+        T(bad ? 'RSA · ECDH SHIELD — NOT QUANTUM-SAFE' : 'POST-QUANTUM SHIELD', W * .5, ty - ry - 2, 9 * s + 1, sk, .55 + (bad ? .2 : sf * .4), 'center', 700);
+
+        // tunnel
+        c.beginPath(); c.roundRect ? c.roundRect(px + 50 * s, ty - 13, lx - px - 100 * s, 26, 13) : c.rect(px + 50 * s, ty - 13, lx - px - 100 * s, 26); c.fillStyle = rg(bad ? 'rd' : 'cy', .04 + bf * .12); c.fill(); stroke(bad ? 'rd' : 'cy', .25 + bf * .5, 1);
+        [[x0, kx, 'cy'], [kx, dx, 'am'], [dx, x1, 'gr']].forEach(([a, b, k]) => { c.beginPath(); c.moveTo(a, ty); c.lineTo(b, ty); stroke(bad ? 'rd' : k, .8, 2, [8, 7], -t * .04); });
+
+        // source
+        G(px, ty, 80 * s, bad ? 'rd' : 'cy', .14); c.fillStyle = '#0b0d10'; c.beginPath(); c.roundRect ? c.roundRect(px - 52 * s, ty - 36 * s, 104 * s, 72 * s, 9) : c.rect(px - 52 * s, ty - 36 * s, 104 * s, 72 * s); c.fill(); stroke(bad ? 'rd' : 'cy', .9, 1.5);
+        T('PRIVATE', px, ty - 9 * s, 11 * s + 1, 'wh', 1, 'center', 700); T('PROMPT', px, ty + 5 * s, 11 * s + 1, 'wh', 1, 'center', 700); T('sensitive data', px, ty + 22 * s, 8.5 * s + 1, bad ? 'rd' : 'cy', .7);
+
+        // destination dome
+        const R = 52 * s, dk = bad ? 'rd' : 'gr'; G(lx, ty, R * 1.9, dk, .16 + bf * .3); c.save(); c.shadowColor = rg(dk, .9); c.shadowBlur = 14; c.beginPath(); c.arc(lx, ty, R, 0, TAU); c.fillStyle = rg(dk, .07); c.fill(); stroke(dk, .95, 2); c.restore();
+        c.save(); c.translate(lx, ty); c.rotate(t * .0003); c.beginPath(); c.arc(0, 0, R + 9, 0, TAU); stroke(dk, .35, 1, [3, 8]); c.restore();
+        T('PRIVATE LLM', lx, ty - 4 * s, 10.5 * s + 1, dk, 1, 'center', 700); T(bad ? 'EXPOSED' : 'LOCAL', lx, ty + 10 * s, 8.5 * s + 1, 'wh', .6);
+        T(bad ? 'BOUNDARY BROKEN' : 'INSIDE YOUR BOUNDARY', lx, ty + R + 18 * s, 9 * s + 1, dk, .9, 'center', 700);
+
+        // packets (turn red and readable when classical)
+        if (t - lp > 750) { lp = t; pk.push({ t0: t }); }
+        let kf = 0, df = 0;
+        for (let i = pk.length - 1; i >= 0; i--) {
+          const p = pk[i], u = (t - p.t0) / 3800; if (u >= 1) { pk.splice(i, 1); continue; }
+          const x = lerp(x0, x1, u), pre = x < kx, mid = x < dx, k = bad ? 'rd' : pre ? 'cy' : mid ? 'am' : 'gr';
+          if (Math.abs(x - kx) < 26) kf = 1; if (Math.abs(x - dx) < 26) df = 1;
+          dot(x, ty, 3.6 * s + 1, k);
+          const lab = bad ? (pre ? 'PROMPT' : 'READ ✗') : pre ? 'PROMPT' : mid ? Array.from({ length: 6 }, (_, j) => HEX[(Math.floor(t / 80) + j * 5 + (p.t0 | 0)) & 15]).join('') : 'SIGNED ✓';
+          T(lab, x, ty - 24 * s, 8.5 * s + 1, k, .9, 'center', 700);
+        }
+        gate(kx, ty, 28 * s, bad ? 'rd' : 'am', t, kf, bad ? 'RSA · ECDH' : 'ML-KEM', bad ? 'Shor breaks the key' : 'key exchange · FIPS 203', s, 1, bad);
+        gate(dx, ty, 28 * s, bad ? 'rd' : 'cy', t, df, bad ? 'RSA SIGN' : 'ML-DSA', bad ? 'signature forged' : 'signatures · FIPS 204', s, -1, bad);
+
+        // quantum adversary
+        const ax = W * .5, ay = H * .13;
+        G(ax, ay, 70 * s, 'rd', .22 + bf * .2);
+        for (let i = 0; i < 3; i++) {
+          c.save(); c.translate(ax, ay); c.rotate(i * 1.05 + t * .0004); c.beginPath(); c.ellipse(0, 0, 40 * s, 13 * s, 0, 0, TAU); stroke('rd', .45, 1);
+          const a = t * .003 * (i + 1) + i * 2; c.fillStyle = rg('rd', 1); c.beginPath(); c.arc(Math.cos(a) * 40 * s, Math.sin(a) * 13 * s, 2.6, 0, TAU); c.fill(); c.restore();
+        }
+        c.fillStyle = '#140a0a'; c.shadowColor = rg('rd', .9); c.shadowBlur = 14; hx(ax, ay, 17 * s, t * .0009); c.fill(); stroke('rd', 1, 2); c.shadowBlur = 0;
+        T('QUANTUM ADVERSARY', ax + 64 * s, ay - 6 * s, 10 * s + 1, 'rd', 1, 'left', 700); T('Shor · harvest now, decrypt later', ax + 64 * s, ay + 8 * s, 8.5 * s + 1, 'rd', .65, 'left');
+
+        // beams: deflected by the dome, or pierce straight through to the tunnel
+        if (t - lb > (bad ? 620 : 420)) { lb = t; const th = -(.12 + Math.random() * .76) * Math.PI; bm.push(bad ? { t0: t, x: lerp(kx, dx, Math.random()), y: ty } : { t0: t, x: W * .5 + Math.cos(th) * rx, y: ty + Math.sin(th) * ry }); }
+        for (let i = bm.length - 1; i >= 0; i--) {
+          const b = bm[i], u = (t - b.t0) / 650;
+          if (u >= 1) {
+            if (bad) { breach = t; for (let j = 0; j < 14; j++) { const a = Math.random() * TAU, v = .05 + Math.random() * .13; sp.push({ x: b.x, y: b.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, l: 1 }); } }
+            else { flash = t; for (let j = 0; j < 8; j++) { const a = Math.random() * TAU, v = .04 + Math.random() * .1; sp.push({ x: b.x, y: b.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - .02, l: 1 }); } }
+            bm.splice(i, 1); continue;
+          }
+          const hx2 = lerp(ax, b.x, u), hy2 = lerp(ay, b.y, u), tu = Math.max(0, u - .25);
+          c.beginPath(); c.moveTo(lerp(ax, b.x, tu), lerp(ay, b.y, tu)); c.lineTo(hx2, hy2); stroke('rd', .6, 1.6); dot(hx2, hy2, 2.8 * s + 1, 'rd');
+        }
+        for (let i = sp.length - 1; i >= 0; i--) { const q = sp[i]; q.x += q.vx * dt; q.y += q.vy * dt; q.l -= dt * .0022; if (q.l <= 0) { sp.splice(i, 1); continue; } c.fillStyle = rg('rd', q.l); c.fillRect(q.x, q.y, 2.5, 2.5); }
+        if (bad && bf > 0) { c.fillStyle = rg('rd', bf * .08); c.fillRect(0, 0, W, H); }
+
+        // captions
+        T('TODAY: RSA · ECDH → WEAK TO QUANTUM', W * .04, H * .07, 9.5 * s + 1, 'rd', bad ? 1 : .75, 'left', bad ? 700 : 500);
+        T('PQC: LATTICE-BASED · ML-KEM + ML-DSA', W * .96, H * .07, 9.5 * s + 1, 'gr', bad ? .4 : .85, 'right', bad ? 500 : 700);
+        bad ? T('CAPTURED TODAY · READABLE TOMORROW · SWITCH TO POST-QUANTUM', W * .5, H * .94, 10.5 * s + 1, 'rd', .9, 'center', 600)
+            : T('CAPTURED TODAY · STILL UNREADABLE TOMORROW · THE SHIELD HOLDS', W * .5, H * .94, 10.5 * s + 1, 'cy', .85, 'center', 600);
+      };
+
+      size(); setStatus(); addEventListener('resize', () => { size(); if (reduced) draw(4500); });
+      if (reduced) { draw(4500); return; }
+      let raf = 0, vis = true;
+      const loop = (t) => { if (!vis) { raf = 0; return; } draw(t); raf = requestAnimationFrame(loop); };
+      new IntersectionObserver((es) => { vis = es[0].isIntersecting; if (vis && !raf) raf = requestAnimationFrame(loop); }, { threshold: .01 }).observe(cv);
+      raf = requestAnimationFrame(loop);
+    })();
+
+    /* harvest-now-decrypt-later slider */
+    (() => {
+      const r = document.getElementById('pqcYear'), v = document.getElementById('pqcYearVal'), bc = document.getElementById('pqcBarC'), bp = document.getElementById('pqcBarP'), out = document.getElementById('pqcOut');
+      const REC = 2026, END = 2040;
+      const upd = () => {
+        const y = +r.value; v.textContent = y;
+        const span = END - REC, exposed = (END - y) / span * 100, years = y - REC;
+        bc.style.width = Math.max(exposed, 14) + '%'; bc.style.background = 'linear-gradient(90deg,rgba(255,123,123,.55),rgba(255,123,123,.18))'; bc.style.color = '#ffd2d2';
+        bc.textContent = `READABLE FROM ${y}`;
+        bp.style.width = '100%'; bp.style.background = 'linear-gradient(90deg,rgba(74,222,128,.5),rgba(74,222,128,.15))'; bp.style.color = '#c8f5d8';
+        bp.textContent = 'UNREADABLE · ALL YEARS';
+        out.innerHTML = `A prompt recorded in <b>${REC}</b> with RSA / ECDH is readable <b style="color:#ff7b7b">${years} year${years === 1 ? '' : 's'} later</b>, in ${y}. The same prompt protected with ML-KEM stays <b style="color:#4ade80">unreadable</b>. If your data must stay secret longer than ${years} years, it needs post-quantum protection now.`;
+      };
+      r.addEventListener('input', upd); upd();
     })();
   </script>
   <script src="pillar-fx.js"></script>

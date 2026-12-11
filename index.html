@@ -1789,6 +1789,62 @@
     .pc-logo { width: 68px !important; height: 68px !important; }
     .pc-logo img, .pc-logo svg, .pc-shield { width: 44px !important; height: 44px !important; }
     .pc-chip img, .pc-chip svg { width: 30px !important; height: 30px !important; }
+    /* ---------- 7X Ecosystem Holographic Architecture ---------- */
+    .holo-top { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px; margin-bottom:16px; }
+    .holo-toggle { display:inline-flex; padding:4px; border-radius:999px; border:1px solid rgba(var(--cyan-rgb),.28); background:rgba(5,5,5,.7); }
+    .holo-toggle button { cursor:pointer; padding:7px 14px; border-radius:999px; border:0; background:transparent; color:var(--muted); font:500 11.5px var(--mono); transition:all .25s; }
+    .holo-toggle button.on { background:rgba(var(--cyan-rgb),.2); color:#fff; box-shadow:0 0 14px rgba(var(--cyan-rgb),.25); }
+    .holo-ind4 { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-bottom:18px; }
+    .holo-ind { padding:10px 14px; border:1px solid rgba(var(--cyan-rgb),.18); border-radius:8px; background:rgba(8,10,14,.75); font:500 11px var(--mono); color:var(--cyan); text-align:center; }
+    .holo-3col { display:grid; grid-template-columns:220px 1fr 220px; gap:16px; align-items:start; }
+    .holo-center { position:relative; border:1px solid rgba(0,217,255,.32); border-radius:14px; background:radial-gradient(circle at 50% 45%,rgba(0,217,255,.14),#020B16 74%); padding:18px; overflow:visible; }
+    .ue-orbit-stage { position:relative; width:100%; height:560px; overflow:visible; margin-bottom:16px; }
+    .holo-arena-svg { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:1; }
+    .holo-hex-core { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:104px; height:104px; display:grid; place-items:center; z-index:2; }
+    .holo-hex-core svg { position:absolute; inset:0; width:100%; height:100%; filter:drop-shadow(0 0 18px rgba(0,217,255,.5)); }
+    .holo-hex-core span { position:relative; font:700 20px var(--mono); color:#fff; letter-spacing:.06em; }
+    .holo-p7 { position:absolute; inset:0; z-index:3; pointer-events:none; }
+    .holo-p { pointer-events:auto; position:absolute; width:148px; transform:translate(-50%,-50%); cursor:pointer; text-align:left; padding:9px 10px; border:1px solid rgba(0,217,255,.32); border-radius:9px; background:rgba(2,11,22,.9); backdrop-filter:blur(8px); color:#fff; transition:all .28s; display:flex; flex-direction:column; gap:3px; }
+    .holo-p:hover, .holo-p.lit { border-color:#00D9FF; background:rgba(0,217,255,.16); box-shadow:0 0 22px rgba(0,217,255,.35); z-index:4; }
+    .holo-p[data-hi="0"] { left:50%; top:12%; }
+    .holo-p[data-hi="1"] { left:78%; top:25%; }
+    .holo-p[data-hi="2"] { left:83%; top:53%; }
+    .holo-p[data-hi="3"] { left:68%; top:83%; }
+    .holo-p[data-hi="4"] { left:32%; top:83%; }
+    .holo-p[data-hi="5"] { left:17%; top:53%; }
+    .holo-p[data-hi="6"] { left:22%; top:25%; }
+    @media (max-width:768px) {
+      .ue-orbit-stage { height:auto; }
+      .holo-arena-svg, .holo-hex-core { display:none; }
+      .holo-p7 { position:static; display:grid; grid-template-columns:repeat(2,1fr); gap:8px; }
+      .holo-p { position:static; width:auto; transform:none; }
+    }
+    .holo-col { display:grid; gap:8px; }
+    .holo-col-h { font:500 10.5px var(--mono); letter-spacing:.14em; color:var(--cyan); text-transform:uppercase; padding-bottom:4px; border-bottom:1px solid var(--line); }
+    .holo-card { cursor:pointer; text-align:left; width:100%; padding:10px 12px; border:1px solid rgba(var(--cyan-rgb),.2); border-radius:9px; background:rgba(8,10,14,.8); color:#fff; transition:all .28s; }
+    .holo-card:hover, .holo-card.lit { border-color:var(--cyan); background:rgba(var(--cyan-rgb),.1); box-shadow:0 0 18px rgba(var(--cyan-rgb),.18); }
+    .holo-card.out.lit { border-color:#4ade80; background:rgba(74,222,128,.09); box-shadow:0 0 18px rgba(74,222,128,.16); }
+    .holo-card-head { display:flex; align-items:center; gap:10px; font-size:12.5px; font-weight:500; }
+    .holo-card-sub { display:block; font-size:11.5px; color:var(--muted); margin-top:6px; padding-top:6px; border-top:1px solid var(--line); }
+    .holo-card.collapsed .holo-card-sub { display:none; }
+    .holo-center { position:relative; border:1px solid rgba(var(--cyan-rgb),.25); border-radius:14px; background:radial-gradient(circle at 50% 42%,rgba(158,231,255,.1),rgba(5,5,5,.94) 72%); padding:18px; overflow:hidden; }
+    #holoParticles { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; opacity:.65; }
+    .holo-core-wrap { position:relative; z-index:1; display:flex; align-items:center; justify-content:center; gap:14px; margin-bottom:14px; }
+    .holo-core-sphere { width:54px; height:54px; border-radius:50%; border:1.5px dashed var(--cyan); display:grid; place-items:center; animation:holoSpin 10s linear infinite; box-shadow:0 0 24px rgba(var(--cyan-rgb),.28); }
+    .holo-core-sphere span { animation:holoSpin 10s linear infinite reverse; font:600 15px var(--mono); color:#fff; }
+    @keyframes holoSpin { to { transform:rotate(360deg); } }
+    .holo-p7 { position:absolute; inset:0; z-index:3; pointer-events:none; display:block !important; }
+    .holo-p { cursor:pointer; text-align:left; padding:12px; border:1px solid rgba(var(--cyan-rgb),.22); border-radius:10px; background:rgba(8,10,14,.84); color:#fff; transition:all .28s; display:flex; flex-direction:column; gap:6px; }
+    .holo-p:hover, .holo-p.lit { border-color:var(--cyan); background:rgba(var(--cyan-rgb),.14); box-shadow:0 0 22px rgba(var(--cyan-rgb),.22); transform:translateY(-2px); }
+    .holo-detail { position:relative; z-index:1; margin-top:14px; padding:16px; border:1px solid rgba(var(--cyan-rgb),.28); border-radius:10px; background:rgba(5,7,10,.92); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px; }
+    .holo-flow-view { display:none; padding:20px; border:1px solid rgba(var(--cyan-rgb),.25); border-radius:12px; background:rgba(8,10,14,.85); }
+    .holo-flow-view.on { display:block; }
+    .holo-journey { margin-top:18px; padding:16px 18px; border:1px solid rgba(var(--cyan-rgb),.22); border-radius:12px; background:rgba(8,10,14,.85); }
+    .holo-j-steps { display:grid; grid-template-columns:repeat(6,1fr); gap:8px; margin-top:12px; }
+    .holo-j-step { padding:10px 8px; border:1px solid var(--line); border-radius:7px; text-align:center; font:500 10px var(--mono); color:var(--muted); transition:all .25s; }
+    .holo-j-step.lit { border-color:var(--cyan); color:#fff; background:rgba(var(--cyan-rgb),.12); box-shadow:0 0 14px rgba(var(--cyan-rgb),.2); }
+    @media (max-width:980px) { .holo-3col { grid-template-columns:1fr; } .holo-ind4 { grid-template-columns:repeat(2,1fr); } .holo-j-steps { grid-template-columns:repeat(2,1fr); } }
+    @media (prefers-reduced-motion: reduce) { .holo-core-sphere, .holo-core-sphere span { animation:none; } }
   </style>
 </head>
 
@@ -1857,120 +1913,139 @@
             <span class="dim">DATA → VERIFIED OUTCOMES</span>
           </div>
           <div class="fx-body">
-
-            <div class="ue-title">
-              <h3>7X <b>Ecosystem</b></h3>
-              <p>Seven pillars, one core: Interlink connects, Sky Rabadan carries, iHead hands off to the field. From data to verified outcomes.</p>
-            </div>
-
-            <div class="ue-flow">
-              <div class="ue-chip"><span class="g">◧</span><div><b>Data comes from</b><span>Multiple sources</span></div></div>
-              <div class="ue-chip"><span class="g">⚙</span><div><b>Processes</b><span>7 pillars, unified</span></div></div>
-              <div class="ue-chip"><span class="g">◎</span><div><b>Outcome</b><span>Execute, orchestrate, deliver</span></div></div>
-              <div class="ue-chip"><span class="g">▲</span><div><b>Benefits</b><span>Measurable impact</span></div></div>
-            </div>
-
-            <div class="ue-main">
-              <div class="ue-panel" id="ueIn">
-                <h4>Data inputs<small>Structured &amp; unstructured</small></h4>
-                <div class="ue-item"><span class="g">◉</span><div><b>People &amp; Identity</b><span>Users, roles, access</span></div></div>
-                <div class="ue-item"><span class="g">▤</span><div><b>Enterprise Systems</b><span>ERP, CRM, HR, Finance</span></div></div>
-                <div class="ue-item"><span class="g">⚒</span><div><b>Operations &amp; Assets</b><span>IT, OT, IoT, Facilities</span></div></div>
-                <div class="ue-item"><span class="g">◍</span><div><b>Customer &amp; Market Data</b><span>Interactions, demand, trends</span></div></div>
-                <div class="ue-item"><span class="g">⚖</span><div><b>Government &amp; Regulatory</b><span>Policies, compliance, standards</span></div></div>
-                <div class="ue-item"><span class="g">✦</span><div><b>Space &amp; Geospatial</b><span>Satellite, EO, location</span></div></div>
-                <div class="ue-item"><span class="g">⛁</span><div><b>External Data</b><span>Suppliers, partners, open data</span></div></div>
+            <div class="holo-top">
+              <div>
+                <h3 style="font-size:24px;font-weight:600;color:#fff;margin:0">7X <span style="color:var(--cyan)">Ecosystem</span></h3>
+                <p style="font-size:13.5px;color:var(--muted);margin:4px 0 0">Seven pillars, one core: Interlink connects, Sky Rabadan carries, iHead hands off to the field.</p>
               </div>
-
-              <div class="ue-core" id="ueCore">
-                <h4>YAS · <b>7 Pillars</b><small>Integrated processing &amp; orchestration</small></h4>
-                <a class="ue-pill" href="pillar-connect.html"><span class="n">01</span><div><b>YAS Connect</b><small>Connect your existing systems · Interlink</small></div><i>→</i></a>
-                <a class="ue-pill" href="pillar-enterprise.html"><span class="n">02</span><div><b>YAS Enterprise</b><small>Work on your enterprise data</small></div><i>→</i></a>
-                <a class="ue-pill" href="pillar-rabadan.html"><span class="n">03</span><div><b>YAS Rabadan</b><small>Run it on a private LLM</small></div><i>→</i></a>
-                <a class="ue-pill" href="pillar-flow.html"><span class="n">04</span><div><b>YAS Flow</b><small>Deliver agentic workflows</small></div><i>→</i></a>
-                <a class="ue-pill" href="pillar-cybersecurity.html"><span class="n">05</span><div><b>YAS Cybersecurity</b><small>Protect every step</small></div><i>→</i></a>
-                <a class="ue-pill" href="pillar-govern.html"><span class="n">06</span><div><b>YAS Govern</b><small>Decide what every agent may do</small></div><i>→</i></a>
-                <a class="ue-pill" href="pillar-proof.html"><span class="n">07</span><div><b>YAS Proof</b><small>Prove what happened</small></div><i>→</i></a>
-                <div class="ue-fabric"><b>INTERLINK</b><span>The universal connection fabric · Discover · Map · Configure · Connect · Orchestrate · Verify</span></div>
-              </div>
-
-              <div class="ue-panel" id="ueOut">
-                <h4>Outcomes<small>Real-world execution</small></h4>
-                <div class="ue-item"><span class="g">✈</span><div><b>Connected Services</b><span>Travel, logistics, mobility</span></div></div>
-                <div class="ue-item"><span class="g">▥</span><div><b>Operational Excellence</b><span>Enterprise, assets, supply chain</span></div></div>
-                <div class="ue-item"><span class="g">⛨</span><div><b>Compliance &amp; Security</b><span>Regulatory, risk, cyber</span></div></div>
-                <div class="ue-item"><span class="g">✦</span><div><b>Space &amp; Remote Operations</b><span>Connectivity, monitoring, response</span></div></div>
-                <div class="ue-item"><span class="g">▲</span><div><b>Business Growth</b><span>Revenue, cost, productivity</span></div></div>
-                <div class="ue-item"><span class="g">◍</span><div><b>Citizen &amp; Customer Experience</b><span>Faster, simpler, personalised</span></div></div>
-                <div class="ue-item"><span class="g">✓</span><div><b>Verified Outcomes</b><span>Evidence, audit, certification</span></div></div>
+              <div class="holo-toggle" role="tablist" aria-label="Ecosystem view toggle">
+                <button class="on" id="btnEcoView" role="tab" aria-selected="true">Ecosystem View</button>
+                <button id="btnFlowView" role="tab" aria-selected="false">Flow View</button>
               </div>
             </div>
 
-            <div class="ue-box" id="ueProcBox">
-              <h4>Unified processing<small>Same path for every request</small></h4>
-              <div class="ue-proc">
-                <div class="ue-step"><div class="n">01</div><b>Ingest &amp; Integrate</b><span>Connect &amp; collect</span></div>
-                <div class="ue-step"><div class="n">02</div><b>Clean &amp; Enrich</b><span>Quality &amp; context</span></div>
-                <div class="ue-step"><div class="n">03</div><b>Analyze &amp; Understand</b><span>AI &amp; intelligence</span></div>
-                <div class="ue-step"><div class="n">04</div><b>Decide &amp; Orchestrate</b><span>Policy, authority, control</span></div>
-                <div class="ue-step"><div class="n">05</div><b>Execute</b><span>Digital, human, physical</span></div>
-                <div class="ue-step"><div class="n">06</div><b>Verify &amp; Prove</b><span>Evidence &amp; audit</span></div>
-              </div>
+            <div class="holo-ind4">
+              <div class="holo-ind">01 · DATA SOURCES</div>
+              <div class="holo-ind">02 · PROCESSES</div>
+              <div class="holo-ind">03 · OUTCOME</div>
+              <div class="holo-ind">04 · BENEFITS</div>
             </div>
 
-            <div class="ue-lower">
-              <div class="ue-box" id="ueCaseBox">
-                <h4>Use case · Remote asset operation<small>e.g. Oil &amp; Gas</small></h4>
-                <div class="ue-case" id="ueCase">
-                  <div class="ue-node"><span class="g">▣</span><b>Command</b><span>Enterprise</span><em>YAS Enterprise</em></div>
-                  <div class="ue-node"><span class="g">∞</span><b>Interlink</b><span>Map &amp; connect</span><em>YAS Connect</em></div>
-                  <div class="ue-node"><span class="g">✦</span><b>Sky Rabadan</b><span>Satellite route</span><em>YAS Rabadan</em></div>
-                  <div class="ue-node"><span class="g">⌁</span><b>iHead</b><span>Site gateway</span><em>Field edge</em></div>
-                  <div class="ue-node"><span class="g">⚒</span><b>Asset</b><span>Operate &amp; collect</span><em>Remote site</em></div>
-                  <div class="ue-node"><span class="g">✓</span><b>Verified outcome</b><span>Signed record</span><em>YAS Proof</em></div>
+            <div id="holoEcoView" class="holo-3col">
+              <!-- Left Column: Data Inputs -->
+              <div class="holo-col" id="holoInputs">
+                <div class="holo-col-h">Data Inputs</div>
+                <button class="holo-card"><div class="holo-card-head"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9ee7ff" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6"/></svg><span>People &amp; Identity</span></div><div class="holo-card-sub">Users, roles, permissions and access control.</div></button>
+                <button class="holo-card"><div class="holo-card-head"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9ee7ff" stroke-width="1.6"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M10 10v10"/></svg><span>Enterprise Systems</span></div><div class="holo-card-sub">ERP, CRM, HR and financial ledgers.</div></button>
+                <button class="holo-card"><div class="holo-card-head"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9ee7ff" stroke-width="1.6"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8" stroke-dasharray="3 3"/></svg><span>Operations &amp; Assets</span></div><div class="holo-card-sub">IT, OT, IoT sensors and field facilities.</div></button>
+                <button class="holo-card"><div class="holo-card-head"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9ee7ff" stroke-width="1.6"><path d="M4 17l5-5 4 4 7-8"/></svg><span>Customer &amp; Market</span></div><div class="holo-card-sub">Interactions, demand and live trends.</div></button>
+                <button class="holo-card"><div class="holo-card-head"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9ee7ff" stroke-width="1.6"><path d="M12 3l8 3v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6l8-3Z"/></svg><span>Gov &amp; Regulatory</span></div><div class="holo-card-sub">Policies, compliance and national standards.</div></button>
+                <button class="holo-card"><div class="holo-card-head"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9ee7ff" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/></svg><span>Space &amp; Geospatial</span></div><div class="holo-card-sub">Satellite, EO imagery and live location.</div></button>
+                <button class="holo-card"><div class="holo-card-head"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9ee7ff" stroke-width="1.6"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6"/></svg><span>External Data</span></div><div class="holo-card-sub">Suppliers, partners and open feeds.</div></button>
+              </div>
+
+              <!-- Center Column: Holographic 7X Architecture -->
+              <div class="holo-center" id="holoCenter">
+                <canvas id="holoParticles" aria-hidden="true"></canvas>
+                <div class="ue-orbit-stage">
+                  <svg class="holo-arena-svg" viewBox="0 0 600 440" fill="none">
+                    <defs>
+                      <radialGradient id="earthG"><stop offset="0" stop-color="#00D9FF" stop-opacity=".22"/><stop offset=".65" stop-color="#00D9FF" stop-opacity=".05"/><stop offset="1" stop-color="#020B16" stop-opacity="0"/></radialGradient>
+                    </defs>
+                    <!-- Holographic Earth / Network Sphere -->
+                    <circle cx="300" cy="220" r="145" fill="url(#earthG)" stroke="rgba(0,217,255,.22)"/>
+                    <ellipse cx="300" cy="220" rx="68" ry="145" stroke="rgba(125,235,255,.14)"/>
+                    <ellipse cx="300" cy="220" rx="145" ry="54" stroke="rgba(125,235,255,.14)"/>
+                    <!-- Concentric rotating orbital rings -->
+                    <circle class="rot slow" cx="300" cy="220" r="180" stroke="rgba(0,217,255,.28)" stroke-dasharray="4 8"/>
+                    <circle class="rot rev" cx="300" cy="220" r="115" stroke="rgba(125,235,255,.35)" stroke-dasharray="10 6"/>
+                    <!-- Animated connecting paths to 7 orbital nodes -->
+                    <g stroke="rgba(0,217,255,.45)" stroke-width="1.3" stroke-dasharray="5 5" class="dash-flow">
+                      <line x1="300" y1="220" x2="300" y2="48"/>
+                      <line x1="300" y1="220" x2="492" y2="105"/>
+                      <line x1="300" y1="220" x2="516" y2="246"/>
+                      <line x1="300" y1="220" x2="432" y2="378"/>
+                      <line x1="300" y1="220" x2="168" y2="378"/>
+                      <line x1="300" y1="220" x2="84" y2="246"/>
+                      <line x1="300" y1="220" x2="108" y2="105"/>
+                    </g>
+                  </svg>
+                  <!-- Central Hexagonal 7X Platform -->
+                  <div class="holo-hex-core">
+                    <svg viewBox="0 0 100 100" fill="none"><polygon points="50,4 93,27 93,73 50,96 7,73 7,27" fill="rgba(2,11,22,.9)" stroke="#00D9FF" stroke-width="2"/><polygon points="50,14 84,32 84,68 50,86 16,68 16,32" stroke="rgba(125,235,255,.4)" stroke-width="1"/></svg>
+                    <span>7X</span>
+                  </div>
+                  <div class="holo-p7" id="holoPillars">
+                  <button class="holo-p lit" data-hi="0"><span class="mono" style="font-size:10px;color:var(--cyan)">01 · YAS CONNECT</span><span style="font-size:11.5px;color:var(--muted)">Interconnected network nodes</span></button>
+                  <button class="holo-p" data-hi="1"><span class="mono" style="font-size:10px;color:var(--cyan)">02 · YAS ENTERPRISE</span><span style="font-size:11.5px;color:var(--muted)">Grounded ERP &amp; records</span></button>
+                  <button class="holo-p" data-hi="2"><span class="mono" style="font-size:10px;color:var(--cyan)">03 · YAS RABADAN</span><span style="font-size:11.5px;color:var(--muted)">Orbiting satellite &amp; LLM</span></button>
+                  <button class="holo-p" data-hi="3"><span class="mono" style="font-size:10px;color:var(--cyan)">04 · YAS FLOW</span><span style="font-size:11.5px;color:var(--muted)">Sequential workflow gates</span></button>
+                  <button class="holo-p" data-hi="4"><span class="mono" style="font-size:10px;color:var(--cyan)">05 · YAS CYBERSECURITY</span><span style="font-size:11.5px;color:var(--muted)">Holographic PQC shield</span></button>
+                  <button class="holo-p" data-hi="5"><span class="mono" style="font-size:10px;color:var(--cyan)">06 · YAS GOVERN</span><span style="font-size:11.5px;color:var(--muted)">Policy &amp; default deny</span></button>
+                  <button class="holo-p" data-hi="6"><span class="mono" style="font-size:10px;color:var(--cyan)">07 · YAS PROOF</span><span style="font-size:11.5px;color:var(--muted)">Ed25519 hash chain</span></button>
                 </div>
-                <p class="ue-note"><b>On every step:</b> YAS Govern authorises, YAS Cybersecurity protects, YAS Flow holds the human checkpoints, and YAS Proof records. If the terrestrial link drops, Interlink switches the route to satellite and the operation continues.</p>
-              </div>
-
-              <div class="ue-box">
-                <h4>Interlink × Sky Rabadan × iHead<small>How they work together</small></h4>
-                <div class="ue-trio">
-                  <div><b>INTERLINK<small>the intelligence connector</small></b><p>Understands the request, maps the right interface, picks the best route (fibre, cloud, cellular or satellite) and orchestrates the flow end to end.</p></div>
-                  <div><b>SKY RABADAN<small>the sovereign transport</small></b><p>Secure, resilient satellite connectivity for remote, mobile and hard-to-reach locations on land, sea and air.</p></div>
-                  <div><b>iHEAD<small>the field handoff</small></b><p>Connects phones, sensors, machines, vehicles and industrial systems to execute, collect and return real-time data.</p></div>
                 </div>
-              </div>
-            </div>
 
-            <div class="ue-bottom">
-              <div class="ue-box">
-                <h4>The result · Measurable benefits</h4>
-                <div class="ue-tags">
-                  <span class="ue-tag ok">Faster execution<small>Time-to-outcome ↓</small></span>
-                  <span class="ue-tag ok">Lower cost<small>Efficiency ↑</small></span>
-                  <span class="ue-tag ok">Higher security<small>Resilience &amp; trust ↑</small></span>
-                  <span class="ue-tag ok">Better decisions<small>AI-driven &amp; governed</small></span>
-                  <span class="ue-tag ok">Improved experience<small>Citizen, customer, employee</small></span>
-                  <span class="ue-tag ok">Sovereign &amp; scalable<small>UAE → Global</small></span>
-                  <span class="ue-tag ok">Verified &amp; compliant<small>Evidence, audit, standards</small></span>
+                <!-- Dynamic Pillar Detail Panel -->
+                <div class="holo-detail" id="holoDetail">
+                  <div style="flex:1;min-width:220px">
+                    <div class="mono" style="font-size:10.5px;color:var(--cyan)" id="hdTag">01 // YAS CONNECT · LIVE FLOW</div>
+                    <div style="font-size:17px;font-weight:600;color:#fff;margin-top:4px" id="hdTitle">YAS Connect · Universal Adapter Fabric</div>
+                    <div style="font-size:12.5px;color:var(--muted);margin-top:4px" id="hdDesc">Discovers, maps and qualifies existing ERP, CRM and field systems without rewrites.</div>
+                  </div>
+                  <a id="hdLink" href="pillar-connect.html" style="padding:9px 16px;border-radius:8px;border:1px solid var(--cyan);background:rgba(158,231,255,.15);color:#fff;text-decoration:none;font:500 12px var(--mono);white-space:nowrap">Explore Pillar →</a>
                 </div>
               </div>
-              <div class="ue-box">
-                <h4>Applicable sectors</h4>
-                <div class="ue-tags">
-                  <span class="ue-tag">Government &amp; Public</span>
-                  <span class="ue-tag">Energy · Oil &amp; Gas</span>
-                  <span class="ue-tag">Aviation &amp; Space</span>
-                  <span class="ue-tag">Defence &amp; Security</span>
-                  <span class="ue-tag">Logistics &amp; Supply Chain</span>
-                  <span class="ue-tag">Finance &amp; Insurance</span>
-                  <span class="ue-tag">Healthcare &amp; Life Sciences</span>
-                  <span class="ue-tag">Smart Cities</span>
-                  <span class="ue-tag">Manufacturing &amp; Industry</span>
-                </div>
+
+              <!-- Right Column: Outcomes -->
+              <div class="holo-col" id="holoOutcomes">
+                <div class="holo-col-h" style="color:#4ade80">Outcomes</div>
+                <button class="holo-card out"><div class="holo-card-head"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span>Connected Services</span></div><div class="holo-card-sub">Travel, logistics and sovereign mobility.</div></button>
+                <button class="holo-card out"><div class="holo-card-head"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="1.6"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M9 12l2 2 4-4"/></svg><span>Operational Excellence</span></div><div class="holo-card-sub">Enterprise, assets and supply chain.</div></button>
+                <button class="holo-card out"><div class="holo-card-head"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="1.6"><path d="M12 3l8 3v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6l8-3Z"/></svg><span>Compliance &amp; Security</span></div><div class="holo-card-sub">Regulatory, risk and cyber resilience.</div></button>
+                <button class="holo-card out"><div class="holo-card-head"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg><span>Space &amp; Remote Ops</span></div><div class="holo-card-sub">Connectivity, monitoring and response.</div></button>
+                <button class="holo-card out"><div class="holo-card-head"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="1.6"><path d="M4 17l6-6 4 4 6-8"/></svg><span>Business Growth</span></div><div class="holo-card-sub">Revenue, cost and productivity gains.</div></button>
+                <button class="holo-card out"><div class="holo-card-head"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M5 20c0-3.5 3-5.5 7-5.5s7 2 7 5.5"/></svg><span>Citizen Experience</span></div><div class="holo-card-sub">Faster, simpler, personalised services.</div></button>
+                <button class="holo-card out"><div class="holo-card-head"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-5"/></svg><span>Verified Outcomes</span></div><div class="holo-card-sub">Evidence, audit and offline certification.</div></button>
               </div>
             </div>
 
+            <!-- Flow View -->
+            <div id="holoFlowView" class="holo-flow-view">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+                <span class="mono" style="font-size:12px;color:var(--cyan)">END-TO-END DATA JOURNEY · 7 PILLAR PIPELINE</span>
+                <button id="btnBackEco" style="cursor:pointer;padding:6px 12px;border-radius:6px;border:1px solid var(--cyan);background:transparent;color:#fff;font:500 11px var(--mono)">← Ecosystem View</button>
+              </div>
+              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;font:500 11px var(--mono);text-align:center">
+                <a href="pillar-connect.html" style="padding:12px;border:1px solid rgba(158,231,255,.35);border-radius:8px;color:#fff;text-decoration:none">01 · YAS Connect</a>
+                <a href="pillar-enterprise.html" style="padding:12px;border:1px solid rgba(158,231,255,.35);border-radius:8px;color:#fff;text-decoration:none">02 · YAS Enterprise</a>
+                <a href="pillar-rabadan.html" style="padding:12px;border:1px solid rgba(158,231,255,.35);border-radius:8px;color:#fff;text-decoration:none">03 · YAS Rabadan</a>
+                <a href="pillar-flow.html" style="padding:12px;border:1px solid #ffd37a;border-radius:8px;color:#ffd37a;text-decoration:none">04 · YAS Flow</a>
+                <a href="pillar-cybersecurity.html" style="padding:12px;border:1px solid rgba(158,231,255,.35);border-radius:8px;color:#fff;text-decoration:none">05 · YAS Cyber</a>
+                <a href="pillar-govern.html" style="padding:12px;border:1px solid #ffd37a;border-radius:8px;color:#ffd37a;text-decoration:none">06 · YAS Govern</a>
+                <a href="pillar-proof.html" style="padding:12px;border:1px solid #4ade80;border-radius:8px;color:#4ade80;text-decoration:none">07 · YAS Proof</a>
+              </div>
+            </div>
+
+            <!-- Bottom: Ecosystem Journey -->
+            <div class="holo-journey">
+              <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px">
+                <span class="mono" style="font-size:11px;color:var(--cyan)" id="hjStatus">ECOSYSTEM JOURNEY · READY</span>
+                <div style="display:flex;gap:8px;flex-wrap:wrap">
+                  <button id="hjRun" style="cursor:pointer;padding:6px 12px;border-radius:6px;border:1px solid var(--cyan);background:rgba(158,231,255,.15);color:#fff;font:500 11px var(--mono)">▶ Run Simulation</button>
+                  <button id="hjPause" style="cursor:pointer;padding:6px 12px;border-radius:6px;border:1px solid var(--line);background:transparent;color:#fff;font:500 11px var(--mono)">❚❚ Pause</button>
+                  <button id="hjReplay" style="cursor:pointer;padding:6px 12px;border-radius:6px;border:1px solid var(--line);background:transparent;color:#fff;font:500 11px var(--mono)">↻ Replay</button>
+                </div>
+              </div>
+              <div class="holo-j-steps" id="hjSteps">
+                <div class="holo-j-step">INGEST &amp; INTEGRATE</div>
+                <div class="holo-j-step">CLEAN &amp; ENRICH</div>
+                <div class="holo-j-step">ANALYZE &amp; UNDERSTAND</div>
+                <div class="holo-j-step">DECIDE &amp; ORCHESTRATE</div>
+                <div class="holo-j-step">EXECUTE</div>
+                <div class="holo-j-step">VERIFY &amp; PROVE</div>
+              </div>
+            </div>
             <div class="ue-tagline">ONE ECOSYSTEM · SEVEN PILLARS · <b>VERIFIED OUTCOMES</b></div>
           </div>
           <div class="caption">Illustrative diagram</div>
@@ -2029,32 +2104,6 @@
             ACTIVE &nbsp;//&nbsp; <b>04</b> FLOW · NOMINAL &nbsp;//&nbsp; <b>05</b> CYBERSECURITY · ARMED &nbsp;//&nbsp;
             <b>06</b> GOVERN · VERIFIED &nbsp;//&nbsp; <b>07</b> PROOF · IMMUTABLE &nbsp;//&nbsp;
           </span>
-        </div>
-      </div>
-    </section>
-
-    <!-- 2.5. ECOSYSTEM GALLERY -->
-    <section class="sec" id="gallery" style="padding-top:20px">
-      <div class="wrap">
-        <div class="fx-frame" data-reveal style="margin-top:0">
-          <div class="fx-hud-bar">
-            <span class="fx-live-wrap"><span class="fx-live"></span>ECOSYSTEM VISUALS · LIVE PREVIEW</span>
-            <span class="dim" id="galTitle">Neon YAS Ecosystem Dashboard</span>
-          </div>
-          <div style="position:relative;overflow:hidden;aspect-ratio:16/9">
-            <div id="galTrack" style="position:relative;width:100%;height:100%">
-              <img src="public/Neon YAS Ecosystem Dashboard.png" alt="Neon YAS Ecosystem Dashboard" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:1;transition:opacity .9s ease">
-              <img src="public/YAS Connect Neon Ecosystem Dashboard.png" alt="YAS Connect Neon Ecosystem Dashboard" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s ease">
-              <img src="public/YAS Cybersecurity Neon Ecosystem Dashboard.png" alt="YAS Cybersecurity Neon Ecosystem Dashboard" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s ease">
-              <img src="public/YAS Database Neon Ecosystem Infographic.png" alt="YAS Database Neon Ecosystem Infographic" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s ease">
-              <img src="public/YAS Ecosystem Neon Intelligence Dashboard.png" alt="YAS Ecosystem Neon Intelligence Dashboard" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s ease">
-              <img src="public/YAS Govern Neon Governance Dashboard.png" alt="YAS Govern Neon Governance Dashboard" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s ease">
-              <img src="public/YAS Rabdaan Neon Connectivity Ecosystem.png" alt="YAS Rabdaan Neon Connectivity Ecosystem" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s ease">
-            </div>
-            <button id="galPrev" aria-label="Previous slide" style="position:absolute;left:14px;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;border:1px solid rgba(158,231,255,.35);background:rgba(5,5,5,.75);color:#fff;cursor:pointer;font:16px var(--mono)">‹</button>
-            <button id="galNext" aria-label="Next slide" style="position:absolute;right:14px;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;border:1px solid rgba(158,231,255,.35);background:rgba(5,5,5,.75);color:#fff;cursor:pointer;font:16px var(--mono)">›</button>
-          </div>
-          <div id="galDots" style="display:flex;justify-content:center;gap:8px;padding:12px;border-top:1px solid var(--line)"></div>
         </div>
       </div>
     </section>
@@ -3153,6 +3202,103 @@
       track.parentElement.addEventListener('mouseenter', stop);
       track.parentElement.addEventListener('mouseleave', start);
       go(0); start();
+    })();
+  </script>
+  <script>
+    (() => {
+      const center = document.getElementById('holoCenter');
+      if (!center) return;
+      const pData = [
+        ['01 // YAS CONNECT · LIVE FLOW', 'YAS Connect · Universal Adapter Fabric', 'Discovers, maps and qualifies existing ERP, CRM and field systems without rewrites.', 'pillar-connect.html'],
+        ['02 // YAS ENTERPRISE · GROUNDED', 'YAS Enterprise · Grounded Operations', 'Agents with named owners, role-limited tools and cited answers from your own records.', 'pillar-enterprise.html'],
+        ['03 // YAS RABADAN · PRIVATE LLM', 'YAS Rabadan · Private LLM & Satellite', 'Eleven models in one list with a model governor keeping sensitive data inside your boundary.', 'pillar-rabadan.html'],
+        ['04 // YAS FLOW · WORKFLOWS', 'YAS Flow · Governed Workflows', 'Tested workflows with single-use human checkpoints, read-back verification and durable inbox/outbox.', 'pillar-flow.html'],
+        ['05 // YAS CYBERSECURITY · PQC', 'YAS Cybersecurity · PQC & 8 Checks', 'Eight code checks outside the model, encrypted secrets, fail-closed enforcement and PQC.', 'pillar-cybersecurity.html'],
+        ['06 // YAS GOVERN · POLICY', 'YAS Govern · Policy as Code', 'Every action is proposed to an outside gateway: Allow, Hold for a named person, or Block (default deny).', 'pillar-govern.html'],
+        ['07 // YAS PROOF · AUDIT', 'YAS Proof · Cryptographic Audit', 'Every decision is Ed25519-signed into a SHA-256 hash chain verifiable offline.', 'pillar-proof.html']
+      ];
+      const pBtns = [...document.querySelectorAll('#holoPillars .holo-p')];
+      const selectP = (i) => {
+        pBtns.forEach((b, idx) => b.classList.toggle('lit', idx === i));
+        const d = pData[i]; if (!d) return;
+        document.getElementById('hdTag').textContent = d[0];
+        document.getElementById('hdTitle').textContent = d[1];
+        document.getElementById('hdDesc').textContent = d[2];
+        document.getElementById('hdLink').href = d[3];
+      };
+      pBtns.forEach((b, i) => {
+        b.addEventListener('mouseenter', () => { if (!simT) selectP(i); });
+        b.addEventListener('click', () => { location.href = pData[i][3]; });
+      });
+      document.querySelectorAll('#holoInputs .holo-card, #holoOutcomes .holo-card').forEach((c) => {
+        c.addEventListener('click', () => { c.classList.toggle('lit'); c.classList.toggle('open'); });
+      });
+
+      const ecoV = document.getElementById('holoEcoView'), flowV = document.getElementById('holoFlowView');
+      const bEco = document.getElementById('btnEcoView'), bFlow = document.getElementById('btnFlowView');
+      const setView = (isFlow) => {
+        ecoV.style.display = isFlow ? 'none' : '';
+        flowV.classList.toggle('on', isFlow);
+        bEco.classList.toggle('on', !isFlow);
+        bFlow.classList.toggle('on', isFlow);
+      };
+      bEco?.addEventListener('click', () => setView(false));
+      bFlow?.addEventListener('click', () => setView(true));
+      document.getElementById('btnBackEco')?.addEventListener('click', () => setView(false));
+
+      const jSteps = [...document.querySelectorAll('#hjSteps .holo-j-step')];
+      const inCards = [...document.querySelectorAll('#holoInputs .holo-card')];
+      const outCards = [...document.querySelectorAll('#holoOutcomes .holo-card')];
+      const hjStatus = document.getElementById('hjStatus');
+      let simT = 0, simStep = 0, simPaused = false;
+      const resetSim = () => {
+        clearInterval(simT); simT = 0; simStep = 0; simPaused = false;
+        jSteps.forEach((s) => s.classList.remove('lit'));
+        inCards.forEach((c) => c.classList.remove('lit'));
+        outCards.forEach((c) => c.classList.remove('lit'));
+        hjStatus.textContent = 'ECOSYSTEM JOURNEY · READY';
+      };
+      const stepSim = () => {
+        if (simPaused) return;
+        simStep++;
+        if (simStep <= 6) {
+          jSteps.forEach((s, i) => s.classList.toggle('lit', i < simStep));
+          if (simStep === 1) inCards.forEach((c) => c.classList.add('lit'));
+          if (simStep >= 2 && simStep <= 5) selectP(simStep - 1);
+          if (simStep === 6) { selectP(6); outCards.forEach((c) => c.classList.add('lit')); }
+          hjStatus.textContent = `ECOSYSTEM JOURNEY · STAGE ${simStep}/6 ACTIVE`;
+        } else {
+          hjStatus.textContent = 'ECOSYSTEM JOURNEY · VERIFIED & COMPLETE';
+          clearInterval(simT); simT = 0;
+        }
+      };
+      document.getElementById('hjRun')?.addEventListener('click', () => { resetSim(); stepSim(); simT = setInterval(stepSim, 700); });
+      document.getElementById('hjPause')?.addEventListener('click', (e) => {
+        if (!simT) return;
+        simPaused = !simPaused;
+        e.target.textContent = simPaused ? '▶ Resume' : '❚❚ Pause';
+      });
+      document.getElementById('hjReplay')?.addEventListener('click', () => { resetSim(); stepSim(); simT = setInterval(stepSim, 700); });
+
+      const c = document.getElementById('holoParticles');
+      if (c && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const x = c.getContext('2d');
+        let w = 0, h = 0, vis = false, raf = 0;
+        const pts = Array.from({ length: 26 }, () => ({ x: Math.random(), y: Math.random(), vx: (Math.random() - 0.5) * 0.0012, vy: (Math.random() - 0.5) * 0.0012 }));
+        const resize = () => { w = c.width = center.clientWidth; h = c.height = center.clientHeight; };
+        resize(); addEventListener('resize', resize);
+        const draw = () => {
+          if (!vis) { raf = 0; return; }
+          x.clearRect(0, 0, w, h);
+          x.fillStyle = 'rgba(158,231,255,.55)';
+          for (const p of pts) {
+            p.x = (p.x + p.vx + 1) % 1; p.y = (p.y + p.vy + 1) % 1;
+            x.beginPath(); x.arc(p.x * w, p.y * h, 1.6, 0, 6.283); x.fill();
+          }
+          raf = requestAnimationFrame(draw);
+        };
+        new IntersectionObserver((es) => { vis = es[0].isIntersecting; if (vis && !raf) raf = requestAnimationFrame(draw); }).observe(center);
+      }
     })();
   </script>
 </body>
