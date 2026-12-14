@@ -160,6 +160,11 @@
     .pqc-row .r{color:#ff7b7b}.pqc-row .g{color:#4ade80}
     .pqc-row.h{color:#7d8791;font-size:10.5px;letter-spacing:.12em;padding-top:0}
     .pqc-row.h span{color:#7d8791!important}
+    /* PQC diagram: red threat accents on the shared .cs layout */
+    .cs.pq .cs-hex.thr { background:linear-gradient(180deg,rgba(255,123,123,.85),rgba(255,123,123,.3)); }
+    .cs.pq .cs-hex.thr > div { background:radial-gradient(circle at 50% 0%,#3a1216,#12080a 70%); }
+    .cs.pq .cs-hex.thr .ic { color:#ff7b7b; }
+    .cs.pq .cs-soc.thr li::before { content:'!'; background:rgba(255,123,123,.16); border-color:#ff7b7b; color:#ff7b7b; font-weight:700; }
     @media (max-width: 768px) {
       html, body { overflow-x: hidden; }
       .wrap { padding: 20px 16px 56px !important; }
@@ -353,6 +358,120 @@
 
     <div id="fxMount" data-pillar="cybersecurity" style="margin-top:20px"></div>
 
+    <!-- ===== POST-QUANTUM ARCHITECTURE DIAGRAM (same style as the cybersecurity diagram) ===== -->
+    <div class="fx-frame" style="margin-top:20px">
+      <div class="fx-hud-bar"><span>YAS POST-QUANTUM CRYPTOGRAPHY · QUANTUM-SAFE PRIVATE LLM BOUNDARY</span><span>ARCHITECTURE DIAGRAM</span></div>
+      <div class="fx-body cs pq" id="pq">
+
+        <div class="cs-title">
+          <h2>YAS POST-QUANTUM CRYPTOGRAPHY</h2>
+          <p class="s1">Quantum-Safe Key Exchange and Signatures for Every Prompt, Model Route and Secret</p>
+          <div class="cs-chips"><span>Quantum-Safe</span><span>Standards-Based</span><span>Private by Design</span><span>Long-Term Secrecy</span></div>
+        </div>
+
+        <!-- 8 PQC building-block hexes -->
+        <div class="cs-hexrow">
+          <div class="cs-hex"><div><div class="ic">⚿</div><b>ML-KEM Key Exchange</b><span>(FIPS 203 · Shared Secret)</span></div></div>
+          <div class="cs-hex"><div><div class="ic">✍</div><b>ML-DSA Signatures</b><span>(FIPS 204 · Authenticity)</span></div></div>
+          <div class="cs-hex"><div><div class="ic">▣</div><b>Request Signing</b><span>(Every Prompt &amp; Route)</span></div></div>
+          <div class="cs-hex"><div><div class="ic">◉</div><b>Private LLM Boundary</b><span>(Local, Inside Your Perimeter)</span></div></div>
+          <div class="cs-hex"><div><div class="ic">⑂</div><b>Key Lifecycle</b><span>(Generate / Rotate / Retire)</span></div></div>
+          <div class="cs-hex"><div><div class="ic">⛨</div><b>Fail-Closed Verification</b><span>(No Proof, No Access)</span></div></div>
+          <div class="cs-hex"><div><div class="ic">↻</div><b>Crypto Agility</b><span>(Swap Algorithms Safely)</span></div></div>
+          <div class="cs-hex"><div><div class="ic">☑</div><b>Continuous Validation</b><span>(Inventory / Test / Audit)</span></div></div>
+        </div>
+
+        <!-- shield hero -->
+        <div class="cs-hero">
+          <div class="cs-pill l"><b>QUANTUM-SAFE CHANNEL</b><span>(Prompt to Private LLM)</span></div>
+          <div class="cs-shield-w"><div class="cs-shield"><div class="in"><div><div class="lk">⚿</div><b>YAS</b><b class="sm">POST-QUANTUM</b></div></div></div></div>
+          <div class="cs-pill r"><b>HARVEST-NOW DEFENSE</b><span>(Captured Today, Unreadable Tomorrow)</span></div>
+        </div>
+
+        <!-- coverage chain -->
+        <div class="cs-nodes">
+          <div class="cs-node"><div class="ic">☺</div><b>Users</b><span>(People &amp; Roles)</span></div>
+          <div class="cs-node"><div class="ic">▦</div><b>Prompts</b><span>(Sensitive Input)</span></div>
+          <div class="cs-node"><div class="ic">◎</div><b>AI Agents</b><span>(Tools &amp; Actions)</span></div>
+          <div class="cs-node"><div class="ic">⑂</div><b>Interlink</b><span>(Universal Connection Layer)</span></div>
+          <div class="cs-node"><div class="ic">⌁</div><b>Model Routes</b><span>(Signed Paths)</span></div>
+          <div class="cs-node"><div class="ic">◉</div><b>Private LLM</b><span>(Local Inference)</span></div>
+          <div class="cs-node"><div class="ic">▥</div><b>Connectors</b><span>(Enterprise Systems)</span></div>
+          <div class="cs-node"><div class="ic">⚿</div><b>Secrets</b><span>(Encrypted Credentials)</span></div>
+          <div class="cs-node"><div class="ic">▤</div><b>Records &amp; Logs</b><span>(Long-Lived Data)</span></div>
+        </div>
+        <div class="cs-strip">
+          <div class="lock">⚿</div>
+          <div class="tx"><small>QUANTUM-SAFE COVERAGE · END-TO-END</small><b>KEY-AGREED<i>·</i>SIGNED<i>·</i>VERIFIED<i>·</i>PRIVATE<i>·</i>FUTURE-PROOF</b></div>
+          <div class="lock">⚿</div>
+        </div>
+
+        <!-- threat | core controls | what the attacker sees -->
+        <div class="cs-triple">
+          <div class="cs-panel">
+            <h3>PQC PROTECTION LAYERS<small>(Defense-in-Depth)</small></h3>
+            <div class="cs-layers">
+              <div class="cs-layer"><b>Key Exchange Layer</b><span>(ML-KEM agrees the secret)</span></div>
+              <div class="cs-layer"><b>Signature Layer</b><span>(ML-DSA proves who sent it)</span></div>
+              <div class="cs-layer"><b>Transport Layer</b><span>(Encrypted session traffic)</span></div>
+              <div class="cs-layer"><b>Model Boundary Layer</b><span>(Private LLM stays local)</span></div>
+              <div class="cs-layer"><b>Secrets Layer</b><span>(Encrypted, used inside connector)</span></div>
+              <div class="cs-layer"><b>Governance Layer</b><span>(Inventory · rotation · audit)</span></div>
+            </div>
+          </div>
+          <div class="cs-panel">
+            <h3>CORE PQC CONTROLS<small>(What runs inside the shield)</small></h3>
+            <div class="cs-ctls">
+              <div class="cs-ctl"><b>ML-KEM-768 Key Encapsulation</b><span>(1,184 B public key · 1,088 B ciphertext)</span></div>
+              <div class="cs-ctl"><b>ML-DSA-65 Digital Signatures</b><span>(1,952 B public key · 3,309 B signature)</span></div>
+              <div class="cs-ctl"><b>Signed Requests &amp; Model Routes</b><span>(Every request proven genuine)</span></div>
+              <div class="cs-ctl"><b>Private Inference Boundary</b><span>(Prompts never leave your perimeter)</span></div>
+              <div class="cs-ctl"><b>Key Lifecycle Management</b><span>(Generate, Store, Rotate, Retire)</span></div>
+              <div class="cs-ctl"><b>Fail-Closed Verification</b><span>(If a check cannot run, the answer is no)</span></div>
+              <div class="cs-ctl"><b>Crypto Inventory &amp; Agility</b><span>(Know what uses RSA / ECDH, migrate it)</span></div>
+            </div>
+          </div>
+          <div class="cs-panel">
+            <h3>QUANTUM THREAT WATCH<small>(What the adversary tries)</small></h3>
+            <ul class="cs-soc thr">
+              <li>Harvest now, decrypt later</li>
+              <li>Shor-style key recovery (RSA / ECDH)</li>
+              <li>Forged signatures on requests</li>
+              <li>Tampered model routes</li>
+              <li>Long-lived data exposed years on</li>
+              <li>Weak or stale key material</li>
+              <li>Unknown legacy crypto left in place</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- workflow -->
+        <div class="cs-wf">
+          <h3>WORKFLOW: FROM PROMPT TO PRIVATE ANSWER</h3>
+          <div class="cs-steps">
+            <div class="cs-step"><div class="ic">▦</div><b>Prompt</b><span>(Sensitive input)</span></div>
+            <div class="cs-step"><div class="ic">⚿</div><b>Encapsulate</b><span>(ML-KEM shared secret)</span></div>
+            <div class="cs-step"><div class="ic">✍</div><b>Sign</b><span>(ML-DSA request)</span></div>
+            <div class="cs-step"><div class="ic">⛨</div><b>Verify</b><span>(Fail closed)</span></div>
+            <div class="cs-step"><div class="ic">⌁</div><b>Route</b><span>(Signed model path)</span></div>
+            <div class="cs-step"><div class="ic">◉</div><b>Answer</b><span>(Private LLM, local)</span></div>
+            <div class="cs-step"><div class="ic">↻</div><b>Rotate</b><span>(Retire keys, review)</span></div>
+          </div>
+        </div>
+
+        <!-- outcomes -->
+        <div class="cs-out">
+          <div class="cs-oc"><div class="ic">⛨</div><b>Quantum-Safe Secrecy</b><span>Key exchange a quantum computer cannot recover</span></div>
+          <div class="cs-oc"><div class="ic">⛨</div><b>Authenticity</b><span>Every request and route proven genuine</span></div>
+          <div class="cs-oc"><div class="ic">▤</div><b>Privacy</b><span>Prompts stay inside your boundary</span></div>
+          <div class="cs-oc"><div class="ic">↗</div><b>Long-Term Confidentiality</b><span>Recorded traffic stays unreadable</span></div>
+          <div class="cs-oc"><div class="ic">▮▮</div><b>Crypto Agility</b><span>Migrate algorithms without rebuilds</span></div>
+          <div class="cs-oc"><div class="ic">⛨</div><b>Standards Alignment</b><span>NIST FIPS 203 &amp; 204</span></div>
+        </div>
+        <div class="cs-note">KEY OUTCOMES &amp; BENEFITS · THE DIAGRAM SHOWS THE DESIGN TARGET · BUILT STATUS IS LISTED UNDER CAPABILITIES</div>
+      </div>
+    </div>
+
     <!-- POST-QUANTUM SCENE -->
     <div class="fx-frame" style="margin-top:20px">
       <div class="fx-hud-bar"><span>POST-QUANTUM CRYPTOGRAPHY (PQC) · PRIVATE LLM BOUNDARY</span><span>ML-KEM · ML-DSA</span></div>
@@ -474,9 +593,9 @@
       requestAnimationFrame(bDraw);
     })();
 
-    /* diagram connector lines: elbow buses + chains */
-    (() => {
-      const root = document.getElementById('cs');
+    /* diagram connector lines: elbow buses + chains (runs for both the cybersecurity and PQC diagrams) */
+    ['cs', 'pq'].forEach((rootId) => {
+      const root = document.getElementById(rootId);
       if (!root) return;
       const NS = 'http://www.w3.org/2000/svg';
       let svg = null;
@@ -549,7 +668,7 @@
         const wf = box(root.querySelector('.cs-wf'));
         panels.forEach(p => { link(`M${p.cx},${p.b} L${p.cx},${wf.t}`, true); dot(p.cx, wf.t, true); });
 
-        // workflow steps chained + learning loop back to Monitor
+        // workflow steps chained + learning loop back to the first step
         const steps = qa('.cs-step').map(box);
         for (let i = 0; i < steps.length - 1; i++) {
           const a = steps[i], c = steps[i + 1];
@@ -573,7 +692,7 @@
       addEventListener('load', sched);
       if (window.ResizeObserver) new ResizeObserver(sched).observe(root);
       sched();
-    })();
+    });
 
     /* PQC cinematic scene — with TODAY vs POST-QUANTUM attack toggle */
     (() => {
