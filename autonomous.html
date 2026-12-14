@@ -1173,7 +1173,7 @@
       play(1);
 
       /* ---------- failure cases ---------- */
-      const cases = [["Satellite dropout", "Terminal status and active probes", "Moves to terrestrial if healthy; otherwise queues", "A short gap; to be measured", { "lSat": "down", "nSat": "down" }], ["Terrestrial down", "Probe loss over a threshold", "Satellite carries it; returns only once terrestrial is stable", "No change, or a short gap", { "lTer": "down", "nTer": "down" }], ["Both uplinks down", "No approved path", "Holds. Calls end. Messages stay on the gateway disk", "“Queued, not delivered”; delivered once, in order, on return", { "lSat": "down", "nSat": "down", "lTer": "down", "nTer": "down", "nGate": "warn" }], ["Core unreachable", "Tunnel health check", "Site keeps working locally; second core region takes over (design)", "Local only, with a banner", { "nCore": "down", "lSys": "down", "nGate": "warn" }], ["Key expiry", "Expiry monitor", "Rotation is a governed action with a second approver", "Nothing, if done in time", { "nGate": "warn", "nCore": "warn" }], ["Power loss", "UPS signal", "Gateway shuts down cleanly; queue is on disk and resumes", "Offline until power returns", { "nGate": "down", "lSat": "idle", "lTer": "idle" }], ["Policy says no", "Sky Rabdan policy", "Holds and records the reason in YAS Proof", "“Held by policy”", { "nGate": "warn", "lSat": "idle", "lTer": "idle" }]];
+      const cases = [["Satellite dropout", "Terminal status and active probes", "Moves to terrestrial if healthy; otherwise queues", "A short gap; to be measured", { "lSat": "down", "nSat": "down" }], ["Terrestrial down", "Probe loss over a threshold", "Satellite carries it; returns only once terrestrial is stable", "No change, or a short gap", { "lTer": "down", "nTer": "down" }], ["Both uplinks down", "No approved path", "Holds. Calls end. Messages stay on the gateway disk", "“Queued, not delivered”; delivered once, in order, on return", { "lSat": "down", "nSat": "down", "lTer": "down", "nTer": "down", "nGate": "warn" }], ["Core unreachable", "Tunnel health check", "Site keeps working locally; second core region takes over (design)", "Local only, with a banner", { "nCore": "down", "lSys": "down", "nGate": "warn" }], ["Key expiry", "Expiry monitor", "Rotation is a governed action with a second approver", "Nothing, if done in time", { "nGate": "warn", "nCore": "warn" }], ["Power loss", "UPS signal", "Gateway shuts down cleanly; queue is on disk and resumes", "Offline until power returns", { "nGate": "down", "lSat": "idle", "lTer": "idle" }], ["Policy says no", "Sky Rabdaan policy", "Holds and records the reason in YAS Proof", "“Held by policy”", { "nGate": "warn", "lSat": "idle", "lTer": "idle" }]];
       const fail = (i) => {
         press($('cases'), i);
         const [, det, does, see, marks] = cases[i];
@@ -1305,7 +1305,8 @@
         style="border:1px solid rgba(158,231,255,.2);border-radius:10px;padding:18px;background:rgba(255,255,255,.02)">
         <b style="display:block;font-size:16px;color:#fff;margin-bottom:6px">Unified Mesh</b><span
           style="font:500 12px ui-monospace,monospace;color:#4ade80">✓ Orbital, aerial & ground assets as one
-          network</span></div>
+          network</span>
+      </div>
       <div class="cap"
         style="border:1px solid rgba(158,231,255,.2);border-radius:10px;padding:18px;background:rgba(255,255,255,.02)">
         <b style="display:block;font-size:16px;color:#fff;margin-bottom:6px">Sub-4ms Handoff</b><span
@@ -1315,7 +1316,8 @@
         style="border:1px solid rgba(158,231,255,.2);border-radius:10px;padding:18px;background:rgba(255,255,255,.02)">
         <b style="display:block;font-size:16px;color:#fff;margin-bottom:6px">Autonomous Recovery</b><span
           style="font:500 12px ui-monospace,monospace;color:#4ade80">✓ Self-healing links under contested
-          conditions</span></div>
+          conditions</span>
+      </div>
     </div>
   </section>
 </body>
