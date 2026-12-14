@@ -628,7 +628,7 @@
       <div class="fx-hud-bar"><span>${meta.title}</span><span>${meta.right}</span></div>
       <div class="pfx-stage"><canvas id="pfxCanvas" aria-label="Animated ${key} scene"></canvas><div class="pfx-scan"></div><div class="pfx-vig"></div></div>
       <div class="pfx-chips">${meta.chips.map((x) => `<span>${x}</span>`).join('')}</div>
-      <div class="pfx-cap" style="padding-top:12px">Illustrative simulation · not live telemetry</div>
+      <div class="pfx-cap" style="padding-top:12px">Illustrative simulation · </div>
     </div>
     <div class="pfx-grid">
       <div class="fx-frame pfx-orbit"><div class="fx-hud-bar"><span>7X CORE // ORBIT MAP</span><span>YOU ARE HERE · ${String(cur + 1).padStart(2, '0')} / 07</span></div>

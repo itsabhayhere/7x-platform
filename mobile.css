@@ -1,0 +1,158 @@
+/* =========================================================
+   7X index.html — mobile responsive overrides
+   Load AFTER the page's inline <style>:
+   <link rel="stylesheet" href="mobile.css">   (put right before </head>)
+   ========================================================= */
+
+/* ---------- all sizes: safety ---------- */
+html, body { overflow-x: hidden; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+img, svg, canvas, video { max-width: 100%; }
+body { overflow-wrap: break-word; -webkit-tap-highlight-color: transparent; }
+.fx-hud-bar { flex-wrap: wrap; row-gap: 4px; }
+button, .path-btn, .holo-toggle button, .pc-card { touch-action: manipulation; }
+
+/* Wide SVG diagrams scroll sideways instead of shrinking to unreadable text */
+.svg-wrap:has(#pathSvg),
+.svg-wrap:has([aria-label^="Decision pipeline"]),
+.pc-chain {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+}
+
+/* ---------- tablets & below ---------- */
+@media (max-width: 900px) {
+  .xe-grid { grid-template-columns: minmax(0, 1fr); }
+  .xe-mid { order: -1; }
+}
+
+/* ---------- phones / large phones ---------- */
+@media (max-width: 768px) {
+  .wrap, .footer-inner { width: calc(100% - 32px); }
+
+  .hero-fg {
+    padding: 20px 16px 40px;
+    padding-left: max(16px, env(safe-area-inset-left));
+    padding-right: max(16px, env(safe-area-inset-right));
+    padding-bottom: max(40px, env(safe-area-inset-bottom));
+  }
+  .hero-body { padding-top: 48px; }
+  h1 { font-size: clamp(30px, 9vw, 44px); letter-spacing: -.02em; }
+  h2 { font-size: clamp(26px, 7.5vw, 38px); }
+  #enterprise-hero h2 { font-size: clamp(28px, 8vw, 40px) !important; }
+  .hero-sub { font-size: 15px; }
+  .lede { font-size: 14.5px; }
+  .hero-hud { max-width: 100%; }
+  .hero-hud div { padding: 12px 14px; }
+  .hero-hud b { font-size: 15px; }
+
+  .sec-head { margin-bottom: 30px; }
+  .fx-hud-bar { padding: 10px 14px; font-size: 10px; letter-spacing: .08em; }
+  .fx-body { padding: 16px 14px; }
+  .caption { padding: 0 14px 14px; }
+  .hint, .status-line, .path-btns { padding-left: 14px; padding-right: 14px; }
+  .fx-term, .fx-meters, .log { padding: 16px 14px; }
+  .fx-term, .log { font-size: 12px; }
+
+  /* orbit map: keep the labels legible and inside the frame */
+  .eco-layout .svg-wrap { padding: 8px 0 !important; }
+  #orbitSvg { overflow: visible; transform: scale(.88); }
+  .orbit-node text { font-size: 12px; }
+
+  /* holographic ecosystem: re-assert the stacked layout (later desktop rules override the old media query) */
+  .holo-p7 { position: static !important; display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .holo-p, .holo-p[data-hi] {
+    position: static !important; left: auto !important; top: auto !important;
+    width: auto !important; transform: none !important;
+  }
+  .ue-orbit-stage { height: auto !important; margin-bottom: 12px; }
+  .holo-center { padding: 12px; }
+  .holo-top { gap: 10px; }
+  .holo-toggle { width: 100%; }
+  .holo-toggle button { flex: 1; min-height: 40px; }
+  .holo-ind { font-size: 10px; padding: 8px 6px; }
+  .holo-journey { padding: 14px; }
+  .holo-journey button { min-height: 38px; }
+  .holo-detail a { width: 100%; text-align: center; }
+
+  /* YAS ecosystem execution platform: undo tiny clamp() text in the stacked layout */
+  .xe .fx-body { padding: 14px; }
+  .xe-head h3 { font-size: clamp(24px, 8vw, 34px); letter-spacing: .03em; }
+  .xe-head .s2 { font-size: 10.5px; letter-spacing: .04em; }
+  .xe-p b { font-size: 13px; }
+  .xe-p strong { font-size: 12px; }
+  .xe-p span { font-size: 11px; }
+  .xe-core .t { font-size: 20px; }
+  .xe-core .u { font-size: 11px; }
+  .xe-core .h b { font-size: 14px; }
+  .xe-core .h span { font-size: 11px; }
+  .xe-core { width: auto; }
+  .xe-stage { padding: 12px; }
+  .xe-p { padding: 10px; }
+  .xe-ben { grid-template-columns: minmax(0, 1fr); }
+
+  .path-btn { min-height: 44px; }
+  .pc-grid { grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr)); }
+  .pledge { padding: 18px !important; }
+  .card { padding: 20px; }
+}
+
+/* ---------- phones ---------- */
+@media (max-width: 600px) {
+  .sec { padding: 64px 0; }
+
+  /* decorative background streaks: save battery and avoid overdraw on phones */
+  #bgLines { display: none; }
+
+  #meshCanvas { height: 400px; }
+
+  /* wide diagrams: readable size, swipe to see the rest */
+  #pathSvg, [aria-label^="Decision pipeline"], .pc-chain svg { min-width: 620px; }
+  .svg-wrap:has(#pathSvg)::after,
+  .svg-wrap:has([aria-label^="Decision pipeline"])::after {
+    content: 'SWIPE →';
+    display: block; text-align: right; padding: 2px 14px 6px;
+    font: 500 10px var(--mono); letter-spacing: .14em; color: var(--nav);
+    position: sticky; left: 0;
+  }
+
+  .holo-p7 { grid-template-columns: minmax(0, 1fr); }
+  .holo-ind4 { gap: 8px; }
+  .holo-j-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  .pc-card { min-height: 0; }
+  .hud-cell { padding: 16px; }
+  .stat b { font-size: 34px; }
+  blockquote.quote { padding: 16px 18px; font-size: 15.5px; }
+  .footer-inner { flex-direction: column; gap: 6px; }
+}
+
+/* ---------- small phones ---------- */
+@media (max-width: 480px) {
+  .nav { gap: 8px; }
+  .nav-pill a { padding: 7px 10px; font-size: 12px; }
+  .hero-badge { font-size: 12px; padding: 7px 12px; margin-bottom: 20px; }
+  .hero-cta { width: 100%; justify-content: center; padding: 14px 20px; font-size: 15px; }
+  .hero-hud { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  .hero-hud b { font-size: 13px; }
+  .hero-hud small { font-size: 9.5px; letter-spacing: .08em; }
+  .pillar { padding: 14px; font-size: 15px; }
+  .path-btns { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .xe-sec { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .holo-ind4 { grid-template-columns: minmax(0, 1fr); }
+  #founder img { width: 100% !important; max-width: 280px; height: auto !important; }
+}
+
+/* ---------- very small phones ---------- */
+@media (max-width: 360px) {
+  .wrap, .footer-inner { width: calc(100% - 24px); }
+  .hero-fg { padding-left: 12px; padding-right: 12px; }
+  .xe-brand { flex-direction: column; gap: 8px; }
+  .xe-brand div + div { padding-left: 0; border-left: 0; }
+}
+
+/* ---------- landscape phones: don't force a full-height hero ---------- */
+@media (max-height: 520px) and (orientation: landscape) {
+  .hero, .hero-fg { min-height: 0; }
+  .hero-body { padding-top: 32px; }
+}

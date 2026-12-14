@@ -99,7 +99,9 @@
     .il-lines circle { fill:#9ee7ff; filter:drop-shadow(0 0 4px #9ee7ff); }
     .il-lines circle.g { fill:#ffd37a; filter:drop-shadow(0 0 4px #ffd37a); }
     @keyframes ilDash { to { stroke-dashoffset:-19; } }
-    @media (max-width: 768px) { .il > svg.il-lines { display:none; } }
+    @media (max-width: 768px) {
+      .fx-frame, .fx-body { max-width: 100% !important; overflow-x: hidden !important; box-sizing: border-box; }
+      .fx-body * { max-width: 100%; box-sizing: border-box; } .il > svg.il-lines { display:none; } }
     @media (prefers-reduced-motion: reduce) { .il-lines .fl, .il-orb { animation:none; } }
     @media (max-width: 980px) {
       .il-main { grid-template-columns:1fr 1fr; }

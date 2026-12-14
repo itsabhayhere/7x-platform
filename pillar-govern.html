@@ -118,6 +118,8 @@
     @media (prefers-reduced-motion: reduce) { .gv-lines .fl, .gv-shield-w { animation:none; } }
 
     @media (max-width: 768px) {
+      .fx-frame, .fx-body { max-width: 100% !important; overflow-x: hidden !important; box-sizing: border-box; }
+      .fx-body * { max-width: 100%; box-sizing: border-box; }
       html, body { overflow-x: hidden; }
       .wrap { padding: 20px 16px 56px !important; }
       .twocol, .caps { grid-template-columns: 1fr !important; }
