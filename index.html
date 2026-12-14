@@ -1548,104 +1548,578 @@
 
 
     /* ---------- Unified Ecosystem diagram ---------- */
-    .ue { position:relative; margin-top:0; margin-bottom:28px; }
-    .ue .fx-body { position:relative; display:grid; gap:18px; padding:22px; }
-    .ue .fx-body > * { position:relative; z-index:1; }
-    .ue .ue-svg { position:absolute; inset:0; width:100%; height:100%; z-index:0; pointer-events:none; overflow:visible; }
-    .ue-svg path { fill:none; stroke-linecap:round; }
-    .ue-svg .ln { stroke:rgba(var(--cyan-rgb),.32); stroke-width:1.2; }
-    .ue-svg .fl { stroke:var(--cyan); stroke-width:1.8; stroke-dasharray:3 16; animation:ueDash 1.6s linear infinite; filter:drop-shadow(0 0 3px var(--cyan)); }
-    .ue-svg .fl.rev { animation-direction:reverse; }
-    .ue-svg circle { fill:var(--cyan); filter:drop-shadow(0 0 4px var(--cyan)); }
-    @keyframes ueDash { to { stroke-dashoffset:-19; } }
+    .ue {
+      position: relative;
+      margin-top: 0;
+      margin-bottom: 28px;
+    }
 
-    .ue-title { text-align:center; }
-    .ue-title h3 { font-size:clamp(22px,3vw,34px); font-weight:500; letter-spacing:-.02em; }
-    .ue-title h3 b { color:var(--cyan); font-weight:500; }
-    .ue-title p { margin:4px auto 0; max-width:640px; font-size:13.5px; color:var(--muted); line-height:1.6; }
+    .ue .fx-body {
+      position: relative;
+      display: grid;
+      gap: 18px;
+      padding: 22px;
+    }
 
-    .ue-flow { display:grid; grid-template-columns:repeat(4,1fr); gap:34px; }
-    .ue-chip { border:1px solid rgba(var(--cyan-rgb),.3); background:rgba(8,9,12,.85); padding:12px 16px; display:flex; gap:12px; align-items:center; }
-    .ue-chip .g { width:34px; height:34px; flex:none; display:grid; place-items:center; border:1px solid rgba(var(--cyan-rgb),.35); background:rgba(var(--cyan-rgb),.07); color:var(--cyan); font:500 16px var(--mono); }
-    .ue-chip b { display:block; font:500 12px var(--mono); letter-spacing:.1em; color:#fff; text-transform:uppercase; }
-    .ue-chip span { display:block; font-size:12px; color:var(--muted); line-height:1.35; }
+    .ue .fx-body>* {
+      position: relative;
+      z-index: 1;
+    }
 
-    .ue-main { display:grid; grid-template-columns:230px 1fr 230px; gap:44px; align-items:stretch; }
-    .ue-panel { border:1px solid rgba(var(--cyan-rgb),.22); background:rgba(8,9,12,.85); padding:14px; display:flex; flex-direction:column; gap:8px; }
-    .ue-panel > h4 { font:500 11px var(--mono); letter-spacing:.14em; text-transform:uppercase; color:var(--cyan); text-align:center; }
-    .ue-panel > h4 small { display:block; margin-top:2px; font-size:10px; letter-spacing:.06em; color:var(--nav); text-transform:none; }
-    .ue-item { flex:1; display:flex; gap:10px; align-items:center; border:1px solid var(--line); background:rgba(255,255,255,.02); padding:7px 10px; transition:border-color .3s, background .3s; }
-    .ue-item:hover { border-color:rgba(var(--cyan-rgb),.5); background:rgba(var(--cyan-rgb),.06); }
-    .ue-item .g { width:26px; height:26px; flex:none; display:grid; place-items:center; color:var(--cyan); font-size:14px; border:1px solid rgba(var(--cyan-rgb),.3); }
-    .ue-item b { display:block; font-size:12.5px; font-weight:500; color:#fff; line-height:1.25; }
-    .ue-item span { display:block; font-size:10.5px; color:var(--muted); line-height:1.3; }
+    .ue .ue-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      overflow: visible;
+    }
 
-    .ue-core { border:1px solid rgba(var(--cyan-rgb),.45); background:rgba(var(--cyan-rgb),.03); padding:16px; display:flex; flex-direction:column; gap:8px; box-shadow:0 0 36px rgba(var(--cyan-rgb),.1), inset 0 0 40px rgba(var(--cyan-rgb),.04); }
-    .ue-core > h4 { text-align:center; font-size:20px; font-weight:500; letter-spacing:-.01em; }
-    .ue-core > h4 b { color:var(--cyan); font-weight:500; }
-    .ue-core > h4 small { display:block; font:500 10.5px var(--mono); letter-spacing:.14em; color:var(--nav); text-transform:uppercase; margin-top:2px; }
-    .ue-pill { display:grid; grid-template-columns:34px 1fr auto; gap:12px; align-items:center; border:1px solid rgba(var(--cyan-rgb),.25); background:linear-gradient(90deg,rgba(var(--cyan-rgb),.10),rgba(255,255,255,.015)); padding:8px 14px; flex:1; transition:transform .3s var(--ease), border-color .3s, box-shadow .3s; }
-    .ue-pill:hover, .ue-pill.on { transform:translateX(4px); border-color:rgba(var(--cyan-rgb),.75); box-shadow:0 0 22px rgba(var(--cyan-rgb),.16); }
-    .ue-pill .n { font:500 12px var(--mono); color:var(--cyan); }
-    .ue-pill b { display:block; font-size:14.5px; font-weight:500; letter-spacing:.01em; }
-    .ue-pill small { display:block; font-size:11.5px; color:var(--muted); line-height:1.35; }
-    .ue-pill i { font-style:normal; color:var(--cyan); opacity:.7; }
-    .ue-fabric { text-align:center; border:1px dashed rgba(var(--cyan-rgb),.4); padding:9px 12px; }
-    .ue-fabric b { font:500 13px var(--mono); letter-spacing:.2em; color:var(--cyan); }
-    .ue-fabric span { display:block; font-size:11.5px; color:var(--muted); margin-top:2px; }
+    .ue-svg path {
+      fill: none;
+      stroke-linecap: round;
+    }
 
-    .ue-box { border:1px solid rgba(var(--cyan-rgb),.22); background:rgba(8,9,12,.85); padding:14px 16px; }
-    .ue-box > h4 { font:500 11px var(--mono); letter-spacing:.14em; text-transform:uppercase; color:var(--cyan); margin-bottom:12px; display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; }
-    .ue-box > h4 small { color:var(--nav); letter-spacing:.08em; text-transform:none; font-size:10.5px; }
+    .ue-svg .ln {
+      stroke: rgba(var(--cyan-rgb), .32);
+      stroke-width: 1.2;
+    }
 
-    .ue-proc { display:grid; grid-template-columns:repeat(6,1fr); gap:14px; }
-    .ue-step { border:1px solid var(--line); background:rgba(255,255,255,.02); padding:10px 8px; text-align:center; }
-    .ue-step .n { font:500 10px var(--mono); color:var(--cyan); letter-spacing:.1em; }
-    .ue-step b { display:block; font-size:12px; font-weight:500; margin-top:3px; }
-    .ue-step span { display:block; font-size:10.5px; color:var(--muted); line-height:1.3; margin-top:2px; }
+    .ue-svg .fl {
+      stroke: var(--cyan);
+      stroke-width: 1.8;
+      stroke-dasharray: 3 16;
+      animation: ueDash 1.6s linear infinite;
+      filter: drop-shadow(0 0 3px var(--cyan));
+    }
 
-    .ue-lower { display:grid; grid-template-columns:1.35fr 1fr; gap:18px; align-items:stretch; }
-    .ue-case { display:grid; grid-template-columns:repeat(6,1fr); gap:14px; }
-    .ue-node { border:1px solid rgba(var(--cyan-rgb),.28); background:rgba(255,255,255,.02); padding:10px 6px; text-align:center; transition:border-color .35s, background .35s, box-shadow .35s; }
-    .ue-node .g { display:block; font-size:20px; color:var(--cyan); line-height:1.2; }
-    .ue-node b { display:block; font-size:12px; font-weight:500; margin-top:3px; }
-    .ue-node span { display:block; font-size:10px; color:var(--muted); line-height:1.3; margin-top:2px; }
-    .ue-node em { display:block; font:500 9px var(--mono); font-style:normal; letter-spacing:.1em; color:var(--cyan); margin-top:5px; text-transform:uppercase; }
-    .ue-node.on { border-color:var(--cyan); background:rgba(var(--cyan-rgb),.12); box-shadow:0 0 22px rgba(var(--cyan-rgb),.3); }
-    .ue-note { margin-top:12px; font-size:12px; line-height:1.6; color:var(--muted); border-top:1px solid var(--line); padding-top:10px; }
-    .ue-note b { color:#fff; font-weight:500; }
-    .ue-trio { display:grid; gap:10px; }
-    .ue-trio > div { border:1px solid var(--line); background:rgba(255,255,255,.02); padding:10px 12px; }
-    .ue-trio b { font:500 12px var(--mono); letter-spacing:.1em; color:var(--cyan); }
-    .ue-trio b small { font:500 10px var(--sans, inherit); letter-spacing:0; color:var(--nav); margin-left:6px; }
-    .ue-trio p { font-size:12px; line-height:1.5; color:var(--muted); margin-top:3px; }
+    .ue-svg .fl.rev {
+      animation-direction: reverse;
+    }
 
-    .ue-bottom { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
-    .ue-tags { display:flex; flex-wrap:wrap; gap:8px; }
-    .ue-tag { display:inline-flex; flex-direction:column; border:1px solid var(--line); background:rgba(255,255,255,.02); padding:7px 12px; font-size:12px; font-weight:500; line-height:1.25; }
-    .ue-tag small { font-size:10.5px; font-weight:400; color:var(--muted); }
-    .ue-tag.ok { border-color:rgba(74,222,128,.25); }
-    .ue-tag.ok::before { content:'✓ '; color:#4ade80; }
-    .ue-tag.ok { display:inline-block; }
-    .ue-tag.ok small { display:block; }
-    .ue-tagline { text-align:center; font:500 12px var(--mono); letter-spacing:.3em; color:var(--nav); padding-top:4px; }
-    .ue-tagline b { color:var(--cyan); font-weight:500; }
+    .ue-svg circle {
+      fill: var(--cyan);
+      filter: drop-shadow(0 0 4px var(--cyan));
+    }
+
+    @keyframes ueDash {
+      to {
+        stroke-dashoffset: -19;
+      }
+    }
+
+    .ue-title {
+      text-align: center;
+    }
+
+    .ue-title h3 {
+      font-size: clamp(22px, 3vw, 34px);
+      font-weight: 500;
+      letter-spacing: -.02em;
+    }
+
+    .ue-title h3 b {
+      color: var(--cyan);
+      font-weight: 500;
+    }
+
+    .ue-title p {
+      margin: 4px auto 0;
+      max-width: 640px;
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .ue-flow {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 34px;
+    }
+
+    .ue-chip {
+      border: 1px solid rgba(var(--cyan-rgb), .3);
+      background: rgba(8, 9, 12, .85);
+      padding: 12px 16px;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .ue-chip .g {
+      width: 34px;
+      height: 34px;
+      flex: none;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(var(--cyan-rgb), .35);
+      background: rgba(var(--cyan-rgb), .07);
+      color: var(--cyan);
+      font: 500 16px var(--mono);
+    }
+
+    .ue-chip b {
+      display: block;
+      font: 500 12px var(--mono);
+      letter-spacing: .1em;
+      color: #fff;
+      text-transform: uppercase;
+    }
+
+    .ue-chip span {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    .ue-main {
+      display: grid;
+      grid-template-columns: 230px 1fr 230px;
+      gap: 44px;
+      align-items: stretch;
+    }
+
+    .ue-panel {
+      border: 1px solid rgba(var(--cyan-rgb), .22);
+      background: rgba(8, 9, 12, .85);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .ue-panel>h4 {
+      font: 500 11px var(--mono);
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      text-align: center;
+    }
+
+    .ue-panel>h4 small {
+      display: block;
+      margin-top: 2px;
+      font-size: 10px;
+      letter-spacing: .06em;
+      color: var(--nav);
+      text-transform: none;
+    }
+
+    .ue-item {
+      flex: 1;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, .02);
+      padding: 7px 10px;
+      transition: border-color .3s, background .3s;
+    }
+
+    .ue-item:hover {
+      border-color: rgba(var(--cyan-rgb), .5);
+      background: rgba(var(--cyan-rgb), .06);
+    }
+
+    .ue-item .g {
+      width: 26px;
+      height: 26px;
+      flex: none;
+      display: grid;
+      place-items: center;
+      color: var(--cyan);
+      font-size: 14px;
+      border: 1px solid rgba(var(--cyan-rgb), .3);
+    }
+
+    .ue-item b {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: #fff;
+      line-height: 1.25;
+    }
+
+    .ue-item span {
+      display: block;
+      font-size: 10.5px;
+      color: var(--muted);
+      line-height: 1.3;
+    }
+
+    .ue-core {
+      border: 1px solid rgba(var(--cyan-rgb), .45);
+      background: rgba(var(--cyan-rgb), .03);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: 0 0 36px rgba(var(--cyan-rgb), .1), inset 0 0 40px rgba(var(--cyan-rgb), .04);
+    }
+
+    .ue-core>h4 {
+      text-align: center;
+      font-size: 20px;
+      font-weight: 500;
+      letter-spacing: -.01em;
+    }
+
+    .ue-core>h4 b {
+      color: var(--cyan);
+      font-weight: 500;
+    }
+
+    .ue-core>h4 small {
+      display: block;
+      font: 500 10.5px var(--mono);
+      letter-spacing: .14em;
+      color: var(--nav);
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    .ue-pill {
+      display: grid;
+      grid-template-columns: 34px 1fr auto;
+      gap: 12px;
+      align-items: center;
+      border: 1px solid rgba(var(--cyan-rgb), .25);
+      background: linear-gradient(90deg, rgba(var(--cyan-rgb), .10), rgba(255, 255, 255, .015));
+      padding: 8px 14px;
+      flex: 1;
+      transition: transform .3s var(--ease), border-color .3s, box-shadow .3s;
+    }
+
+    .ue-pill:hover,
+    .ue-pill.on {
+      transform: translateX(4px);
+      border-color: rgba(var(--cyan-rgb), .75);
+      box-shadow: 0 0 22px rgba(var(--cyan-rgb), .16);
+    }
+
+    .ue-pill .n {
+      font: 500 12px var(--mono);
+      color: var(--cyan);
+    }
+
+    .ue-pill b {
+      display: block;
+      font-size: 14.5px;
+      font-weight: 500;
+      letter-spacing: .01em;
+    }
+
+    .ue-pill small {
+      display: block;
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    .ue-pill i {
+      font-style: normal;
+      color: var(--cyan);
+      opacity: .7;
+    }
+
+    .ue-fabric {
+      text-align: center;
+      border: 1px dashed rgba(var(--cyan-rgb), .4);
+      padding: 9px 12px;
+    }
+
+    .ue-fabric b {
+      font: 500 13px var(--mono);
+      letter-spacing: .2em;
+      color: var(--cyan);
+    }
+
+    .ue-fabric span {
+      display: block;
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .ue-box {
+      border: 1px solid rgba(var(--cyan-rgb), .22);
+      background: rgba(8, 9, 12, .85);
+      padding: 14px 16px;
+    }
+
+    .ue-box>h4 {
+      font: 500 11px var(--mono);
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .ue-box>h4 small {
+      color: var(--nav);
+      letter-spacing: .08em;
+      text-transform: none;
+      font-size: 10.5px;
+    }
+
+    .ue-proc {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 14px;
+    }
+
+    .ue-step {
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, .02);
+      padding: 10px 8px;
+      text-align: center;
+    }
+
+    .ue-step .n {
+      font: 500 10px var(--mono);
+      color: var(--cyan);
+      letter-spacing: .1em;
+    }
+
+    .ue-step b {
+      display: block;
+      font-size: 12px;
+      font-weight: 500;
+      margin-top: 3px;
+    }
+
+    .ue-step span {
+      display: block;
+      font-size: 10.5px;
+      color: var(--muted);
+      line-height: 1.3;
+      margin-top: 2px;
+    }
+
+    .ue-lower {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .ue-case {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 14px;
+    }
+
+    .ue-node {
+      border: 1px solid rgba(var(--cyan-rgb), .28);
+      background: rgba(255, 255, 255, .02);
+      padding: 10px 6px;
+      text-align: center;
+      transition: border-color .35s, background .35s, box-shadow .35s;
+    }
+
+    .ue-node .g {
+      display: block;
+      font-size: 20px;
+      color: var(--cyan);
+      line-height: 1.2;
+    }
+
+    .ue-node b {
+      display: block;
+      font-size: 12px;
+      font-weight: 500;
+      margin-top: 3px;
+    }
+
+    .ue-node span {
+      display: block;
+      font-size: 10px;
+      color: var(--muted);
+      line-height: 1.3;
+      margin-top: 2px;
+    }
+
+    .ue-node em {
+      display: block;
+      font: 500 9px var(--mono);
+      font-style: normal;
+      letter-spacing: .1em;
+      color: var(--cyan);
+      margin-top: 5px;
+      text-transform: uppercase;
+    }
+
+    .ue-node.on {
+      border-color: var(--cyan);
+      background: rgba(var(--cyan-rgb), .12);
+      box-shadow: 0 0 22px rgba(var(--cyan-rgb), .3);
+    }
+
+    .ue-note {
+      margin-top: 12px;
+      font-size: 12px;
+      line-height: 1.6;
+      color: var(--muted);
+      border-top: 1px solid var(--line);
+      padding-top: 10px;
+    }
+
+    .ue-note b {
+      color: #fff;
+      font-weight: 500;
+    }
+
+    .ue-trio {
+      display: grid;
+      gap: 10px;
+    }
+
+    .ue-trio>div {
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, .02);
+      padding: 10px 12px;
+    }
+
+    .ue-trio b {
+      font: 500 12px var(--mono);
+      letter-spacing: .1em;
+      color: var(--cyan);
+    }
+
+    .ue-trio b small {
+      font: 500 10px var(--sans, inherit);
+      letter-spacing: 0;
+      color: var(--nav);
+      margin-left: 6px;
+    }
+
+    .ue-trio p {
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .ue-bottom {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .ue-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .ue-tag {
+      display: inline-flex;
+      flex-direction: column;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, .02);
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 1.25;
+    }
+
+    .ue-tag small {
+      font-size: 10.5px;
+      font-weight: 400;
+      color: var(--muted);
+    }
+
+    .ue-tag.ok {
+      border-color: rgba(74, 222, 128, .25);
+    }
+
+    .ue-tag.ok::before {
+      content: '✓ ';
+      color: #4ade80;
+    }
+
+    .ue-tag.ok {
+      display: inline-block;
+    }
+
+    .ue-tag.ok small {
+      display: block;
+    }
+
+    .ue-tagline {
+      text-align: center;
+      font: 500 12px var(--mono);
+      letter-spacing: .3em;
+      color: var(--nav);
+      padding-top: 4px;
+    }
+
+    .ue-tagline b {
+      color: var(--cyan);
+      font-weight: 500;
+    }
 
     @media (max-width: 1060px) {
-      .ue-main { grid-template-columns:1fr 1fr; gap:18px; }
-      .ue-main .ue-core { grid-column:1 / -1; order:-1; }
-      .ue-flow { grid-template-columns:repeat(2,1fr); gap:14px; }
-      .ue-proc, .ue-case { grid-template-columns:repeat(3,1fr); }
-      .ue-lower, .ue-bottom { grid-template-columns:1fr; }
+      .ue-main {
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+      }
+
+      .ue-main .ue-core {
+        grid-column: 1 / -1;
+        order: -1;
+      }
+
+      .ue-flow {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+      }
+
+      .ue-proc,
+      .ue-case {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .ue-lower,
+      .ue-bottom {
+        grid-template-columns: 1fr;
+      }
     }
+
     @media (max-width: 700px) {
-      .ue .ue-svg { display:none; }
-      .ue-main { grid-template-columns:1fr; }
-      .ue-flow { grid-template-columns:1fr; }
-      .ue-proc, .ue-case { grid-template-columns:repeat(2,1fr); }
-      .ue .fx-body { padding:14px; }
+      .ue .ue-svg {
+        display: none;
+      }
+
+      .ue-main {
+        grid-template-columns: 1fr;
+      }
+
+      .ue-flow {
+        grid-template-columns: 1fr;
+      }
+
+      .ue-proc,
+      .ue-case {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .ue .fx-body {
+        padding: 14px;
+      }
     }
-    @media (prefers-reduced-motion: reduce) { .ue-svg .fl { animation:none !important; } }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ue-svg .fl {
+        animation: none !important;
+      }
+    }
 
     @media (max-width: 900px) {
 
@@ -1767,172 +2241,1081 @@
         animation: none !important;
       }
     }
+
     .fx-defence-frame .drone-rig {
       transition: transform .25s ease-out;
     }
+
     @media (max-width: 768px) {
-      html, body { overflow-x: hidden; }
-      .nav { flex-wrap: wrap; gap: 10px; }
-      .nav-pill { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; scroll-snap-type: x proximity; padding: 4px; }
-      .nav-pill::-webkit-scrollbar { display: none; }
-      .nav-pill a { padding: 7px 11px; font-size: 12px; scroll-snap-align: start; }
-      .twocol { grid-template-columns: 1fr !important; }
-      .pledge { grid-template-columns: 1fr !important; justify-items: center; text-align: center; }
-      .pledge > div:last-child { width: 100%; text-align: left; }
-      .hud-bar4 { grid-template-columns: repeat(2, 1fr) !important; }
-      #founder img { width: min(260px, 100%) !important; height: auto !important; aspect-ratio: 1 / 1; }
+
+      html,
+      body {
+        overflow-x: hidden;
+      }
+
+      .nav {
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .nav-pill {
+        max-width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        scroll-snap-type: x proximity;
+        padding: 4px;
+      }
+
+      .nav-pill::-webkit-scrollbar {
+        display: none;
+      }
+
+      .nav-pill a {
+        padding: 7px 11px;
+        font-size: 12px;
+        scroll-snap-align: start;
+      }
+
+      .twocol {
+        grid-template-columns: 1fr !important;
+      }
+
+      .pledge {
+        grid-template-columns: 1fr !important;
+        justify-items: center;
+        text-align: center;
+      }
+
+      .pledge>div:last-child {
+        width: 100%;
+        text-align: left;
+      }
+
+      .hud-bar4 {
+        grid-template-columns: repeat(2, 1fr) !important;
+      }
+
+      #founder img {
+        width: min(260px, 100%) !important;
+        height: auto !important;
+        aspect-ratio: 1 / 1;
+      }
     }
+
     @media (max-width: 480px) {
-      .hud-bar4 { grid-template-columns: 1fr !important; }
-      .hero-hud { grid-template-columns: repeat(2, 1fr) !important; }
+      .hud-bar4 {
+        grid-template-columns: 1fr !important;
+      }
+
+      .hero-hud {
+        grid-template-columns: repeat(2, 1fr) !important;
+      }
     }
-    .pc-logo { width: 68px !important; height: 68px !important; }
-    .pc-logo img, .pc-logo svg, .pc-shield { width: 44px !important; height: 44px !important; }
-    .pc-chip img, .pc-chip svg { width: 30px !important; height: 30px !important; }
+
+    .pc-logo {
+      width: 68px !important;
+      height: 68px !important;
+    }
+
+    .pc-logo img,
+    .pc-logo svg,
+    .pc-shield {
+      width: 44px !important;
+      height: 44px !important;
+    }
+
+    .pc-chip img,
+    .pc-chip svg {
+      width: 30px !important;
+      height: 30px !important;
+    }
+
     /* ---------- 7X Ecosystem Holographic Architecture ---------- */
-    .holo-top { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px; margin-bottom:16px; }
-    .holo-toggle { display:inline-flex; padding:4px; border-radius:999px; border:1px solid rgba(var(--cyan-rgb),.28); background:rgba(5,5,5,.7); }
-    .holo-toggle button { cursor:pointer; padding:7px 14px; border-radius:999px; border:0; background:transparent; color:var(--muted); font:500 11.5px var(--mono); transition:all .25s; }
-    .holo-toggle button.on { background:rgba(var(--cyan-rgb),.2); color:#fff; box-shadow:0 0 14px rgba(var(--cyan-rgb),.25); }
-    .holo-ind4 { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-bottom:18px; }
-    .holo-ind { padding:10px 14px; border:1px solid rgba(var(--cyan-rgb),.18); border-radius:8px; background:rgba(8,10,14,.75); font:500 11px var(--mono); color:var(--cyan); text-align:center; }
-    .holo-3col { display:grid; grid-template-columns:220px 1fr 220px; gap:16px; align-items:start; }
-    .holo-center { position:relative; border:1px solid rgba(0,217,255,.32); border-radius:14px; background:radial-gradient(circle at 50% 45%,rgba(0,217,255,.14),#020B16 74%); padding:18px; overflow:visible; }
-    .ue-orbit-stage { position:relative; width:100%; height:560px; overflow:visible; margin-bottom:16px; }
-    .holo-arena-svg { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:1; }
-    .holo-hex-core { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:104px; height:104px; display:grid; place-items:center; z-index:2; }
-    .holo-hex-core svg { position:absolute; inset:0; width:100%; height:100%; filter:drop-shadow(0 0 18px rgba(0,217,255,.5)); }
-    .holo-hex-core span { position:relative; font:700 20px var(--mono); color:#fff; letter-spacing:.06em; }
-    .holo-p7 { position:absolute; inset:0; z-index:3; pointer-events:none; }
-    .holo-p { pointer-events:auto; position:absolute; width:148px; transform:translate(-50%,-50%); cursor:pointer; text-align:left; padding:9px 10px; border:1px solid rgba(0,217,255,.32); border-radius:9px; background:rgba(2,11,22,.9); backdrop-filter:blur(8px); color:#fff; transition:all .28s; display:flex; flex-direction:column; gap:3px; }
-    .holo-p:hover, .holo-p.lit { border-color:#00D9FF; background:rgba(0,217,255,.16); box-shadow:0 0 22px rgba(0,217,255,.35); z-index:4; }
-    .holo-p[data-hi="0"] { left:50%; top:12%; }
-    .holo-p[data-hi="1"] { left:78%; top:25%; }
-    .holo-p[data-hi="2"] { left:83%; top:53%; }
-    .holo-p[data-hi="3"] { left:68%; top:83%; }
-    .holo-p[data-hi="4"] { left:32%; top:83%; }
-    .holo-p[data-hi="5"] { left:17%; top:53%; }
-    .holo-p[data-hi="6"] { left:22%; top:25%; }
-    @media (max-width:768px) {
-      .ue-orbit-stage { height:auto; }
-      .holo-arena-svg, .holo-hex-core { display:none; }
-      .holo-p7 { position:static; display:grid; grid-template-columns:repeat(2,1fr); gap:8px; }
-      .holo-p { position:static; width:auto; transform:none; }
+    .holo-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 16px;
     }
-    .holo-col { display:grid; gap:8px; }
-    .holo-col-h { font:500 10.5px var(--mono); letter-spacing:.14em; color:var(--cyan); text-transform:uppercase; padding-bottom:4px; border-bottom:1px solid var(--line); }
-    .holo-card { cursor:pointer; text-align:left; width:100%; padding:10px 12px; border:1px solid rgba(var(--cyan-rgb),.2); border-radius:9px; background:rgba(8,10,14,.8); color:#fff; transition:all .28s; }
-    .holo-card:hover, .holo-card.lit { border-color:var(--cyan); background:rgba(var(--cyan-rgb),.1); box-shadow:0 0 18px rgba(var(--cyan-rgb),.18); }
-    .holo-card.out.lit { border-color:#4ade80; background:rgba(74,222,128,.09); box-shadow:0 0 18px rgba(74,222,128,.16); }
-    .holo-card-head { display:flex; align-items:center; gap:10px; font-size:12.5px; font-weight:500; }
-    .holo-card-sub { display:block; font-size:11.5px; color:var(--muted); margin-top:6px; padding-top:6px; border-top:1px solid var(--line); }
-    .holo-card.collapsed .holo-card-sub { display:none; }
-    .holo-center { position:relative; border:1px solid rgba(var(--cyan-rgb),.25); border-radius:14px; background:radial-gradient(circle at 50% 42%,rgba(158,231,255,.1),rgba(5,5,5,.94) 72%); padding:18px; overflow:hidden; }
-    #holoParticles { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; opacity:.65; }
-    .holo-core-wrap { position:relative; z-index:1; display:flex; align-items:center; justify-content:center; gap:14px; margin-bottom:14px; }
-    .holo-core-sphere { width:54px; height:54px; border-radius:50%; border:1.5px dashed var(--cyan); display:grid; place-items:center; animation:holoSpin 10s linear infinite; box-shadow:0 0 24px rgba(var(--cyan-rgb),.28); }
-    .holo-core-sphere span { animation:holoSpin 10s linear infinite reverse; font:600 15px var(--mono); color:#fff; }
-    @keyframes holoSpin { to { transform:rotate(360deg); } }
-    .holo-p7 { position:absolute; inset:0; z-index:3; pointer-events:none; display:block !important; }
-    .holo-p { cursor:pointer; text-align:left; padding:12px; border:1px solid rgba(var(--cyan-rgb),.22); border-radius:10px; background:rgba(8,10,14,.84); color:#fff; transition:all .28s; display:flex; flex-direction:column; gap:6px; }
-    .holo-p:hover, .holo-p.lit { border-color:var(--cyan); background:rgba(var(--cyan-rgb),.14); box-shadow:0 0 22px rgba(var(--cyan-rgb),.22); transform:translateY(-2px); }
-    .holo-detail { position:relative; z-index:1; margin-top:14px; padding:16px; border:1px solid rgba(var(--cyan-rgb),.28); border-radius:10px; background:rgba(5,7,10,.92); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px; }
-    .holo-flow-view { display:none; padding:20px; border:1px solid rgba(var(--cyan-rgb),.25); border-radius:12px; background:rgba(8,10,14,.85); }
-    .holo-flow-view.on { display:block; }
-    .holo-journey { margin-top:18px; padding:16px 18px; border:1px solid rgba(var(--cyan-rgb),.22); border-radius:12px; background:rgba(8,10,14,.85); }
-    .holo-j-steps { display:grid; grid-template-columns:repeat(6,1fr); gap:8px; margin-top:12px; }
-    .holo-j-step { padding:10px 8px; border:1px solid var(--line); border-radius:7px; text-align:center; font:500 10px var(--mono); color:var(--muted); transition:all .25s; }
-    .holo-j-step.lit { border-color:var(--cyan); color:#fff; background:rgba(var(--cyan-rgb),.12); box-shadow:0 0 14px rgba(var(--cyan-rgb),.2); }
-    @media (max-width:980px) { .holo-3col { grid-template-columns:1fr; } .holo-ind4 { grid-template-columns:repeat(2,1fr); } .holo-j-steps { grid-template-columns:repeat(2,1fr); } }
-    @media (prefers-reduced-motion: reduce) { .holo-core-sphere, .holo-core-sphere span { animation:none; } }
+
+    .holo-toggle {
+      display: inline-flex;
+      padding: 4px;
+      border-radius: 999px;
+      border: 1px solid rgba(var(--cyan-rgb), .28);
+      background: rgba(5, 5, 5, .7);
+    }
+
+    .holo-toggle button {
+      cursor: pointer;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font: 500 11.5px var(--mono);
+      transition: all .25s;
+    }
+
+    .holo-toggle button.on {
+      background: rgba(var(--cyan-rgb), .2);
+      color: #fff;
+      box-shadow: 0 0 14px rgba(var(--cyan-rgb), .25);
+    }
+
+    .holo-ind4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .holo-ind {
+      padding: 10px 14px;
+      border: 1px solid rgba(var(--cyan-rgb), .18);
+      border-radius: 8px;
+      background: rgba(8, 10, 14, .75);
+      font: 500 11px var(--mono);
+      color: var(--cyan);
+      text-align: center;
+    }
+
+    .holo-3col {
+      display: grid;
+      grid-template-columns: 220px 1fr 220px;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .holo-center {
+      position: relative;
+      border: 1px solid rgba(0, 217, 255, .32);
+      border-radius: 14px;
+      background: radial-gradient(circle at 50% 45%, rgba(0, 217, 255, .14), #020B16 74%);
+      padding: 18px;
+      overflow: visible;
+    }
+
+    .ue-orbit-stage {
+      position: relative;
+      width: 100%;
+      height: 560px;
+      overflow: visible;
+      margin-bottom: 16px;
+    }
+
+    .holo-arena-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .holo-hex-core {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 104px;
+      height: 104px;
+      display: grid;
+      place-items: center;
+      z-index: 2;
+    }
+
+    .holo-hex-core svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0 0 18px rgba(0, 217, 255, .5));
+    }
+
+    .holo-hex-core span {
+      position: relative;
+      font: 700 20px var(--mono);
+      color: #fff;
+      letter-spacing: .06em;
+    }
+
+    .holo-p7 {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .holo-p {
+      pointer-events: auto;
+      position: absolute;
+      width: 148px;
+      transform: translate(-50%, -50%);
+      cursor: pointer;
+      text-align: left;
+      padding: 9px 10px;
+      border: 1px solid rgba(0, 217, 255, .32);
+      border-radius: 9px;
+      background: rgba(2, 11, 22, .9);
+      backdrop-filter: blur(8px);
+      color: #fff;
+      transition: all .28s;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .holo-p:hover,
+    .holo-p.lit {
+      border-color: #00D9FF;
+      background: rgba(0, 217, 255, .16);
+      box-shadow: 0 0 22px rgba(0, 217, 255, .35);
+      z-index: 4;
+    }
+
+    .holo-p[data-hi="0"] {
+      left: 50%;
+      top: 12%;
+    }
+
+    .holo-p[data-hi="1"] {
+      left: 78%;
+      top: 25%;
+    }
+
+    .holo-p[data-hi="2"] {
+      left: 83%;
+      top: 53%;
+    }
+
+    .holo-p[data-hi="3"] {
+      left: 68%;
+      top: 83%;
+    }
+
+    .holo-p[data-hi="4"] {
+      left: 32%;
+      top: 83%;
+    }
+
+    .holo-p[data-hi="5"] {
+      left: 17%;
+      top: 53%;
+    }
+
+    .holo-p[data-hi="6"] {
+      left: 22%;
+      top: 25%;
+    }
+
+    @media (max-width:768px) {
+      .ue-orbit-stage {
+        height: auto;
+      }
+
+      .holo-arena-svg,
+      .holo-hex-core {
+        display: none;
+      }
+
+      .holo-p7 {
+        position: static;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+      }
+
+      .holo-p {
+        position: static;
+        width: auto;
+        transform: none;
+      }
+    }
+
+    .holo-col {
+      display: grid;
+      gap: 8px;
+    }
+
+    .holo-col-h {
+      font: 500 10.5px var(--mono);
+      letter-spacing: .14em;
+      color: var(--cyan);
+      text-transform: uppercase;
+      padding-bottom: 4px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .holo-card {
+      cursor: pointer;
+      text-align: left;
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid rgba(var(--cyan-rgb), .2);
+      border-radius: 9px;
+      background: rgba(8, 10, 14, .8);
+      color: #fff;
+      transition: all .28s;
+    }
+
+    .holo-card:hover,
+    .holo-card.lit {
+      border-color: var(--cyan);
+      background: rgba(var(--cyan-rgb), .1);
+      box-shadow: 0 0 18px rgba(var(--cyan-rgb), .18);
+    }
+
+    .holo-card.out.lit {
+      border-color: #4ade80;
+      background: rgba(74, 222, 128, .09);
+      box-shadow: 0 0 18px rgba(74, 222, 128, .16);
+    }
+
+    .holo-card-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12.5px;
+      font-weight: 500;
+    }
+
+    .holo-card-sub {
+      display: block;
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 6px;
+      padding-top: 6px;
+      border-top: 1px solid var(--line);
+    }
+
+    .holo-card.collapsed .holo-card-sub {
+      display: none;
+    }
+
+    .holo-center {
+      position: relative;
+      border: 1px solid rgba(var(--cyan-rgb), .25);
+      border-radius: 14px;
+      background: radial-gradient(circle at 50% 42%, rgba(158, 231, 255, .1), rgba(5, 5, 5, .94) 72%);
+      padding: 18px;
+      overflow: hidden;
+    }
+
+    #holoParticles {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      opacity: .65;
+    }
+
+    .holo-core-wrap {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .holo-core-sphere {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      border: 1.5px dashed var(--cyan);
+      display: grid;
+      place-items: center;
+      animation: holoSpin 10s linear infinite;
+      box-shadow: 0 0 24px rgba(var(--cyan-rgb), .28);
+    }
+
+    .holo-core-sphere span {
+      animation: holoSpin 10s linear infinite reverse;
+      font: 600 15px var(--mono);
+      color: #fff;
+    }
+
+    @keyframes holoSpin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .holo-p7 {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+      display: block !important;
+    }
+
+    .holo-p {
+      cursor: pointer;
+      text-align: left;
+      padding: 12px;
+      border: 1px solid rgba(var(--cyan-rgb), .22);
+      border-radius: 10px;
+      background: rgba(8, 10, 14, .84);
+      color: #fff;
+      transition: all .28s;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .holo-p:hover,
+    .holo-p.lit {
+      border-color: var(--cyan);
+      background: rgba(var(--cyan-rgb), .14);
+      box-shadow: 0 0 22px rgba(var(--cyan-rgb), .22);
+      transform: translateY(-2px);
+    }
+
+    .holo-detail {
+      position: relative;
+      z-index: 1;
+      margin-top: 14px;
+      padding: 16px;
+      border: 1px solid rgba(var(--cyan-rgb), .28);
+      border-radius: 10px;
+      background: rgba(5, 7, 10, .92);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .holo-flow-view {
+      display: none;
+      padding: 20px;
+      border: 1px solid rgba(var(--cyan-rgb), .25);
+      border-radius: 12px;
+      background: rgba(8, 10, 14, .85);
+    }
+
+    .holo-flow-view.on {
+      display: block;
+    }
+
+    .holo-journey {
+      margin-top: 18px;
+      padding: 16px 18px;
+      border: 1px solid rgba(var(--cyan-rgb), .22);
+      border-radius: 12px;
+      background: rgba(8, 10, 14, .85);
+    }
+
+    .holo-j-steps {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .holo-j-step {
+      padding: 10px 8px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      text-align: center;
+      font: 500 10px var(--mono);
+      color: var(--muted);
+      transition: all .25s;
+    }
+
+    .holo-j-step.lit {
+      border-color: var(--cyan);
+      color: #fff;
+      background: rgba(var(--cyan-rgb), .12);
+      box-shadow: 0 0 14px rgba(var(--cyan-rgb), .2);
+    }
+
+    @media (max-width:980px) {
+      .holo-3col {
+        grid-template-columns: 1fr;
+      }
+
+      .holo-ind4 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .holo-j-steps {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      .holo-core-sphere,
+      .holo-core-sphere span {
+        animation: none;
+      }
+    }
 
     /* ---------- YAS Ecosystem execution-platform diagram (xe) ---------- */
-    .xe { --xg:#ffd37a; --xg-rgb:255,211,122; --xb:58,160,255; --xok:#4ade80; margin-top:20px; }
-    .xe .fx-body { padding:22px; }
-    .xe-head { display:grid; grid-template-columns:1fr auto; gap:18px; align-items:start; text-align:center; }
-    .xe-head h3::before, .xe-head h3::after { display:none !important; }
-    .xe-head h3 { font-size:clamp(26px,4vw,44px); font-weight:800; letter-spacing:.06em; margin:0; background:linear-gradient(180deg,#fff,#ffe6a8 55%,#ffd37a); -webkit-background-clip:text; background-clip:text; color:transparent; }
-    .xe-head h3 sup { font-size:.35em; -webkit-text-fill-color:#ffd37a; }
-    .xe-head .s1 { font:600 15px var(--sans,system-ui); color:#fff; margin:4px 0 0; }
-    .xe-head .s2 { font:500 12px var(--mono); letter-spacing:.08em; color:var(--cyan); margin:6px 0 0; }
-    .xe-brand { display:flex; gap:16px; text-align:left; font-size:11px; color:var(--muted); line-height:1.35; }
-    .xe-brand div + div { padding-left:16px; border-left:1px solid var(--line); }
-    .xe-brand b { display:block; font:800 17px var(--sans,system-ui); color:#fff; letter-spacing:.04em; }
-    .xe-grid { display:grid; grid-template-columns:240px minmax(0,1fr) 285px; gap:16px; margin-top:20px; align-items:stretch; }
-    .xe-box { border:1px solid rgba(var(--xb),.4); border-radius:14px; padding:14px; background:linear-gradient(180deg,rgba(var(--xb),.1),rgba(255,255,255,.015)); box-shadow:inset 0 0 24px rgba(var(--xb),.06); }
-    .xe-box > h4 { text-align:center; font:700 15px var(--sans,system-ui); color:#fff; margin:0 0 2px; letter-spacing:.02em; }
-    .xe-box > h4 + p { text-align:center; font-size:11.5px; color:var(--muted); margin:0 0 12px; }
-    .xe-steps { display:grid; gap:8px; counter-reset:xs; position:relative; }
-    .xe-st { display:grid; grid-template-columns:30px 1fr; gap:10px; align-items:center; padding:8px 10px; border:1px solid rgba(var(--cyan-rgb),.25); border-radius:10px; background:rgba(var(--xb),.07); transition:all .25s; position:relative; }
-    .xe-st::before { counter-increment:xs; content:counter(xs); width:28px; height:28px; border-radius:50%; display:grid; place-items:center; font:800 14px var(--sans,system-ui); color:#1a1204; background:linear-gradient(160deg,#fff4cf,#ffd37a); box-shadow:0 0 12px rgba(var(--xg-rgb),.45); }
-    .xe-st:not(:last-child)::after { content:''; position:absolute; left:24px; top:100%; height:8px; border-left:1px dashed rgba(var(--xg-rgb),.55); }
-    .xe-st b { display:block; font:700 12.5px var(--sans,system-ui); color:#fff; line-height:1.2; }
-    .xe-st i { display:block; font-style:normal; font-size:10.5px; color:var(--cyan); line-height:1.3; margin-top:1px; }
-    .xe-st span { display:block; font-size:10.5px; color:var(--muted); line-height:1.3; }
-    .xe-st.lit, .xe-st:hover { border-color:var(--xg); background:rgba(var(--xg-rgb),.1); box-shadow:0 0 16px rgba(var(--xg-rgb),.2); }
-
-    .xe-mid { display:grid; grid-template-columns:minmax(0,1fr); gap:12px; min-width:0; }
-    .xe-stage { position:relative; aspect-ratio:600/620; border:1px solid rgba(var(--xb),.35); border-radius:16px; background:radial-gradient(ellipse at 50% 48%,rgba(var(--xb),.26),rgba(var(--xb),.06) 55%,rgba(2,8,16,.6) 75%); overflow:hidden; box-shadow:0 0 40px rgba(var(--xb),.14) inset; }
-    .xe-stage svg { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
-    .xe-stage .ring { fill:none; stroke:rgba(158,231,255,.3); stroke-width:1.2; }
-    .xe-stage .ring.g { stroke:rgba(255,211,122,.55); stroke-width:1.6; filter:drop-shadow(0 0 6px rgba(255,211,122,.5)); }
-    .xe-stage .ring.d { stroke-dasharray:5 8; transform-origin:300px 305px; animation:xeSpin 60s linear infinite; }
-    .xe-stage .spoke { stroke:rgba(255,211,122,.55); stroke-width:1.4; stroke-dasharray:4 9; fill:none; animation:xeDash 1.6s linear infinite; }
-    @keyframes xeDash { to { stroke-dashoffset:-26; } }
-    @keyframes xeSpin { to { transform:rotate(360deg); } }
-    .xe-core { position:absolute; left:50%; top:49%; transform:translate(-50%,-50%); width:31%; text-align:center; z-index:2; }
-    .xe-core .t { font:800 clamp(14px,1.7vw,22px) var(--sans,system-ui); color:#fff; letter-spacing:.03em; line-height:1.05; text-shadow:0 0 14px rgba(var(--xg-rgb),.6); }
-    .xe-core .t sup { font-size:.45em; }
-    .xe-core .u { font-size:clamp(9px,.9vw,11px); color:#d8dee6; margin:3px 0 8px; }
-    .xe-core .h { display:inline-block; padding:7px 10px; border:1.5px solid var(--xg); border-radius:10px; background:rgba(8,14,24,.92); box-shadow:0 0 20px rgba(var(--xg-rgb),.45); }
-    .xe-core .h b { display:block; font:800 clamp(12px,1.3vw,16px) var(--sans,system-ui); color:#ffd37a; }
-    .xe-core .h span { font-size:clamp(8.5px,.85vw,10.5px); color:#fff; line-height:1.25; display:block; }
-    .xe-p { position:absolute; width:23.5%; transform:translate(-50%,-50%); text-align:center; padding:7px 6px 8px; border:1px solid rgba(var(--xg-rgb),.35); border-radius:12px; background:rgba(2,11,22,.93); transition:all .25s; z-index:3; text-decoration:none; display:block; }
-    .xe-p:hover, .xe-p.lit { border-color:var(--xg); box-shadow:0 0 22px rgba(var(--xg-rgb),.4); background:rgba(var(--xg-rgb),.1); }
-    .xe-p .ic { font-size:18px; color:var(--xg); line-height:1; }
-    .xe-p b { display:block; font:800 clamp(9.5px,1vw,12px) var(--sans,system-ui); color:#ffd37a; letter-spacing:.02em; margin-top:2px; }
-    .xe-p strong { display:block; font:700 clamp(8.5px,.9vw,10.5px) var(--sans,system-ui); color:#fff; line-height:1.2; margin-top:1px; }
-    .xe-p span { display:block; font-size:clamp(7.5px,.78vw,9.5px); color:var(--muted); line-height:1.3; margin-top:2px; }
-    .xe-p[data-s="1"] { left:50%; top:10%; }
-    .xe-p[data-s="7"] { left:21%; top:24.5%; }
-    .xe-p[data-s="2"] { left:79%; top:24.5%; }
-    .xe-p[data-s="6"] { left:13%; top:52%; }
-    .xe-p[data-s="3"] { left:87%; top:52%; }
-    .xe-p[data-s="5"] { left:23%; top:81%; }
-    .xe-p[data-s="4"] { left:77%; top:81%; }
-    .xe-right { display:grid; grid-template-columns:minmax(0,1fr); gap:12px; min-width:0; }
-    .xe-ben { display:grid; grid-template-columns:1fr 1fr; gap:8px 18px; margin:0; padding:0; list-style:none; }
-    .xe-ben li { font-size:12px; line-height:1.3; color:#d8dee6; padding-left:16px; position:relative; }
-    .xe-ben li::before { content:'✓'; position:absolute; left:0; top:0; color:var(--xok); font-weight:700; }
-    .xe-ben li small { display:block; font-size:10.5px; color:var(--muted); }
-    .xe-sec { display:grid; grid-template-columns:repeat(5,1fr); gap:12px 6px; text-align:center; }
-    .xe-sec div { font-size:10.5px; line-height:1.2; color:#d8dee6; }
-    .xe-sec i { display:block; font-style:normal; font-size:20px; color:var(--xg); margin-bottom:2px; }
-    .xe-foot { text-align:center; margin-top:18px; font-size:13px; color:#d8dee6; }
-    .xe-foot b { color:#fff; }
-    @media (max-width:1180px) { .xe-grid { grid-template-columns:1fr 1fr; } .xe-mid { grid-column:1 / -1; order:-1; } }
-    @media (max-width:760px) {
-      .xe-head { grid-template-columns:1fr; } .xe-brand { justify-content:center; }
-      .xe-grid { grid-template-columns:1fr; }
-      .xe-stage { aspect-ratio:auto; padding:12px; display:grid; gap:8px; } .xe-stage svg { display:none; }
-      .xe-core, .xe-p { position:static; transform:none; width:auto; }
-      .xe-core { margin:0 0 6px; }
-      .xe-sec { grid-template-columns:repeat(3,1fr); } .xe-ben { grid-template-columns:1fr; }
+    .xe {
+      --xg: #ffd37a;
+      --xg-rgb: 255, 211, 122;
+      --xb: 58, 160, 255;
+      --xok: #4ade80;
+      margin-top: 20px;
     }
-    @media (prefers-reduced-motion: reduce) { .xe-stage .ring.d, .xe-stage .spoke { animation:none; } }
 
-    .xe-right { align-self:start; }
-    .xe-ci::before { display:none; }
-    .xe-ci { grid-template-columns:30px 1fr; }
-    .xe-ci i { width:28px; height:28px; border-radius:50%; display:grid; place-items:center; font-style:normal; font-size:15px; font-weight:800; color:#1a1204; background:linear-gradient(160deg,#fff4cf,#ffd37a); box-shadow:0 0 12px rgba(var(--xg-rgb),.45); }
-    .xe-ci em { display:block; font-style:normal; font-size:10.5px; color:var(--cyan); line-height:1.3; margin-top:1px; }
-    .xe-ci:not(:last-child)::after { display:none; }
+    .xe .fx-body {
+      padding: 22px;
+    }
 
+    .xe-head {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 18px;
+      align-items: start;
+      text-align: center;
+    }
+
+    .xe-head h3::before,
+    .xe-head h3::after {
+      display: none !important;
+    }
+
+    .xe-head h3 {
+      font-size: clamp(26px, 4vw, 44px);
+      font-weight: 800;
+      letter-spacing: .06em;
+      margin: 0;
+      background: linear-gradient(180deg, #fff, #ffe6a8 55%, #ffd37a);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .xe-head h3 sup {
+      font-size: .35em;
+      -webkit-text-fill-color: #ffd37a;
+    }
+
+    .xe-head .s1 {
+      font: 600 15px var(--sans, system-ui);
+      color: #fff;
+      margin: 4px 0 0;
+    }
+
+    .xe-head .s2 {
+      font: 500 12px var(--mono);
+      letter-spacing: .08em;
+      color: var(--cyan);
+      margin: 6px 0 0;
+    }
+
+    .xe-brand {
+      display: flex;
+      gap: 16px;
+      text-align: left;
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    .xe-brand div+div {
+      padding-left: 16px;
+      border-left: 1px solid var(--line);
+    }
+
+    .xe-brand b {
+      display: block;
+      font: 800 17px var(--sans, system-ui);
+      color: #fff;
+      letter-spacing: .04em;
+    }
+
+    .xe-grid {
+      display: grid;
+      grid-template-columns: 240px minmax(0, 1fr) 285px;
+      gap: 16px;
+      margin-top: 20px;
+      align-items: stretch;
+    }
+
+    .xe-box {
+      border: 1px solid rgba(var(--xb), .4);
+      border-radius: 14px;
+      padding: 14px;
+      background: linear-gradient(180deg, rgba(var(--xb), .1), rgba(255, 255, 255, .015));
+      box-shadow: inset 0 0 24px rgba(var(--xb), .06);
+    }
+
+    .xe-box>h4 {
+      text-align: center;
+      font: 700 15px var(--sans, system-ui);
+      color: #fff;
+      margin: 0 0 2px;
+      letter-spacing: .02em;
+    }
+
+    .xe-box>h4+p {
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--muted);
+      margin: 0 0 12px;
+    }
+
+    .xe-steps {
+      display: grid;
+      gap: 8px;
+      counter-reset: xs;
+      position: relative;
+    }
+
+    .xe-st {
+      display: grid;
+      grid-template-columns: 30px 1fr;
+      gap: 10px;
+      align-items: center;
+      padding: 8px 10px;
+      border: 1px solid rgba(var(--cyan-rgb), .25);
+      border-radius: 10px;
+      background: rgba(var(--xb), .07);
+      transition: all .25s;
+      position: relative;
+    }
+
+    .xe-st::before {
+      counter-increment: xs;
+      content: counter(xs);
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font: 800 14px var(--sans, system-ui);
+      color: #1a1204;
+      background: linear-gradient(160deg, #fff4cf, #ffd37a);
+      box-shadow: 0 0 12px rgba(var(--xg-rgb), .45);
+    }
+
+    .xe-st:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      left: 24px;
+      top: 100%;
+      height: 8px;
+      border-left: 1px dashed rgba(var(--xg-rgb), .55);
+    }
+
+    .xe-st b {
+      display: block;
+      font: 700 12.5px var(--sans, system-ui);
+      color: #fff;
+      line-height: 1.2;
+    }
+
+    .xe-st i {
+      display: block;
+      font-style: normal;
+      font-size: 10.5px;
+      color: var(--cyan);
+      line-height: 1.3;
+      margin-top: 1px;
+    }
+
+    .xe-st span {
+      display: block;
+      font-size: 10.5px;
+      color: var(--muted);
+      line-height: 1.3;
+    }
+
+    .xe-st.lit,
+    .xe-st:hover {
+      border-color: var(--xg);
+      background: rgba(var(--xg-rgb), .1);
+      box-shadow: 0 0 16px rgba(var(--xg-rgb), .2);
+    }
+
+    .xe-mid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .xe-stage {
+      position: relative;
+      aspect-ratio: 600/620;
+      border: 1px solid rgba(var(--xb), .35);
+      border-radius: 16px;
+      background: radial-gradient(ellipse at 50% 48%, rgba(var(--xb), .26), rgba(var(--xb), .06) 55%, rgba(2, 8, 16, .6) 75%);
+      overflow: hidden;
+      box-shadow: 0 0 40px rgba(var(--xb), .14) inset;
+    }
+
+    .xe-stage svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .xe-stage .ring {
+      fill: none;
+      stroke: rgba(158, 231, 255, .3);
+      stroke-width: 1.2;
+    }
+
+    .xe-stage .ring.g {
+      stroke: rgba(255, 211, 122, .55);
+      stroke-width: 1.6;
+      filter: drop-shadow(0 0 6px rgba(255, 211, 122, .5));
+    }
+
+    .xe-stage .ring.d {
+      stroke-dasharray: 5 8;
+      transform-origin: 300px 305px;
+      animation: xeSpin 60s linear infinite;
+    }
+
+    .xe-stage .spoke {
+      stroke: rgba(255, 211, 122, .55);
+      stroke-width: 1.4;
+      stroke-dasharray: 4 9;
+      fill: none;
+      animation: xeDash 1.6s linear infinite;
+    }
+
+    @keyframes xeDash {
+      to {
+        stroke-dashoffset: -26;
+      }
+    }
+
+    @keyframes xeSpin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .xe-core {
+      position: absolute;
+      left: 50%;
+      top: 49%;
+      transform: translate(-50%, -50%);
+      width: 31%;
+      text-align: center;
+      z-index: 2;
+    }
+
+    .xe-core .t {
+      font: 800 clamp(14px, 1.7vw, 22px) var(--sans, system-ui);
+      color: #fff;
+      letter-spacing: .03em;
+      line-height: 1.05;
+      text-shadow: 0 0 14px rgba(var(--xg-rgb), .6);
+    }
+
+    .xe-core .t sup {
+      font-size: .45em;
+    }
+
+    .xe-core .u {
+      font-size: clamp(9px, .9vw, 11px);
+      color: #d8dee6;
+      margin: 3px 0 8px;
+    }
+
+    .xe-core .h {
+      display: inline-block;
+      padding: 7px 10px;
+      border: 1.5px solid var(--xg);
+      border-radius: 10px;
+      background: rgba(8, 14, 24, .92);
+      box-shadow: 0 0 20px rgba(var(--xg-rgb), .45);
+    }
+
+    .xe-core .h b {
+      display: block;
+      font: 800 clamp(12px, 1.3vw, 16px) var(--sans, system-ui);
+      color: #ffd37a;
+    }
+
+    .xe-core .h span {
+      font-size: clamp(8.5px, .85vw, 10.5px);
+      color: #fff;
+      line-height: 1.25;
+      display: block;
+    }
+
+    .xe-p {
+      position: absolute;
+      width: 23.5%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+      padding: 7px 6px 8px;
+      border: 1px solid rgba(var(--xg-rgb), .35);
+      border-radius: 12px;
+      background: rgba(2, 11, 22, .93);
+      transition: all .25s;
+      z-index: 3;
+      text-decoration: none;
+      display: block;
+    }
+
+    .xe-p:hover,
+    .xe-p.lit {
+      border-color: var(--xg);
+      box-shadow: 0 0 22px rgba(var(--xg-rgb), .4);
+      background: rgba(var(--xg-rgb), .1);
+    }
+
+    .xe-p .ic {
+      font-size: 18px;
+      color: var(--xg);
+      line-height: 1;
+    }
+
+    .xe-p b {
+      display: block;
+      font: 800 clamp(9.5px, 1vw, 12px) var(--sans, system-ui);
+      color: #ffd37a;
+      letter-spacing: .02em;
+      margin-top: 2px;
+    }
+
+    .xe-p strong {
+      display: block;
+      font: 700 clamp(8.5px, .9vw, 10.5px) var(--sans, system-ui);
+      color: #fff;
+      line-height: 1.2;
+      margin-top: 1px;
+    }
+
+    .xe-p span {
+      display: block;
+      font-size: clamp(7.5px, .78vw, 9.5px);
+      color: var(--muted);
+      line-height: 1.3;
+      margin-top: 2px;
+    }
+
+    .xe-p[data-s="1"] {
+      left: 50%;
+      top: 10%;
+    }
+
+    .xe-p[data-s="7"] {
+      left: 21%;
+      top: 24.5%;
+    }
+
+    .xe-p[data-s="2"] {
+      left: 79%;
+      top: 24.5%;
+    }
+
+    .xe-p[data-s="6"] {
+      left: 13%;
+      top: 52%;
+    }
+
+    .xe-p[data-s="3"] {
+      left: 87%;
+      top: 52%;
+    }
+
+    .xe-p[data-s="5"] {
+      left: 23%;
+      top: 81%;
+    }
+
+    .xe-p[data-s="4"] {
+      left: 77%;
+      top: 81%;
+    }
+
+    .xe-right {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .xe-ben {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px 18px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .xe-ben li {
+      font-size: 12px;
+      line-height: 1.3;
+      color: #d8dee6;
+      padding-left: 16px;
+      position: relative;
+    }
+
+    .xe-ben li::before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--xok);
+      font-weight: 700;
+    }
+
+    .xe-ben li small {
+      display: block;
+      font-size: 10.5px;
+      color: var(--muted);
+    }
+
+    .xe-sec {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px 6px;
+      text-align: center;
+    }
+
+    .xe-sec div {
+      font-size: 10.5px;
+      line-height: 1.2;
+      color: #d8dee6;
+    }
+
+    .xe-sec i {
+      display: block;
+      font-style: normal;
+      font-size: 20px;
+      color: var(--xg);
+      margin-bottom: 2px;
+    }
+
+    .xe-foot {
+      text-align: center;
+      margin-top: 18px;
+      font-size: 13px;
+      color: #d8dee6;
+    }
+
+    .xe-foot b {
+      color: #fff;
+    }
+
+    @media (max-width:1180px) {
+      .xe-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .xe-mid {
+        grid-column: 1 / -1;
+        order: -1;
+      }
+    }
+
+    @media (max-width:760px) {
+      .xe-head {
+        grid-template-columns: 1fr;
+      }
+
+      .xe-brand {
+        justify-content: center;
+      }
+
+      .xe-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .xe-stage {
+        aspect-ratio: auto;
+        padding: 12px;
+        display: grid;
+        gap: 8px;
+      }
+
+      .xe-stage svg {
+        display: none;
+      }
+
+      .xe-core,
+      .xe-p {
+        position: static;
+        transform: none;
+        width: auto;
+      }
+
+      .xe-core {
+        margin: 0 0 6px;
+      }
+
+      .xe-sec {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .xe-ben {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      .xe-stage .ring.d,
+      .xe-stage .spoke {
+        animation: none;
+      }
+    }
+
+    .xe-right {
+      align-self: start;
+    }
+
+    .xe-ci::before {
+      display: none;
+    }
+
+    .xe-ci {
+      grid-template-columns: 30px 1fr;
+    }
+
+    .xe-ci i {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-style: normal;
+      font-size: 15px;
+      font-weight: 800;
+      color: #1a1204;
+      background: linear-gradient(160deg, #fff4cf, #ffd37a);
+      box-shadow: 0 0 12px rgba(var(--xg-rgb), .45);
+    }
+
+    .xe-ci em {
+      display: block;
+      font-style: normal;
+      font-size: 10.5px;
+      color: var(--cyan);
+      line-height: 1.3;
+      margin-top: 1px;
+    }
+
+    .xe-ci:not(:last-child)::after {
+      display: none;
+    }
   </style>
 </head>
 
 <body>
-  <canvas id="bgLines" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;z-index:5;pointer-events:none;opacity:.25"></canvas>
+  <canvas id="bgLines" aria-hidden="true"
+    style="position:fixed;inset:0;width:100%;height:100%;z-index:5;pointer-events:none;opacity:.25"></canvas>
   <div id="ambient" aria-hidden="true"></div>
   <div id="progress" aria-hidden="true"></div>
 
@@ -1962,11 +3345,12 @@
           <div class="hero-copy">
             <a class="hero-badge" href="#ecosystem"><span>7X · Space &amp; A.I O.S</span><span
                 aria-hidden="true">→</span></a>
-            <h1>Next Generation A.I O.S Ecosystem.</h1>
+            <h1>Next Generation A.I O.S Ecosystem for Space & Defenece.</h1>
             <p class="hero-sub">Seven pillars. One ecosystem. Built for autonomous orbital, aerial, and ground
               operations.</p>
-            <a class="hero-cta" href="#ecosystem"><span>Explore the ecosystem</span><span
-                aria-hidden="true">→</span></a>
+            <a class="hero-cta"
+              href="https://7x-platform-production.up.railway.app/7x/space-defence.html#constellation"><span>Explore the
+                ecosystem</span><span aria-hidden="true">→</span></a>
           </div>
           <div class="hero-hud">
             <span class="corner tl"></span><span class="corner br"></span>
@@ -1980,6 +3364,46 @@
       </div>
     </section>
 
+    <!-- 1.5. 7X ENTERPRISE SPOTLIGHT -->
+    <section class="sec alt" id="enterprise-hero"
+      style="border-top:1px solid var(--line);background:linear-gradient(90deg,rgba(5,5,5,.92) 38%,rgba(5,5,5,.58) 100%),url('public/enterprise-bg.jpg') center/cover no-repeat,#050505">
+      <div class="wrap">
+        <div class="hero-copy" data-reveal>
+          <a class="hero-badge" href="pillar-enterprise.html"><span>7X · Enterprise A.I O.S</span><span
+              aria-hidden="true">→</span></a>
+          <h2 style="font-size:clamp(34px,5.2vw,64px);line-height:1.04;letter-spacing:-.03em;margin-top:14px">Next
+            Generation A.I O.S for 7X Enterprise.</h2>
+          <p class="hero-sub">Seven governed pillars. One enterprise operating system. Built for ERP, sovereign cloud,
+            and provable AI workflows.</p>
+          <a class="hero-cta" href="pillar-enterprise.html" style="margin-top:26px"><span>Explore 7X
+              Enterprise</span><span aria-hidden="true">→</span></a>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:28px">
+            <a href="pillar-connect.html"
+              style="display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:8px;border:1px solid rgba(158,231,255,.35);background:rgba(158,231,255,.08);color:#fff;font:500 12px var(--mono);text-decoration:none">01
+              · YAS Connect →</a>
+            <a href="pillar-enterprise.html"
+              style="display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:8px;border:1px solid rgba(158,231,255,.35);background:rgba(158,231,255,.08);color:#fff;font:500 12px var(--mono);text-decoration:none">02
+              · YAS Enterprise →</a>
+            <a href="pillar-rabadan.html"
+              style="display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:8px;border:1px solid rgba(158,231,255,.35);background:rgba(158,231,255,.08);color:#fff;font:500 12px var(--mono);text-decoration:none">03
+              · YAS Rabadan →</a>
+            <a href="pillar-flow.html"
+              style="display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:8px;border:1px solid rgba(158,231,255,.35);background:rgba(158,231,255,.08);color:#fff;font:500 12px var(--mono);text-decoration:none">04
+              · YAS Flow →</a>
+            <a href="pillar-cybersecurity.html"
+              style="display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:8px;border:1px solid rgba(158,231,255,.35);background:rgba(158,231,255,.08);color:#fff;font:500 12px var(--mono);text-decoration:none">05
+              · YAS Cybersecurity →</a>
+            <a href="pillar-govern.html"
+              style="display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:8px;border:1px solid rgba(158,231,255,.35);background:rgba(158,231,255,.08);color:#fff;font:500 12px var(--mono);text-decoration:none">06
+              · YAS Govern →</a>
+            <a href="pillar-proof.html"
+              style="display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:8px;border:1px solid rgba(158,231,255,.35);background:rgba(158,231,255,.08);color:#fff;font:500 12px var(--mono);text-decoration:none">07
+              · YAS Proof →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- 2. ECOSYSTEM -->
     <section class="sec" id="ecosystem">
       <div class="wrap">
@@ -1988,13 +3412,27 @@
           <h2>7X Enterprise (7X Pillar)</h2>
           <p class="lede">Seven pillars orbit one core. Hover a pillar to see where it sits in the system.</p>
           <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:20px">
-            <a href="pillar-connect.html" style="display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:8px;border:1px solid rgba(158,231,255,.35);background:rgba(158,231,255,.08);color:#fff;font:500 12px var(--mono);text-decoration:none">01 · YAS Connect →</a>
-            <a href="pillar-enterprise.html" style="display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:8px;border:1px solid rgba(158,231,255,.35);background:rgba(158,231,255,.08);color:#fff;font:500 12px var(--mono);text-decoration:none">02 · YAS Enterprise →</a>
-            <a href="pillar-rabadan.html" style="display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:8px;border:1px solid rgba(158,231,255,.35);background:rgba(158,231,255,.08);color:#fff;font:500 12px var(--mono);text-decoration:none">03 · YAS Rabadan →</a>
-            <a href="pillar-flow.html" style="display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:8px;border:1px solid rgba(158,231,255,.35);background:rgba(158,231,255,.08);color:#fff;font:500 12px var(--mono);text-decoration:none">04 · YAS Flow →</a>
-            <a href="pillar-cybersecurity.html" style="display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:8px;border:1px solid rgba(158,231,255,.35);background:rgba(158,231,255,.08);color:#fff;font:500 12px var(--mono);text-decoration:none">05 · YAS Cybersecurity →</a>
-            <a href="pillar-govern.html" style="display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:8px;border:1px solid rgba(158,231,255,.35);background:rgba(158,231,255,.08);color:#fff;font:500 12px var(--mono);text-decoration:none">06 · YAS Govern →</a>
-            <a href="pillar-proof.html" style="display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:8px;border:1px solid rgba(158,231,255,.35);background:rgba(158,231,255,.08);color:#fff;font:500 12px var(--mono);text-decoration:none">07 · YAS Proof →</a>
+            <a href="pillar-connect.html"
+              style="display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:8px;border:1px solid rgba(158,231,255,.35);background:rgba(158,231,255,.08);color:#fff;font:500 12px var(--mono);text-decoration:none">01
+              · YAS Connect →</a>
+            <a href="pillar-enterprise.html"
+              style="display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:8px;border:1px solid rgba(158,231,255,.35);background:rgba(158,231,255,.08);color:#fff;font:500 12px var(--mono);text-decoration:none">02
+              · YAS Enterprise →</a>
+            <a href="pillar-rabadan.html"
+              style="display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:8px;border:1px solid rgba(158,231,255,.35);background:rgba(158,231,255,.08);color:#fff;font:500 12px var(--mono);text-decoration:none">03
+              · YAS Rabadan →</a>
+            <a href="pillar-flow.html"
+              style="display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:8px;border:1px solid rgba(158,231,255,.35);background:rgba(158,231,255,.08);color:#fff;font:500 12px var(--mono);text-decoration:none">04
+              · YAS Flow →</a>
+            <a href="pillar-cybersecurity.html"
+              style="display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:8px;border:1px solid rgba(158,231,255,.35);background:rgba(158,231,255,.08);color:#fff;font:500 12px var(--mono);text-decoration:none">05
+              · YAS Cybersecurity →</a>
+            <a href="pillar-govern.html"
+              style="display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:8px;border:1px solid rgba(158,231,255,.35);background:rgba(158,231,255,.08);color:#fff;font:500 12px var(--mono);text-decoration:none">06
+              · YAS Govern →</a>
+            <a href="pillar-proof.html"
+              style="display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:8px;border:1px solid rgba(158,231,255,.35);background:rgba(158,231,255,.08);color:#fff;font:500 12px var(--mono);text-decoration:none">07
+              · YAS Proof →</a>
           </div>
         </div>
 
@@ -2007,8 +3445,10 @@
           <div class="fx-body">
             <div class="holo-top">
               <div>
-                <h3 style="font-size:24px;font-weight:600;color:#fff;margin:0">7X <span style="color:var(--cyan)">Ecosystem</span></h3>
-                <p style="font-size:13.5px;color:var(--muted);margin:4px 0 0">Seven pillars, one core: Interlink connects, Sky Rabadan carries, iHead hands off to the field.</p>
+                <h3 style="font-size:24px;font-weight:600;color:#fff;margin:0">7X <span
+                    style="color:var(--cyan)">Ecosystem</span></h3>
+                <p style="font-size:13.5px;color:var(--muted);margin:4px 0 0">Seven pillars, one core: Interlink
+                  connects, Sky Rabadan carries, iHead hands off to the field.</p>
               </div>
               <div class="holo-toggle" role="tablist" aria-label="Ecosystem view toggle">
                 <button class="on" id="btnEcoView" role="tab" aria-selected="true">Ecosystem View</button>
@@ -2027,13 +3467,60 @@
               <!-- Left Column: Data Inputs -->
               <div class="holo-col" id="holoInputs">
                 <div class="holo-col-h">Data Inputs</div>
-                <button class="holo-card"><div class="holo-card-head"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9ee7ff" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6"/></svg><span>People &amp; Identity</span></div><div class="holo-card-sub">Users, roles, permissions and access control.</div></button>
-                <button class="holo-card"><div class="holo-card-head"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9ee7ff" stroke-width="1.6"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M10 10v10"/></svg><span>Enterprise Systems</span></div><div class="holo-card-sub">ERP, CRM, HR and financial ledgers.</div></button>
-                <button class="holo-card"><div class="holo-card-head"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9ee7ff" stroke-width="1.6"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8" stroke-dasharray="3 3"/></svg><span>Operations &amp; Assets</span></div><div class="holo-card-sub">IT, OT, IoT sensors and field facilities.</div></button>
-                <button class="holo-card"><div class="holo-card-head"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9ee7ff" stroke-width="1.6"><path d="M4 17l5-5 4 4 7-8"/></svg><span>Customer &amp; Market</span></div><div class="holo-card-sub">Interactions, demand and live trends.</div></button>
-                <button class="holo-card"><div class="holo-card-head"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9ee7ff" stroke-width="1.6"><path d="M12 3l8 3v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6l8-3Z"/></svg><span>Gov &amp; Regulatory</span></div><div class="holo-card-sub">Policies, compliance and national standards.</div></button>
-                <button class="holo-card"><div class="holo-card-head"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9ee7ff" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/></svg><span>Space &amp; Geospatial</span></div><div class="holo-card-sub">Satellite, EO imagery and live location.</div></button>
-                <button class="holo-card"><div class="holo-card-head"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9ee7ff" stroke-width="1.6"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6"/></svg><span>External Data</span></div><div class="holo-card-sub">Suppliers, partners and open feeds.</div></button>
+                <button class="holo-card">
+                  <div class="holo-card-head"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                      stroke="#9ee7ff" stroke-width="1.6">
+                      <circle cx="12" cy="8" r="4" />
+                      <path d="M4 20c0-4 4-6 8-6s8 2 8 6" />
+                    </svg><span>People &amp; Identity</span></div>
+                  <div class="holo-card-sub">Users, roles, permissions and access control.</div>
+                </button>
+                <button class="holo-card">
+                  <div class="holo-card-head"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                      stroke="#9ee7ff" stroke-width="1.6">
+                      <rect x="3" y="4" width="18" height="16" rx="2" />
+                      <path d="M3 10h18M10 10v10" />
+                    </svg><span>Enterprise Systems</span></div>
+                  <div class="holo-card-sub">ERP, CRM, HR and financial ledgers.</div>
+                </button>
+                <button class="holo-card">
+                  <div class="holo-card-head"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                      stroke="#9ee7ff" stroke-width="1.6">
+                      <circle cx="12" cy="12" r="3" />
+                      <circle cx="12" cy="12" r="8" stroke-dasharray="3 3" />
+                    </svg><span>Operations &amp; Assets</span></div>
+                  <div class="holo-card-sub">IT, OT, IoT sensors and field facilities.</div>
+                </button>
+                <button class="holo-card">
+                  <div class="holo-card-head"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                      stroke="#9ee7ff" stroke-width="1.6">
+                      <path d="M4 17l5-5 4 4 7-8" />
+                    </svg><span>Customer &amp; Market</span></div>
+                  <div class="holo-card-sub">Interactions, demand and live trends.</div>
+                </button>
+                <button class="holo-card">
+                  <div class="holo-card-head"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                      stroke="#9ee7ff" stroke-width="1.6">
+                      <path d="M12 3l8 3v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6l8-3Z" />
+                    </svg><span>Gov &amp; Regulatory</span></div>
+                  <div class="holo-card-sub">Policies, compliance and national standards.</div>
+                </button>
+                <button class="holo-card">
+                  <div class="holo-card-head"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                      stroke="#9ee7ff" stroke-width="1.6">
+                      <circle cx="12" cy="12" r="9" />
+                      <ellipse cx="12" cy="12" rx="4" ry="9" />
+                    </svg><span>Space &amp; Geospatial</span></div>
+                  <div class="holo-card-sub">Satellite, EO imagery and live location.</div>
+                </button>
+                <button class="holo-card">
+                  <div class="holo-card-head"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                      stroke="#9ee7ff" stroke-width="1.6">
+                      <ellipse cx="12" cy="6" rx="8" ry="3" />
+                      <path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6" />
+                    </svg><span>External Data</span></div>
+                  <div class="holo-card-sub">Suppliers, partners and open feeds.</div>
+                </button>
               </div>
 
               <!-- Center Column: Holographic 7X Architecture -->
@@ -2042,91 +3529,192 @@
                 <div class="ue-orbit-stage">
                   <svg class="holo-arena-svg" viewBox="0 0 600 440" fill="none">
                     <defs>
-                      <radialGradient id="earthG"><stop offset="0" stop-color="#00D9FF" stop-opacity=".22"/><stop offset=".65" stop-color="#00D9FF" stop-opacity=".05"/><stop offset="1" stop-color="#020B16" stop-opacity="0"/></radialGradient>
+                      <radialGradient id="earthG">
+                        <stop offset="0" stop-color="#00D9FF" stop-opacity=".22" />
+                        <stop offset=".65" stop-color="#00D9FF" stop-opacity=".05" />
+                        <stop offset="1" stop-color="#020B16" stop-opacity="0" />
+                      </radialGradient>
                     </defs>
                     <!-- Holographic Earth / Network Sphere -->
-                    <circle cx="300" cy="220" r="145" fill="url(#earthG)" stroke="rgba(0,217,255,.22)"/>
-                    <ellipse cx="300" cy="220" rx="68" ry="145" stroke="rgba(125,235,255,.14)"/>
-                    <ellipse cx="300" cy="220" rx="145" ry="54" stroke="rgba(125,235,255,.14)"/>
+                    <circle cx="300" cy="220" r="145" fill="url(#earthG)" stroke="rgba(0,217,255,.22)" />
+                    <ellipse cx="300" cy="220" rx="68" ry="145" stroke="rgba(125,235,255,.14)" />
+                    <ellipse cx="300" cy="220" rx="145" ry="54" stroke="rgba(125,235,255,.14)" />
                     <!-- Concentric rotating orbital rings -->
-                    <circle class="rot slow" cx="300" cy="220" r="180" stroke="rgba(0,217,255,.28)" stroke-dasharray="4 8"/>
-                    <circle class="rot rev" cx="300" cy="220" r="115" stroke="rgba(125,235,255,.35)" stroke-dasharray="10 6"/>
+                    <circle class="rot slow" cx="300" cy="220" r="180" stroke="rgba(0,217,255,.28)"
+                      stroke-dasharray="4 8" />
+                    <circle class="rot rev" cx="300" cy="220" r="115" stroke="rgba(125,235,255,.35)"
+                      stroke-dasharray="10 6" />
                     <!-- Animated connecting paths to 7 orbital nodes -->
                     <g stroke="rgba(0,217,255,.45)" stroke-width="1.3" stroke-dasharray="5 5" class="dash-flow">
-                      <line x1="300" y1="220" x2="300" y2="48"/>
-                      <line x1="300" y1="220" x2="492" y2="105"/>
-                      <line x1="300" y1="220" x2="516" y2="246"/>
-                      <line x1="300" y1="220" x2="432" y2="378"/>
-                      <line x1="300" y1="220" x2="168" y2="378"/>
-                      <line x1="300" y1="220" x2="84" y2="246"/>
-                      <line x1="300" y1="220" x2="108" y2="105"/>
+                      <line x1="300" y1="220" x2="300" y2="48" />
+                      <line x1="300" y1="220" x2="492" y2="105" />
+                      <line x1="300" y1="220" x2="516" y2="246" />
+                      <line x1="300" y1="220" x2="432" y2="378" />
+                      <line x1="300" y1="220" x2="168" y2="378" />
+                      <line x1="300" y1="220" x2="84" y2="246" />
+                      <line x1="300" y1="220" x2="108" y2="105" />
                     </g>
                   </svg>
                   <!-- Central Hexagonal 7X Platform -->
                   <div class="holo-hex-core">
-                    <svg viewBox="0 0 100 100" fill="none"><polygon points="50,4 93,27 93,73 50,96 7,73 7,27" fill="rgba(2,11,22,.9)" stroke="#00D9FF" stroke-width="2"/><polygon points="50,14 84,32 84,68 50,86 16,68 16,32" stroke="rgba(125,235,255,.4)" stroke-width="1"/></svg>
+                    <svg viewBox="0 0 100 100" fill="none">
+                      <polygon points="50,4 93,27 93,73 50,96 7,73 7,27" fill="rgba(2,11,22,.9)" stroke="#00D9FF"
+                        stroke-width="2" />
+                      <polygon points="50,14 84,32 84,68 50,86 16,68 16,32" stroke="rgba(125,235,255,.4)"
+                        stroke-width="1" />
+                    </svg>
                     <span>7X</span>
                   </div>
                   <div class="holo-p7" id="holoPillars">
-                  <button class="holo-p lit" data-hi="0"><span class="mono" style="font-size:10px;color:var(--cyan)">01 · YAS CONNECT</span><span style="font-size:11.5px;color:var(--muted)">Interconnected network nodes</span></button>
-                  <button class="holo-p" data-hi="1"><span class="mono" style="font-size:10px;color:var(--cyan)">02 · YAS ENTERPRISE</span><span style="font-size:11.5px;color:var(--muted)">Grounded ERP &amp; records</span></button>
-                  <button class="holo-p" data-hi="2"><span class="mono" style="font-size:10px;color:var(--cyan)">03 · YAS RABADAN</span><span style="font-size:11.5px;color:var(--muted)">Orbiting satellite &amp; LLM</span></button>
-                  <button class="holo-p" data-hi="3"><span class="mono" style="font-size:10px;color:var(--cyan)">04 · YAS FLOW</span><span style="font-size:11.5px;color:var(--muted)">Sequential workflow gates</span></button>
-                  <button class="holo-p" data-hi="4"><span class="mono" style="font-size:10px;color:var(--cyan)">05 · YAS CYBERSECURITY</span><span style="font-size:11.5px;color:var(--muted)">Holographic PQC shield</span></button>
-                  <button class="holo-p" data-hi="5"><span class="mono" style="font-size:10px;color:var(--cyan)">06 · YAS GOVERN</span><span style="font-size:11.5px;color:var(--muted)">Policy &amp; default deny</span></button>
-                  <button class="holo-p" data-hi="6"><span class="mono" style="font-size:10px;color:var(--cyan)">07 · YAS PROOF</span><span style="font-size:11.5px;color:var(--muted)">Ed25519 hash chain</span></button>
-                </div>
+                    <button class="holo-p lit" data-hi="0"><span class="mono"
+                        style="font-size:10px;color:var(--cyan)">01 · YAS CONNECT</span><span
+                        style="font-size:11.5px;color:var(--muted)">Interconnected network nodes</span></button>
+                    <button class="holo-p" data-hi="1"><span class="mono" style="font-size:10px;color:var(--cyan)">02 ·
+                        YAS ENTERPRISE</span><span style="font-size:11.5px;color:var(--muted)">Grounded ERP &amp;
+                        records</span></button>
+                    <button class="holo-p" data-hi="2"><span class="mono" style="font-size:10px;color:var(--cyan)">03 ·
+                        YAS RABADAN</span><span style="font-size:11.5px;color:var(--muted)">Orbiting satellite &amp;
+                        LLM</span></button>
+                    <button class="holo-p" data-hi="3"><span class="mono" style="font-size:10px;color:var(--cyan)">04 ·
+                        YAS FLOW</span><span style="font-size:11.5px;color:var(--muted)">Sequential workflow
+                        gates</span></button>
+                    <button class="holo-p" data-hi="4"><span class="mono" style="font-size:10px;color:var(--cyan)">05 ·
+                        YAS CYBERSECURITY</span><span style="font-size:11.5px;color:var(--muted)">Holographic PQC
+                        shield</span></button>
+                    <button class="holo-p" data-hi="5"><span class="mono" style="font-size:10px;color:var(--cyan)">06 ·
+                        YAS GOVERN</span><span style="font-size:11.5px;color:var(--muted)">Policy &amp; default
+                        deny</span></button>
+                    <button class="holo-p" data-hi="6"><span class="mono" style="font-size:10px;color:var(--cyan)">07 ·
+                        YAS PROOF</span><span style="font-size:11.5px;color:var(--muted)">Ed25519 hash
+                        chain</span></button>
+                  </div>
                 </div>
 
                 <!-- Dynamic Pillar Detail Panel -->
                 <div class="holo-detail" id="holoDetail">
                   <div style="flex:1;min-width:220px">
-                    <div class="mono" style="font-size:10.5px;color:var(--cyan)" id="hdTag">01 // YAS CONNECT · LIVE FLOW</div>
-                    <div style="font-size:17px;font-weight:600;color:#fff;margin-top:4px" id="hdTitle">YAS Connect · Universal Adapter Fabric</div>
-                    <div style="font-size:12.5px;color:var(--muted);margin-top:4px" id="hdDesc">Discovers, maps and qualifies existing ERP, CRM and field systems without rewrites.</div>
+                    <div class="mono" style="font-size:10.5px;color:var(--cyan)" id="hdTag">01 // YAS CONNECT · LIVE
+                      FLOW</div>
+                    <div style="font-size:17px;font-weight:600;color:#fff;margin-top:4px" id="hdTitle">YAS Connect ·
+                      Universal Adapter Fabric</div>
+                    <div style="font-size:12.5px;color:var(--muted);margin-top:4px" id="hdDesc">Discovers, maps and
+                      qualifies existing ERP, CRM and field systems without rewrites.</div>
                   </div>
-                  <a id="hdLink" href="pillar-connect.html" style="padding:9px 16px;border-radius:8px;border:1px solid var(--cyan);background:rgba(158,231,255,.15);color:#fff;text-decoration:none;font:500 12px var(--mono);white-space:nowrap">Explore Pillar →</a>
+                  <a id="hdLink" href="pillar-connect.html"
+                    style="padding:9px 16px;border-radius:8px;border:1px solid var(--cyan);background:rgba(158,231,255,.15);color:#fff;text-decoration:none;font:500 12px var(--mono);white-space:nowrap">Explore
+                    Pillar →</a>
                 </div>
               </div>
 
               <!-- Right Column: Outcomes -->
               <div class="holo-col" id="holoOutcomes">
                 <div class="holo-col-h" style="color:#4ade80">Outcomes</div>
-                <button class="holo-card out"><div class="holo-card-head"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span>Connected Services</span></div><div class="holo-card-sub">Travel, logistics and sovereign mobility.</div></button>
-                <button class="holo-card out"><div class="holo-card-head"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="1.6"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M9 12l2 2 4-4"/></svg><span>Operational Excellence</span></div><div class="holo-card-sub">Enterprise, assets and supply chain.</div></button>
-                <button class="holo-card out"><div class="holo-card-head"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="1.6"><path d="M12 3l8 3v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6l8-3Z"/></svg><span>Compliance &amp; Security</span></div><div class="holo-card-sub">Regulatory, risk and cyber resilience.</div></button>
-                <button class="holo-card out"><div class="holo-card-head"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg><span>Space &amp; Remote Ops</span></div><div class="holo-card-sub">Connectivity, monitoring and response.</div></button>
-                <button class="holo-card out"><div class="holo-card-head"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="1.6"><path d="M4 17l6-6 4 4 6-8"/></svg><span>Business Growth</span></div><div class="holo-card-sub">Revenue, cost and productivity gains.</div></button>
-                <button class="holo-card out"><div class="holo-card-head"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M5 20c0-3.5 3-5.5 7-5.5s7 2 7 5.5"/></svg><span>Citizen Experience</span></div><div class="holo-card-sub">Faster, simpler, personalised services.</div></button>
-                <button class="holo-card out"><div class="holo-card-head"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-5"/></svg><span>Verified Outcomes</span></div><div class="holo-card-sub">Evidence, audit and offline certification.</div></button>
+                <button class="holo-card out">
+                  <div class="holo-card-head"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                      stroke="#4ade80" stroke-width="1.6">
+                      <path d="M5 12h14M13 6l6 6-6 6" />
+                    </svg><span>Connected Services</span></div>
+                  <div class="holo-card-sub">Travel, logistics and sovereign mobility.</div>
+                </button>
+                <button class="holo-card out">
+                  <div class="holo-card-head"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                      stroke="#4ade80" stroke-width="1.6">
+                      <rect x="4" y="5" width="16" height="14" rx="2" />
+                      <path d="M9 12l2 2 4-4" />
+                    </svg><span>Operational Excellence</span></div>
+                  <div class="holo-card-sub">Enterprise, assets and supply chain.</div>
+                </button>
+                <button class="holo-card out">
+                  <div class="holo-card-head"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                      stroke="#4ade80" stroke-width="1.6">
+                      <path d="M12 3l8 3v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6l8-3Z" />
+                    </svg><span>Compliance &amp; Security</span></div>
+                  <div class="holo-card-sub">Regulatory, risk and cyber resilience.</div>
+                </button>
+                <button class="holo-card out">
+                  <div class="holo-card-head"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                      stroke="#4ade80" stroke-width="1.6">
+                      <circle cx="12" cy="12" r="9" />
+                      <circle cx="12" cy="12" r="3" />
+                    </svg><span>Space &amp; Remote Ops</span></div>
+                  <div class="holo-card-sub">Connectivity, monitoring and response.</div>
+                </button>
+                <button class="holo-card out">
+                  <div class="holo-card-head"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                      stroke="#4ade80" stroke-width="1.6">
+                      <path d="M4 17l6-6 4 4 6-8" />
+                    </svg><span>Business Growth</span></div>
+                  <div class="holo-card-sub">Revenue, cost and productivity gains.</div>
+                </button>
+                <button class="holo-card out">
+                  <div class="holo-card-head"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                      stroke="#4ade80" stroke-width="1.6">
+                      <circle cx="12" cy="8" r="4" />
+                      <path d="M5 20c0-3.5 3-5.5 7-5.5s7 2 7 5.5" />
+                    </svg><span>Citizen Experience</span></div>
+                  <div class="holo-card-sub">Faster, simpler, personalised services.</div>
+                </button>
+                <button class="holo-card out">
+                  <div class="holo-card-head"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                      stroke="#4ade80" stroke-width="1.6">
+                      <circle cx="12" cy="12" r="9" />
+                      <path d="M8 12l3 3 5-5" />
+                    </svg><span>Verified Outcomes</span></div>
+                  <div class="holo-card-sub">Evidence, audit and offline certification.</div>
+                </button>
               </div>
             </div>
 
             <!-- Flow View -->
             <div id="holoFlowView" class="holo-flow-view">
               <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
-                <span class="mono" style="font-size:12px;color:var(--cyan)">END-TO-END DATA JOURNEY · 7 PILLAR PIPELINE</span>
-                <button id="btnBackEco" style="cursor:pointer;padding:6px 12px;border-radius:6px;border:1px solid var(--cyan);background:transparent;color:#fff;font:500 11px var(--mono)">← Ecosystem View</button>
+                <span class="mono" style="font-size:12px;color:var(--cyan)">END-TO-END DATA JOURNEY · 7 PILLAR
+                  PIPELINE</span>
+                <button id="btnBackEco"
+                  style="cursor:pointer;padding:6px 12px;border-radius:6px;border:1px solid var(--cyan);background:transparent;color:#fff;font:500 11px var(--mono)">←
+                  Ecosystem View</button>
               </div>
-              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;font:500 11px var(--mono);text-align:center">
-                <a href="pillar-connect.html" style="padding:12px;border:1px solid rgba(158,231,255,.35);border-radius:8px;color:#fff;text-decoration:none">01 · YAS Connect</a>
-                <a href="pillar-enterprise.html" style="padding:12px;border:1px solid rgba(158,231,255,.35);border-radius:8px;color:#fff;text-decoration:none">02 · YAS Enterprise</a>
-                <a href="pillar-rabadan.html" style="padding:12px;border:1px solid rgba(158,231,255,.35);border-radius:8px;color:#fff;text-decoration:none">03 · YAS Rabadan</a>
-                <a href="pillar-flow.html" style="padding:12px;border:1px solid #ffd37a;border-radius:8px;color:#ffd37a;text-decoration:none">04 · YAS Flow</a>
-                <a href="pillar-cybersecurity.html" style="padding:12px;border:1px solid rgba(158,231,255,.35);border-radius:8px;color:#fff;text-decoration:none">05 · YAS Cyber</a>
-                <a href="pillar-govern.html" style="padding:12px;border:1px solid #ffd37a;border-radius:8px;color:#ffd37a;text-decoration:none">06 · YAS Govern</a>
-                <a href="pillar-proof.html" style="padding:12px;border:1px solid #4ade80;border-radius:8px;color:#4ade80;text-decoration:none">07 · YAS Proof</a>
+              <div
+                style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;font:500 11px var(--mono);text-align:center">
+                <a href="pillar-connect.html"
+                  style="padding:12px;border:1px solid rgba(158,231,255,.35);border-radius:8px;color:#fff;text-decoration:none">01
+                  · YAS Connect</a>
+                <a href="pillar-enterprise.html"
+                  style="padding:12px;border:1px solid rgba(158,231,255,.35);border-radius:8px;color:#fff;text-decoration:none">02
+                  · YAS Enterprise</a>
+                <a href="pillar-rabadan.html"
+                  style="padding:12px;border:1px solid rgba(158,231,255,.35);border-radius:8px;color:#fff;text-decoration:none">03
+                  · YAS Rabadan</a>
+                <a href="pillar-flow.html"
+                  style="padding:12px;border:1px solid #ffd37a;border-radius:8px;color:#ffd37a;text-decoration:none">04
+                  · YAS Flow</a>
+                <a href="pillar-cybersecurity.html"
+                  style="padding:12px;border:1px solid rgba(158,231,255,.35);border-radius:8px;color:#fff;text-decoration:none">05
+                  · YAS Cyber</a>
+                <a href="pillar-govern.html"
+                  style="padding:12px;border:1px solid #ffd37a;border-radius:8px;color:#ffd37a;text-decoration:none">06
+                  · YAS Govern</a>
+                <a href="pillar-proof.html"
+                  style="padding:12px;border:1px solid #4ade80;border-radius:8px;color:#4ade80;text-decoration:none">07
+                  · YAS Proof</a>
               </div>
             </div>
 
             <!-- Bottom: Ecosystem Journey -->
             <div class="holo-journey">
               <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px">
-                <span class="mono" style="font-size:11px;color:var(--cyan)" id="hjStatus">ECOSYSTEM JOURNEY · READY</span>
+                <span class="mono" style="font-size:11px;color:var(--cyan)" id="hjStatus">ECOSYSTEM JOURNEY ·
+                  READY</span>
                 <div style="display:flex;gap:8px;flex-wrap:wrap">
-                  <button id="hjRun" style="cursor:pointer;padding:6px 12px;border-radius:6px;border:1px solid var(--cyan);background:rgba(158,231,255,.15);color:#fff;font:500 11px var(--mono)">▶ Run Simulation</button>
-                  <button id="hjPause" style="cursor:pointer;padding:6px 12px;border-radius:6px;border:1px solid var(--line);background:transparent;color:#fff;font:500 11px var(--mono)">❚❚ Pause</button>
-                  <button id="hjReplay" style="cursor:pointer;padding:6px 12px;border-radius:6px;border:1px solid var(--line);background:transparent;color:#fff;font:500 11px var(--mono)">↻ Replay</button>
+                  <button id="hjRun"
+                    style="cursor:pointer;padding:6px 12px;border-radius:6px;border:1px solid var(--cyan);background:rgba(158,231,255,.15);color:#fff;font:500 11px var(--mono)">▶
+                    Run Simulation</button>
+                  <button id="hjPause"
+                    style="cursor:pointer;padding:6px 12px;border-radius:6px;border:1px solid var(--line);background:transparent;color:#fff;font:500 11px var(--mono)">❚❚
+                    Pause</button>
+                  <button id="hjReplay"
+                    style="cursor:pointer;padding:6px 12px;border-radius:6px;border:1px solid var(--line);background:transparent;color:#fff;font:500 11px var(--mono)">↻
+                    Replay</button>
                 </div>
               </div>
               <div class="holo-j-steps" id="hjSteps">
@@ -2164,17 +3752,45 @@
             <div class="xe-grid">
               <!-- LEFT: end-to-end flow -->
               <div class="xe-box">
-                <h4>End-to-End Flow</h4><p>From Data to Verified Outcome</p>
+                <h4>End-to-End Flow</h4>
+                <p>From Data to Verified Outcome</p>
                 <div class="xe-steps" id="xeSteps">
-                  <div class="xe-st" data-s="0"><div><b>Data Comes In</b><span>People · Systems · Devices · Enterprise · Cloud · Satellite · Field (iHead)</span></div></div>
-                  <div class="xe-st" data-s="1"><div><b>Ingest &amp; Integrate</b><i>YAS Connect + Interlink</i><span>Discover · Connect · Normalize</span></div></div>
-                  <div class="xe-st" data-s="2"><div><b>Process &amp; Understand</b><i>YAS Database + AI</i><span>Enrich · Analyze · Contextualize</span></div></div>
-                  <div class="xe-st" data-s="3"><div><b>Orchestrate &amp; Execute</b><i>YAS Enterprise</i><span>Plan · Automate · Coordinate (Digital · Human · Physical)</span></div></div>
-                  <div class="xe-st" data-s="4"><div><b>Control &amp; Govern</b><i>YAS Govern (HVT71)</i><span>Authorize · Limit · Hold · Revoke · Audit</span></div></div>
-                  <div class="xe-st" data-s="5"><div><b>Secure &amp; Monitor</b><i>YAS Cybersecurity</i><span>Protect · Detect · Respond · Recover (PQC + Zero-Trust)</span></div></div>
-                  <div class="xe-st" data-s="6"><div><b>Connect Anywhere</b><i>YAS Rabdaan (Satellite) + iHead (Field)</i><span>Reach · Operate · Collect · Control (Any Location)</span></div></div>
-                  <div class="xe-st" data-s="7"><div><b>Verify &amp; Prove</b><i>YAS Proof</i><span>Evidence · Traceability · Compliance · Certification</span></div></div>
-                  <div class="xe-st" data-s="8"><div><b>Outcome &amp; Benefits</b><i>Verified, Measurable and Scalable Results</i><span>Efficiency · Cost Saving · Security · Continuity · Growth</span></div></div>
+                  <div class="xe-st" data-s="0">
+                    <div><b>Data Comes In</b><span>People · Systems · Devices · Enterprise · Cloud · Satellite · Field
+                        (iHead)</span></div>
+                  </div>
+                  <div class="xe-st" data-s="1">
+                    <div><b>Ingest &amp; Integrate</b><i>YAS Connect + Interlink</i><span>Discover · Connect ·
+                        Normalize</span></div>
+                  </div>
+                  <div class="xe-st" data-s="2">
+                    <div><b>Process &amp; Understand</b><i>YAS Database + AI</i><span>Enrich · Analyze ·
+                        Contextualize</span></div>
+                  </div>
+                  <div class="xe-st" data-s="3">
+                    <div><b>Orchestrate &amp; Execute</b><i>YAS Enterprise</i><span>Plan · Automate · Coordinate
+                        (Digital · Human · Physical)</span></div>
+                  </div>
+                  <div class="xe-st" data-s="4">
+                    <div><b>Control &amp; Govern</b><i>YAS Govern (HVT71)</i><span>Authorize · Limit · Hold · Revoke ·
+                        Audit</span></div>
+                  </div>
+                  <div class="xe-st" data-s="5">
+                    <div><b>Secure &amp; Monitor</b><i>YAS Cybersecurity</i><span>Protect · Detect · Respond · Recover
+                        (PQC + Zero-Trust)</span></div>
+                  </div>
+                  <div class="xe-st" data-s="6">
+                    <div><b>Connect Anywhere</b><i>YAS Rabdaan (Satellite) + iHead (Field)</i><span>Reach · Operate ·
+                        Collect · Control (Any Location)</span></div>
+                  </div>
+                  <div class="xe-st" data-s="7">
+                    <div><b>Verify &amp; Prove</b><i>YAS Proof</i><span>Evidence · Traceability · Compliance ·
+                        Certification</span></div>
+                  </div>
+                  <div class="xe-st" data-s="8">
+                    <div><b>Outcome &amp; Benefits</b><i>Verified, Measurable and Scalable Results</i><span>Efficiency ·
+                        Cost Saving · Security · Continuity · Growth</span></div>
+                  </div>
                 </div>
               </div>
 
@@ -2182,76 +3798,119 @@
               <div class="xe-mid">
                 <div class="xe-stage" id="xeStage">
                   <svg viewBox="0 0 600 620" fill="none" aria-hidden="true">
-                    <ellipse class="ring" cx="300" cy="305" rx="288" ry="292"/>
-                    <ellipse class="ring d" cx="300" cy="305" rx="218" ry="220"/>
-                    <ellipse class="ring g" cx="300" cy="305" rx="120" ry="108"/>
-                    <path class="spoke" d="M300,305 L300,80"/>
-                    <path class="spoke" d="M300,305 L126,170"/>
-                    <path class="spoke" d="M300,305 L474,170"/>
-                    <path class="spoke" d="M300,305 L78,322"/>
-                    <path class="spoke" d="M300,305 L522,322"/>
-                    <path class="spoke" d="M300,305 L138,500"/>
-                    <path class="spoke" d="M300,305 L462,500"/>
+                    <ellipse class="ring" cx="300" cy="305" rx="288" ry="292" />
+                    <ellipse class="ring d" cx="300" cy="305" rx="218" ry="220" />
+                    <ellipse class="ring g" cx="300" cy="305" rx="120" ry="108" />
+                    <path class="spoke" d="M300,305 L300,80" />
+                    <path class="spoke" d="M300,305 L126,170" />
+                    <path class="spoke" d="M300,305 L474,170" />
+                    <path class="spoke" d="M300,305 L78,322" />
+                    <path class="spoke" d="M300,305 L522,322" />
+                    <path class="spoke" d="M300,305 L138,500" />
+                    <path class="spoke" d="M300,305 L462,500" />
                   </svg>
                   <div class="xe-core">
                     <div class="t">YAS AIOS<sup>™</sup></div>
                     <div class="u">Unified Operating System</div>
                     <div class="h"><b>HVT71™</b><span>Governance, Authority &amp; Control</span></div>
                   </div>
-                  <a class="xe-p" data-s="1" href="pillar-connect.html"><div class="ic">⛓</div><b>YAS CONNECT</b><strong>Universal Connectivity</strong><span>People · Systems · Devices<br>Apps · Cloud · Satellite</span></a>
-                  <a class="xe-p" data-s="7" href="pillar-proof.html"><div class="ic">✔</div><b>YAS PROOF</b><strong>Evidence &amp; Assurance</strong><span>Verification · Audit<br>Traceability · Certification<br>Compliance</span></a>
-                  <div class="xe-p" data-s="2"><div class="ic">▤</div><b>YAS DATABASE</b><strong>Trusted Data Foundation</strong><span>Ingestion · Integration<br>Processing · Knowledge<br>Real-time · Sovereign</span></div>
-                  <a class="xe-p" data-s="6" href="pillar-rabadan.html"><div class="ic">✦</div><b>YAS RABDAAN</b><strong>Sovereign Space &amp; Communication</strong><span>Satellite · Remote Sites<br>Global Coverage · Resilient<br>Secure · Always-On</span></a>
-                  <a class="xe-p" data-s="3" href="pillar-enterprise.html"><div class="ic">▥</div><b>YAS ENTERPRISE</b><strong>Applications &amp; Operations</strong><span>ERP · CRM · SCM · Finance<br>HR · Assets · Workflows<br>AI Operations</span></a>
-                  <a class="xe-p" data-s="5" href="pillar-cybersecurity.html"><div class="ic">⛨</div><b>YAS CYBERSECURITY</b><strong>End-to-End Protection</strong><span>Zero-Trust · PQC · Encryption<br>Identity · Threat Monitoring<br>Response · Resilience</span></a>
-                  <a class="xe-p" data-s="4" href="pillar-govern.html"><div class="ic">⚖</div><b>YAS GOVERN</b><strong>Authority, Policy &amp; Control</strong><span>Capability Passport<br>Authority Graph · HVT SWITCH<br>Decision Validity · Reversibility</span></a>
+                  <a class="xe-p" data-s="1" href="pillar-connect.html">
+                    <div class="ic">⛓</div><b>YAS CONNECT</b><strong>Universal Connectivity</strong><span>People ·
+                      Systems · Devices<br>Apps · Cloud · Satellite</span>
+                  </a>
+                  <a class="xe-p" data-s="7" href="pillar-proof.html">
+                    <div class="ic">✔</div><b>YAS PROOF</b><strong>Evidence &amp; Assurance</strong><span>Verification ·
+                      Audit<br>Traceability · Certification<br>Compliance</span>
+                  </a>
+                  <div class="xe-p" data-s="2">
+                    <div class="ic">▤</div><b>YAS DATABASE</b><strong>Trusted Data Foundation</strong><span>Ingestion ·
+                      Integration<br>Processing · Knowledge<br>Real-time · Sovereign</span>
+                  </div>
+                  <a class="xe-p" data-s="6" href="pillar-rabadan.html">
+                    <div class="ic">✦</div><b>YAS RABDAAN</b><strong>Sovereign Space &amp;
+                      Communication</strong><span>Satellite · Remote Sites<br>Global Coverage · Resilient<br>Secure ·
+                      Always-On</span>
+                  </a>
+                  <a class="xe-p" data-s="3" href="pillar-enterprise.html">
+                    <div class="ic">▥</div><b>YAS ENTERPRISE</b><strong>Applications &amp; Operations</strong><span>ERP
+                      · CRM · SCM · Finance<br>HR · Assets · Workflows<br>AI Operations</span>
+                  </a>
+                  <a class="xe-p" data-s="5" href="pillar-cybersecurity.html">
+                    <div class="ic">⛨</div><b>YAS CYBERSECURITY</b><strong>End-to-End
+                      Protection</strong><span>Zero-Trust · PQC · Encryption<br>Identity · Threat Monitoring<br>Response
+                      · Resilience</span>
+                  </a>
+                  <a class="xe-p" data-s="4" href="pillar-govern.html">
+                    <div class="ic">⚖</div><b>YAS GOVERN</b><strong>Authority, Policy &amp;
+                      Control</strong><span>Capability Passport<br>Authority Graph · HVT SWITCH<br>Decision Validity ·
+                      Reversibility</span>
+                  </a>
                 </div>
-        <div class="xe-box">
-          <h4>Key Benefits</h4>
-          <ul class="xe-ben" style="margin-top:10px">
-            <li>One Ecosystem, Seven Pillars</li>
-            <li>Faster Execution &amp; Lower Cost</li>
-            <li>Connects Digital, Human and Physical</li>
-            <li>Verified and Auditable Outcomes</li>
-            <li>Works Anywhere<small>(UAE · India · USA · Global)</small></li>
-            <li>Scalable Across Industries</li>
-            <li>Sovereign, Secure and Compliant<small>(ISO/IEC 27001 · NIS2 · UAE Policy · PQC)</small></li>
-            <li>Future-Ready<small>(AI · Space · Devices · Enterprise · Global Operations)</small></li>
-          </ul>
-        </div>
-        <div class="xe-box">
-          <h4>Applicable Sectors</h4>
-          <div class="xe-sec" style="margin-top:10px">
-            <div><i>⌂</i>Government &amp; Public</div>
-            <div><i>⚡</i>Energy (Oil &amp; Gas)</div>
-            <div><i>✈︎</i>Aviation &amp; Space</div>
-            <div><i>⛨</i>Defence &amp; Security</div>
-            <div><i>▤</i>Logistics &amp; Supply Chain</div>
-            <div><i>◈</i>Finance &amp; Insurance</div>
-            <div><i>✚</i>Healthcare &amp; Life Sciences</div>
-            <div><i>▥</i>Smart Cities</div>
-            <div><i>⚙</i>Manufacturing &amp; Industry</div>
-          </div>
-        </div>
-            
+                <div class="xe-box">
+                  <h4>Key Benefits</h4>
+                  <ul class="xe-ben" style="margin-top:10px">
+                    <li>One Ecosystem, Seven Pillars</li>
+                    <li>Faster Execution &amp; Lower Cost</li>
+                    <li>Connects Digital, Human and Physical</li>
+                    <li>Verified and Auditable Outcomes</li>
+                    <li>Works Anywhere<small>(UAE · India · USA · Global)</small></li>
+                    <li>Scalable Across Industries</li>
+                    <li>Sovereign, Secure and Compliant<small>(ISO/IEC 27001 · NIS2 · UAE Policy · PQC)</small></li>
+                    <li>Future-Ready<small>(AI · Space · Devices · Enterprise · Global Operations)</small></li>
+                  </ul>
+                </div>
+                <div class="xe-box">
+                  <h4>Applicable Sectors</h4>
+                  <div class="xe-sec" style="margin-top:10px">
+                    <div><i>⌂</i>Government &amp; Public</div>
+                    <div><i>⚡</i>Energy (Oil &amp; Gas)</div>
+                    <div><i>✈︎</i>Aviation &amp; Space</div>
+                    <div><i>⛨</i>Defence &amp; Security</div>
+                    <div><i>▤</i>Logistics &amp; Supply Chain</div>
+                    <div><i>◈</i>Finance &amp; Insurance</div>
+                    <div><i>✚</i>Healthcare &amp; Life Sciences</div>
+                    <div><i>▥</i>Smart Cities</div>
+                    <div><i>⚙</i>Manufacturing &amp; Industry</div>
+                  </div>
+                </div>
+
               </div>
 
               <!-- RIGHT -->
               <div class="xe-right">
                 <div class="xe-box">
                   <div class="xe-steps">
-                    <div class="xe-st xe-ci"><i>∞</i><div><b>INTERLINK™</b><em>The Universal Connection Fabric</em><span>Discover · Map · Configure · Connect · Orchestrate · Verify</span></div></div>
-                    <div class="xe-st xe-ci"><i>✦</i><div><b>Sky Rabdaan™</b><em>Sovereign Satellite Network</em><span>Global · Secured · Low Latency · Remote Access</span></div></div>
-                    <div class="xe-st xe-ci"><i>⌁</i><div><b>iHead™</b><em>Field &amp; Device Connectivity</em><span>Any Device · Any Site · Anywhere · Operate · Control · Collect · Execute</span></div></div>
-                    <div class="xe-st xe-ci"><i>⚖</i><div><b>Governed A.I</b><em>Every agent action controlled</em><span>Authorize · Limit · Hold · Revoke · Audit</span></div></div>
-                    <div class="xe-st xe-ci"><i>⇄</i><div><b>Fragmented to Unfragmented</b><em>One connected ecosystem</em><span>Legacy systems, data and routes unified through Interlink</span></div></div>
-                    <div class="xe-st xe-ci"><i>✺</i><div><b>Enterprise A.I Intelligence</b><em>Intelligence across the enterprise</em><span>AI on a trusted data foundation, across ERP, CRM, operations and field</span></div></div>
+                    <div class="xe-st xe-ci"><i>∞</i>
+                      <div><b>INTERLINK™</b><em>The Universal Connection Fabric</em><span>Discover · Map · Configure ·
+                          Connect · Orchestrate · Verify</span></div>
+                    </div>
+                    <div class="xe-st xe-ci"><i>✦</i>
+                      <div><b>Sky Rabdaan™</b><em>Sovereign Satellite Network</em><span>Global · Secured · Low Latency ·
+                          Remote Access</span></div>
+                    </div>
+                    <div class="xe-st xe-ci"><i>⌁</i>
+                      <div><b>iHead™</b><em>Field &amp; Device Connectivity</em><span>Any Device · Any Site · Anywhere ·
+                          Operate · Control · Collect · Execute</span></div>
+                    </div>
+                    <div class="xe-st xe-ci"><i>⚖</i>
+                      <div><b>Governed A.I</b><em>Every agent action controlled</em><span>Authorize · Limit · Hold ·
+                          Revoke · Audit</span></div>
+                    </div>
+                    <div class="xe-st xe-ci"><i>⇄</i>
+                      <div><b>Fragmented to Unfragmented</b><em>One connected ecosystem</em><span>Legacy systems, data
+                          and routes unified through Interlink</span></div>
+                    </div>
+                    <div class="xe-st xe-ci"><i>✺</i>
+                      <div><b>Enterprise A.I Intelligence</b><em>Intelligence across the enterprise</em><span>AI on a
+                          trusted data foundation, across ERP, CRM, operations and field</span></div>
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
 
-            <div class="xe-foot"><b>A Unified, Sovereign and Scalable Ecosystem</b> — Connecting Intelligence, Data, Space and the Physical World to Deliver Verified Outcomes.</div>
+            <div class="xe-foot"><b>A Unified, Sovereign and Scalable Ecosystem</b> — Connecting Intelligence, Data,
+              Space and the Physical World to Deliver Verified Outcomes.</div>
           </div>
         </div>
         <script>
@@ -2381,7 +4040,10 @@
             </div>
           </div>
         </div>
-        <div data-reveal style="margin-top:24px;text-align:center"><a href="autonomous.html" style="display:inline-block;padding:12px 24px;border:1px solid rgba(var(--cyan-rgb),.5);border-radius:999px;color:var(--cyan);font:500 13px var(--mono);letter-spacing:.08em">EXPLORE AUTONOMOUS CONTROL →</a></div>
+        <div data-reveal style="margin-top:24px;text-align:center"><a
+            href="https://7x-platform-production.up.railway.app/7x/space-defence.html#drones"
+            style="display:inline-block;padding:12px 24px;border:1px solid rgba(var(--cyan-rgb),.5);border-radius:999px;color:var(--cyan);font:500 13px var(--mono);letter-spacing:.08em">EXPLORE
+            AUTONOMOUS CONTROL →</a></div>
       </div>
     </section>
 
@@ -2414,7 +4076,10 @@
               simulation</span></div>
         </div>
 
-        <div data-reveal style="margin:20px 0;text-align:center"><a href="yas-box.html" style="display:inline-block;padding:12px 24px;border:1px solid rgba(var(--cyan-rgb),.5);border-radius:999px;color:var(--cyan);font:500 13px var(--mono);letter-spacing:.08em">EXPLORE YAS BOX →</a></div>
+        <div data-reveal style="margin:20px 0;text-align:center"><a
+            href="https://7x-platform-production.up.railway.app/7x/space-defence.html#yasbox"
+            style="display:inline-block;padding:12px 24px;border:1px solid rgba(var(--cyan-rgb),.5);border-radius:999px;color:var(--cyan);font:500 13px var(--mono);letter-spacing:.08em">EXPLORE
+            YAS BOX →</a></div>
 
         <div class="grid-3">
           <article class="card" data-reveal>
@@ -2565,8 +4230,11 @@
             <div class="hud-sub">Defending UAE and the world</div>
           </div>
         </div>
-        <div data-reveal style="margin-top:24px;text-align:center"><a href="defence.html" style="display:inline-block;padding:12px 24px;margin:6px;border:1px solid rgba(var(--cyan-rgb),.5);border-radius:999px;color:var(--cyan);font:500 13px var(--mono);letter-spacing:.08em">DEFENCE USE CASE →</a><a href="yas-box.html" style="display:inline-block;padding:12px 24px;margin:6px;border:1px solid rgba(var(--cyan-rgb),.5);border-radius:999px;color:var(--cyan);font:500 13px var(--mono);letter-spacing:.08em">YAS BOX →</a></div>
-      </div>
+        <div data-reveal style="margin-top:24px;text-align:center"><a
+            href="https://7x-platform-production.up.railway.app/7x/space-defence.html#energy"
+            style="display:inline-block;padding:12px 24px;margin:6px;border:1px solid rgba(var(--cyan-rgb),.5);border-radius:999px;color:var(--cyan);font:500 13px var(--mono);letter-spacing:.08em">DEFENCE
+            USE CASE →</a>
+        </div>
     </section>
 
     <!-- 6. FOUNDER -->
@@ -2579,10 +4247,14 @@
             <img src="salem-al-shamsi.jpg" alt="Salem Al Shamsi, Founder &amp; Chairman"
               style="width:300px;height:300px;object-fit:cover;border-radius:16px;border:1px solid rgba(158,231,255,.35);box-shadow:0 0 36px rgba(158,231,255,.16);flex:none">
             <div style="flex:1;min-width:260px;display:flex;flex-direction:column;gap:18px">
-              <blockquote class="quote" style="margin-top:0">&ldquo;Humanity is at risk. We are building this as a gift to the world.&rdquo;</blockquote>
+              <blockquote class="quote" style="margin-top:0">&ldquo;Humanity is at risk. We are building this as a gift
+                to the world.&rdquo;</blockquote>
               <div style="padding-left:20px;border-left:2px solid var(--cyan)">
-                <div style="font-size:24px;font-weight:600;color:#fff;letter-spacing:-.01em;line-height:1.2">Salem Al Shamsi</div>
-                <div class="mono" style="font-size:13px;letter-spacing:.14em;color:var(--cyan);text-transform:uppercase;margin-top:6px">Founder &amp; Chairman</div>
+                <div style="font-size:24px;font-weight:600;color:#fff;letter-spacing:-.01em;line-height:1.2">Salem Al
+                  Shamsi</div>
+                <div class="mono"
+                  style="font-size:13px;letter-spacing:.14em;color:var(--cyan);text-transform:uppercase;margin-top:6px">
+                  Founder &amp; Chairman</div>
               </div>
             </div>
           </div>
@@ -2598,7 +4270,7 @@
               <div class="stat" style="display:flex;flex-direction:column;gap:6px">
                 <span class="mono" style="font-size:10px;letter-spacing:.14em;color:var(--cyan)">01 // PATENTS</span>
                 <b style="font-size:28px;color:#fff;line-height:1.1;white-space:nowrap"><span
-                    data-count="9">0</span>+</b>
+                    data-count="9"></span>+</b>
                 <span style="font-size:13px;color:var(--muted)">Registered AI, space &amp; defence patents</span>
                 <div
                   style="height:2px;background:linear-gradient(90deg,var(--cyan),transparent);margin-top:auto;opacity:.7">
@@ -2636,64 +4308,227 @@
         <div class="sec-head" data-reveal>
           <div class="eyebrow">Ecosystem · Trust</div>
           <h2>Partners &amp; Compliance</h2>
-          <p class="lede">Built to run across sovereign and global cloud infrastructure, leading AI models, and strict international standards.</p>
+          <p class="lede">Built to run across sovereign and global cloud infrastructure, leading AI models, and strict
+            international standards.</p>
 
           <div class="pc-tabs" role="tablist" aria-label="Partners and compliance">
-            <button class="pc-tab" role="tab" id="pcT0" aria-selected="true" aria-controls="pcP0" data-t="0"><i>01</i>Cloud</button>
-            <button class="pc-tab" role="tab" id="pcT1" aria-selected="false" aria-controls="pcP1" data-t="1" tabindex="-1"><i>02</i>A.I Models</button>
-            <button class="pc-tab" role="tab" id="pcT2" aria-selected="false" aria-controls="pcP2" data-t="2" tabindex="-1"><i>03</i>Compliance</button>
+            <button class="pc-tab" role="tab" id="pcT0" aria-selected="true" aria-controls="pcP0"
+              data-t="0"><i>01</i>Cloud</button>
+            <button class="pc-tab" role="tab" id="pcT1" aria-selected="false" aria-controls="pcP1" data-t="1"
+              tabindex="-1"><i>02</i>A.I Models</button>
+            <button class="pc-tab" role="tab" id="pcT2" aria-selected="false" aria-controls="pcP2" data-t="2"
+              tabindex="-1"><i>03</i>Compliance</button>
           </div>
         </div>
 
         <div class="fx-frame pc-stage" data-reveal style="margin-top:0">
           <div class="fx-hud-bar">
-            <span class="fx-live-wrap"><span class="fx-live"></span><span id="pcBarL">CLOUD PROVIDERS · PARTNERS</span></span>
+            <span class="fx-live-wrap"><span class="fx-live"></span><span id="pcBarL">CLOUD PROVIDERS ·
+                PARTNERS</span></span>
             <span class="dim" id="pcBarR">INFRASTRUCTURE</span>
           </div>
 
           <div class="fx-body">
             <!-- CLOUD -->
-            <div class="pc-panel" id="pcP0" role="tabpanel" aria-labelledby="pcT0" data-l="CLOUD PROVIDERS · PARTNERS" data-r="INFRASTRUCTURE">
+            <div class="pc-panel" id="pcP0" role="tabpanel" aria-labelledby="pcT0" data-l="CLOUD PROVIDERS · PARTNERS"
+              data-r="INFRASTRUCTURE">
               <div class="pc-intro">
-                <p>Run 7X where your data has to live: in a sovereign region, a private tenancy, or across several clouds at once.</p>
+                <p>Run 7X where your data has to live: in a sovereign region, a private tenancy, or across several
+                  clouds at once.</p>
                 <span class="mono">Tap a card for detail</span>
               </div>
               <div class="pc-grid">
-                <button class="pc-card" style="--i:0"><div class="pc-top"><span class="pc-logo"><img src="https://www.google.com/s2/favicons?domain=aws.amazon.com&sz=64" alt="" width="24" height="24"></span><span class="pc-tag"><span class="fx-live"></span>Cloud</span></div><div class="pc-name">AWS</div><div class="pc-role">Global compute, storage and regional footprint.</div><div class="pc-detail">Deploy 7X workloads into your own AWS account and region, keeping data and keys under your control.</div><div class="pc-more"><span>Details</span><b>+</b></div></button>
-                <button class="pc-card" style="--i:1"><div class="pc-top"><span class="pc-logo"><img src="https://www.google.com/s2/favicons?domain=cloud.google.com&sz=64" alt="" width="24" height="24"></span><span class="pc-tag"><span class="fx-live"></span>Cloud</span></div><div class="pc-name">Google Cloud</div><div class="pc-role">Data, analytics and AI-ready infrastructure.</div><div class="pc-detail">Run alongside your existing analytics and data platforms without moving records out of your boundary.</div><div class="pc-more"><span>Details</span><b>+</b></div></button>
-                <button class="pc-card" style="--i:2"><div class="pc-top"><span class="pc-logo"><img src="https://www.google.com/s2/favicons?domain=azure.microsoft.com&sz=64" alt="" width="24" height="24"></span><span class="pc-tag"><span class="fx-live"></span>Cloud</span></div><div class="pc-name">Microsoft Azure</div><div class="pc-role">Enterprise and government-grade cloud.</div><div class="pc-detail">Fits organisations already standardised on Microsoft identity, tooling and governance.</div><div class="pc-more"><span>Details</span><b>+</b></div></button>
-                <button class="pc-card" style="--i:3"><div class="pc-top"><span class="pc-logo"><img src="https://www.google.com/s2/favicons?domain=oracle.com&sz=64" alt="" width="24" height="24"></span><span class="pc-tag"><span class="fx-live"></span>Cloud</span></div><div class="pc-name">Oracle Cloud</div><div class="pc-role">Databases and ERP-adjacent workloads.</div><div class="pc-detail">A natural home when the enterprise records 7X works on already sit in Oracle systems.</div><div class="pc-more"><span>Details</span><b>+</b></div></button>
-                <button class="pc-card" style="--i:4"><div class="pc-top"><span class="pc-logo"><img src="https://www.google.com/s2/favicons?domain=cloudflare.com&sz=64" alt="" width="24" height="24"></span><span class="pc-tag"><span class="fx-live"></span>Edge</span></div><div class="pc-name">Cloudflare</div><div class="pc-role">Edge network, delivery and protection.</div><div class="pc-detail">Puts a fast, protected edge in front of the ecosystem for users and sites everywhere.</div><div class="pc-more"><span>Details</span><b>+</b></div></button>
+                <button class="pc-card" style="--i:0">
+                  <div class="pc-top"><span class="pc-logo"><img
+                        src="https://www.google.com/s2/favicons?domain=aws.amazon.com&sz=64" alt="" width="24"
+                        height="24"></span><span class="pc-tag"><span class="fx-live"></span>Cloud</span></div>
+                  <div class="pc-name">AWS</div>
+                  <div class="pc-role">Global compute, storage and regional footprint.</div>
+                  <div class="pc-detail">Deploy 7X workloads into your own AWS account and region, keeping data and keys
+                    under your control.</div>
+                  <div class="pc-more"><span>Details</span><b>+</b></div>
+                </button>
+                <button class="pc-card" style="--i:1">
+                  <div class="pc-top"><span class="pc-logo"><img
+                        src="https://www.google.com/s2/favicons?domain=cloud.google.com&sz=64" alt="" width="24"
+                        height="24"></span><span class="pc-tag"><span class="fx-live"></span>Cloud</span></div>
+                  <div class="pc-name">Google Cloud</div>
+                  <div class="pc-role">Data, analytics and AI-ready infrastructure.</div>
+                  <div class="pc-detail">Run alongside your existing analytics and data platforms without moving records
+                    out of your boundary.</div>
+                  <div class="pc-more"><span>Details</span><b>+</b></div>
+                </button>
+                <button class="pc-card" style="--i:2">
+                  <div class="pc-top"><span class="pc-logo"><img
+                        src="https://www.google.com/s2/favicons?domain=azure.microsoft.com&sz=64" alt="" width="24"
+                        height="24"></span><span class="pc-tag"><span class="fx-live"></span>Cloud</span></div>
+                  <div class="pc-name">Microsoft Azure</div>
+                  <div class="pc-role">Enterprise and government-grade cloud.</div>
+                  <div class="pc-detail">Fits organisations already standardised on Microsoft identity, tooling and
+                    governance.</div>
+                  <div class="pc-more"><span>Details</span><b>+</b></div>
+                </button>
+                <button class="pc-card" style="--i:3">
+                  <div class="pc-top"><span class="pc-logo"><img
+                        src="https://www.google.com/s2/favicons?domain=oracle.com&sz=64" alt="" width="24"
+                        height="24"></span><span class="pc-tag"><span class="fx-live"></span>Cloud</span></div>
+                  <div class="pc-name">Oracle Cloud</div>
+                  <div class="pc-role">Databases and ERP-adjacent workloads.</div>
+                  <div class="pc-detail">A natural home when the enterprise records 7X works on already sit in Oracle
+                    systems.</div>
+                  <div class="pc-more"><span>Details</span><b>+</b></div>
+                </button>
+                <button class="pc-card" style="--i:4">
+                  <div class="pc-top"><span class="pc-logo"><img
+                        src="https://www.google.com/s2/favicons?domain=cloudflare.com&sz=64" alt="" width="24"
+                        height="24"></span><span class="pc-tag"><span class="fx-live"></span>Edge</span></div>
+                  <div class="pc-name">Cloudflare</div>
+                  <div class="pc-role">Edge network, delivery and protection.</div>
+                  <div class="pc-detail">Puts a fast, protected edge in front of the ecosystem for users and sites
+                    everywhere.</div>
+                  <div class="pc-more"><span>Details</span><b>+</b></div>
+                </button>
               </div>
             </div>
 
             <!-- AI -->
-            <div class="pc-panel" id="pcP1" role="tabpanel" aria-labelledby="pcT1" data-l="A.I. COMPANIES · PARTNERS" data-r="FOUNDATION MODELS" hidden>
+            <div class="pc-panel" id="pcP1" role="tabpanel" aria-labelledby="pcT1" data-l="A.I. COMPANIES · PARTNERS"
+              data-r="FOUNDATION MODELS" hidden>
               <div class="pc-intro">
-                <p>One governed model list. Pick the right model per task, and keep sensitive work inside your boundary.</p>
+                <p>One governed model list. Pick the right model per task, and keep sensitive work inside your boundary.
+                </p>
                 <span class="mono">Tap a card for detail</span>
               </div>
               <div class="pc-grid">
-                <button class="pc-card" style="--i:0"><div class="pc-top"><span class="pc-logo"><img src="https://www.google.com/s2/favicons?domain=openai.com&sz=64" alt="" width="24" height="24"></span><span class="pc-tag"><span class="fx-live"></span>Model</span></div><div class="pc-name">OpenAI</div><div class="pc-role">General-purpose frontier models.</div><div class="pc-detail">Available through the model governor, with policy deciding which data may reach which model.</div><div class="pc-more"><span>Details</span><b>+</b></div></button>
-                <button class="pc-card" style="--i:1"><div class="pc-top"><span class="pc-logo"><img src="https://www.google.com/s2/favicons?domain=anthropic.com&sz=64" alt="" width="24" height="24"></span><span class="pc-tag"><span class="fx-live"></span>Model</span></div><div class="pc-name">Anthropic</div><div class="pc-role">Reasoning, long documents and careful agents.</div><div class="pc-detail">Suited to analysis of long records and agent work where cited, checkable answers matter.</div><div class="pc-more"><span>Details</span><b>+</b></div></button>
-                <button class="pc-card" style="--i:2"><div class="pc-top"><span class="pc-logo"><img src="https://www.google.com/s2/favicons?domain=deepmind.google&sz=64" alt="" width="24" height="24"></span><span class="pc-tag"><span class="fx-live"></span>Model</span></div><div class="pc-name">Google DeepMind</div><div class="pc-role">Multimodal and research-grade models.</div><div class="pc-detail">Strong for mixed inputs such as imagery, documents and sensor data.</div><div class="pc-more"><span>Details</span><b>+</b></div></button>
-                <button class="pc-card" style="--i:3"><div class="pc-top"><span class="pc-logo"><img src="https://www.google.com/s2/favicons?domain=mistral.ai&sz=64" alt="" width="24" height="24"></span><span class="pc-tag"><span class="fx-live"></span>Model</span></div><div class="pc-name">Mistral AI</div><div class="pc-role">Efficient open-weight options.</div><div class="pc-detail">Models you can host privately, so sensitive prompts never leave your environment.</div><div class="pc-more"><span>Details</span><b>+</b></div></button>
-                <button class="pc-card" style="--i:4"><div class="pc-top"><span class="pc-logo"><img src="https://www.google.com/s2/favicons?domain=nvidia.com&sz=64" alt="" width="24" height="24"></span><span class="pc-tag"><span class="fx-live"></span>Compute</span></div><div class="pc-name">NVIDIA</div><div class="pc-role">GPU compute behind the models.</div><div class="pc-detail">The acceleration layer for private, on-premise and sovereign model hosting.</div><div class="pc-more"><span>Details</span><b>+</b></div></button>
+                <button class="pc-card" style="--i:0">
+                  <div class="pc-top"><span class="pc-logo"><img
+                        src="https://www.google.com/s2/favicons?domain=openai.com&sz=64" alt="" width="24"
+                        height="24"></span><span class="pc-tag"><span class="fx-live"></span>Model</span></div>
+                  <div class="pc-name">OpenAI</div>
+                  <div class="pc-role">General-purpose frontier models.</div>
+                  <div class="pc-detail">Available through the model governor, with policy deciding which data may reach
+                    which model.</div>
+                  <div class="pc-more"><span>Details</span><b>+</b></div>
+                </button>
+                <button class="pc-card" style="--i:1">
+                  <div class="pc-top"><span class="pc-logo"><img
+                        src="https://www.google.com/s2/favicons?domain=anthropic.com&sz=64" alt="" width="24"
+                        height="24"></span><span class="pc-tag"><span class="fx-live"></span>Model</span></div>
+                  <div class="pc-name">Anthropic</div>
+                  <div class="pc-role">Reasoning, long documents and careful agents.</div>
+                  <div class="pc-detail">Suited to analysis of long records and agent work where cited, checkable
+                    answers matter.</div>
+                  <div class="pc-more"><span>Details</span><b>+</b></div>
+                </button>
+                <button class="pc-card" style="--i:2">
+                  <div class="pc-top"><span class="pc-logo"><img
+                        src="https://www.google.com/s2/favicons?domain=deepmind.google&sz=64" alt="" width="24"
+                        height="24"></span><span class="pc-tag"><span class="fx-live"></span>Model</span></div>
+                  <div class="pc-name">Google DeepMind</div>
+                  <div class="pc-role">Multimodal and research-grade models.</div>
+                  <div class="pc-detail">Strong for mixed inputs such as imagery, documents and sensor data.</div>
+                  <div class="pc-more"><span>Details</span><b>+</b></div>
+                </button>
+                <button class="pc-card" style="--i:3">
+                  <div class="pc-top"><span class="pc-logo"><img
+                        src="https://www.google.com/s2/favicons?domain=mistral.ai&sz=64" alt="" width="24"
+                        height="24"></span><span class="pc-tag"><span class="fx-live"></span>Model</span></div>
+                  <div class="pc-name">Mistral AI</div>
+                  <div class="pc-role">Efficient open-weight options.</div>
+                  <div class="pc-detail">Models you can host privately, so sensitive prompts never leave your
+                    environment.</div>
+                  <div class="pc-more"><span>Details</span><b>+</b></div>
+                </button>
+                <button class="pc-card" style="--i:4">
+                  <div class="pc-top"><span class="pc-logo"><img
+                        src="https://www.google.com/s2/favicons?domain=nvidia.com&sz=64" alt="" width="24"
+                        height="24"></span><span class="pc-tag"><span class="fx-live"></span>Compute</span></div>
+                  <div class="pc-name">NVIDIA</div>
+                  <div class="pc-role">GPU compute behind the models.</div>
+                  <div class="pc-detail">The acceleration layer for private, on-premise and sovereign model hosting.
+                  </div>
+                  <div class="pc-more"><span>Details</span><b>+</b></div>
+                </button>
               </div>
             </div>
 
             <!-- COMPLIANCE -->
-            <div class="pc-panel" id="pcP2" role="tabpanel" aria-labelledby="pcT2" data-l="COMPLIANCE &amp; STANDARDS" data-r="VERIFIED" hidden>
+            <div class="pc-panel" id="pcP2" role="tabpanel" aria-labelledby="pcT2" data-l="COMPLIANCE &amp; STANDARDS"
+              data-r="VERIFIED" hidden>
               <div class="pc-intro">
-                <p>The standards the ecosystem is built to meet, from information security to AI risk and UAE national requirements.</p>
+                <p>The standards the ecosystem is built to meet, from information security to AI risk and UAE national
+                  requirements.</p>
                 <span class="mono">Tap a card for detail</span>
               </div>
               <div class="pc-grid">
-                <button class="pc-card" style="--i:0"><div class="pc-top"><span class="pc-logo"><svg class="pc-shield" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3.5 9.5h17M3.5 14.5h17"/></svg></span><span class="pc-tag pc-ok"><span class="fx-live" style="background:#4ade80;box-shadow:0 0 10px #4ade80"></span>Security</span></div><div class="pc-name">ISO/IEC 27001</div><div class="pc-role">Information security management.</div><div class="pc-detail">International standard for systematically managing and protecting sensitive information.</div><div class="pc-more"><span>Details</span><b>+</b></div></button>
-                <button class="pc-card" style="--i:1"><div class="pc-top"><span class="pc-logo"><svg class="pc-shield" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M9.5 12l1.8 1.8 3.5-3.5"/></svg></span><span class="pc-tag pc-ok"><span class="fx-live" style="background:#4ade80;box-shadow:0 0 10px #4ade80"></span>Controls</span></div><div class="pc-name">SOC 2 Type II</div><div class="pc-role">Service controls, tested over time.</div><div class="pc-detail">An independent audit of security, availability and confidentiality controls in operation.</div><div class="pc-more"><span>Details</span><b>+</b></div></button>
-                <button class="pc-card" style="--i:2"><div class="pc-top"><span class="pc-logo"><svg class="pc-shield" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" stroke-dasharray="2 3"/><rect x="8.5" y="11" width="7" height="5" rx="1"/><path d="M10 11V9a2 2 0 1 1 4 0v2"/></svg></span><span class="pc-tag pc-ok"><span class="fx-live" style="background:#4ade80;box-shadow:0 0 10px #4ade80"></span>Privacy</span></div><div class="pc-name">GDPR</div><div class="pc-role">European data protection.</div><div class="pc-detail">Rules for how personal data is collected, stored, moved and erased.</div><div class="pc-more"><span>Details</span><b>+</b></div></button>
-                <button class="pc-card" style="--i:3"><div class="pc-top"><span class="pc-logo"><svg class="pc-shield" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2"/><circle cx="6" cy="17" r="2"/><circle cx="18" cy="17" r="2"/><path d="M12 7v4m0 0l-4.5 4.5M12 11l4.5 4.5"/></svg></span><span class="pc-tag pc-ok"><span class="fx-live" style="background:#4ade80;box-shadow:0 0 10px #4ade80"></span>A.I Risk</span></div><div class="pc-name">NIST AI RMF</div><div class="pc-role">Managing risk in A.I systems.</div><div class="pc-detail">A framework for governing, mapping, measuring and managing A.I risk.</div><div class="pc-more"><span>Details</span><b>+</b></div></button>
-                <button class="pc-card" style="--i:4"><div class="pc-top"><span class="pc-logo"><svg class="pc-shield" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3Z"/><polygon points="12 8 13.5 11.5 17 12 13.5 12.5 12 16 10.5 12.5 7 12 10.5 11.5"/></svg></span><span class="pc-tag pc-ok"><span class="fx-live" style="background:#4ade80;box-shadow:0 0 10px #4ade80"></span>UAE</span></div><div class="pc-name">UAE NESA / IA</div><div class="pc-role">National information assurance.</div><div class="pc-detail">UAE requirements for protecting national and critical information systems.</div><div class="pc-more"><span>Details</span><b>+</b></div></button>
+                <button class="pc-card" style="--i:0">
+                  <div class="pc-top"><span class="pc-logo"><svg class="pc-shield" viewBox="0 0 24 24" fill="none"
+                        stroke="#4ade80" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="9" />
+                        <ellipse cx="12" cy="12" rx="4" ry="9" />
+                        <path d="M3.5 9.5h17M3.5 14.5h17" />
+                      </svg></span><span class="pc-tag pc-ok"><span class="fx-live"
+                        style="background:#4ade80;box-shadow:0 0 10px #4ade80"></span>Security</span></div>
+                  <div class="pc-name">ISO/IEC 27001</div>
+                  <div class="pc-role">Information security management.</div>
+                  <div class="pc-detail">International standard for systematically managing and protecting sensitive
+                    information.</div>
+                  <div class="pc-more"><span>Details</span><b>+</b></div>
+                </button>
+                <button class="pc-card" style="--i:1">
+                  <div class="pc-top"><span class="pc-logo"><svg class="pc-shield" viewBox="0 0 24 24" fill="none"
+                        stroke="#4ade80" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="9" />
+                        <circle cx="12" cy="12" r="5" />
+                        <path d="M9.5 12l1.8 1.8 3.5-3.5" />
+                      </svg></span><span class="pc-tag pc-ok"><span class="fx-live"
+                        style="background:#4ade80;box-shadow:0 0 10px #4ade80"></span>Controls</span></div>
+                  <div class="pc-name">SOC 2 Type II</div>
+                  <div class="pc-role">Service controls, tested over time.</div>
+                  <div class="pc-detail">An independent audit of security, availability and confidentiality controls in
+                    operation.</div>
+                  <div class="pc-more"><span>Details</span><b>+</b></div>
+                </button>
+                <button class="pc-card" style="--i:2">
+                  <div class="pc-top"><span class="pc-logo"><svg class="pc-shield" viewBox="0 0 24 24" fill="none"
+                        stroke="#4ade80" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="9" stroke-dasharray="2 3" />
+                        <rect x="8.5" y="11" width="7" height="5" rx="1" />
+                        <path d="M10 11V9a2 2 0 1 1 4 0v2" />
+                      </svg></span><span class="pc-tag pc-ok"><span class="fx-live"
+                        style="background:#4ade80;box-shadow:0 0 10px #4ade80"></span>Privacy</span></div>
+                  <div class="pc-name">GDPR</div>
+                  <div class="pc-role">European data protection.</div>
+                  <div class="pc-detail">Rules for how personal data is collected, stored, moved and erased.</div>
+                  <div class="pc-more"><span>Details</span><b>+</b></div>
+                </button>
+                <button class="pc-card" style="--i:3">
+                  <div class="pc-top"><span class="pc-logo"><svg class="pc-shield" viewBox="0 0 24 24" fill="none"
+                        stroke="#4ade80" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="5" r="2" />
+                        <circle cx="6" cy="17" r="2" />
+                        <circle cx="18" cy="17" r="2" />
+                        <path d="M12 7v4m0 0l-4.5 4.5M12 11l4.5 4.5" />
+                      </svg></span><span class="pc-tag pc-ok"><span class="fx-live"
+                        style="background:#4ade80;box-shadow:0 0 10px #4ade80"></span>A.I Risk</span></div>
+                  <div class="pc-name">NIST AI RMF</div>
+                  <div class="pc-role">Managing risk in A.I systems.</div>
+                  <div class="pc-detail">A framework for governing, mapping, measuring and managing A.I risk.</div>
+                  <div class="pc-more"><span>Details</span><b>+</b></div>
+                </button>
+                <button class="pc-card" style="--i:4">
+                  <div class="pc-top"><span class="pc-logo"><svg class="pc-shield" viewBox="0 0 24 24" fill="none"
+                        stroke="#4ade80" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3Z" />
+                        <polygon points="12 8 13.5 11.5 17 12 13.5 12.5 12 16 10.5 12.5 7 12 10.5 11.5" />
+                      </svg></span><span class="pc-tag pc-ok"><span class="fx-live"
+                        style="background:#4ade80;box-shadow:0 0 10px #4ade80"></span>UAE</span></div>
+                  <div class="pc-name">UAE NESA / IA</div>
+                  <div class="pc-role">National information assurance.</div>
+                  <div class="pc-detail">UAE requirements for protecting national and critical information systems.
+                  </div>
+                  <div class="pc-more"><span>Details</span><b>+</b></div>
+                </button>
               </div>
             </div>
           </div>
@@ -2704,12 +4539,29 @@
 
         <div class="pc-chain" data-reveal>
           <svg viewBox="0 0 760 110" fill="none" role="img" aria-label="Trust chain: cloud, models, standards, proof">
-            <line x1="90" y1="44" x2="670" y2="44" stroke="rgba(158,231,255,.5)" stroke-width="1.4" class="dash-flow"/>
-            <g class="node"><rect x="20" y="20" width="140" height="48" rx="4"/><text x="90" y="40" text-anchor="middle" fill="#fff" font-size="11">CLOUD</text><text x="90" y="56" text-anchor="middle" fill="#a7a6a6" font-size="9">sovereign or global</text></g>
-            <g class="node"><rect x="200" y="20" width="140" height="48" rx="4"/><text x="270" y="40" text-anchor="middle" fill="#fff" font-size="11">MODELS</text><text x="270" y="56" text-anchor="middle" fill="#a7a6a6" font-size="9">governed list</text></g>
-            <g class="node"><rect x="420" y="20" width="140" height="48" rx="4"/><text x="490" y="40" text-anchor="middle" fill="#9ee7ff" font-size="11">STANDARDS</text><text x="490" y="56" text-anchor="middle" fill="#a7a6a6" font-size="9">checked against</text></g>
-            <g class="node"><rect x="600" y="20" width="140" height="48" rx="4"/><text x="670" y="40" text-anchor="middle" fill="#fff" font-size="11">PROOF</text><text x="670" y="56" text-anchor="middle" fill="#a7a6a6" font-size="9">verifiable record</text></g>
-            <text x="380" y="98" text-anchor="middle" fill="#a7a6a6" font-size="10" letter-spacing="1.4">WHERE IT RUNS · WHAT IT USES · WHAT IT MEETS · HOW IT PROVES IT</text>
+            <line x1="90" y1="44" x2="670" y2="44" stroke="rgba(158,231,255,.5)" stroke-width="1.4" class="dash-flow" />
+            <g class="node">
+              <rect x="20" y="20" width="140" height="48" rx="4" /><text x="90" y="40" text-anchor="middle" fill="#fff"
+                font-size="11">CLOUD</text><text x="90" y="56" text-anchor="middle" fill="#a7a6a6"
+                font-size="9">sovereign or global</text>
+            </g>
+            <g class="node">
+              <rect x="200" y="20" width="140" height="48" rx="4" /><text x="270" y="40" text-anchor="middle"
+                fill="#fff" font-size="11">MODELS</text><text x="270" y="56" text-anchor="middle" fill="#a7a6a6"
+                font-size="9">governed list</text>
+            </g>
+            <g class="node">
+              <rect x="420" y="20" width="140" height="48" rx="4" /><text x="490" y="40" text-anchor="middle"
+                fill="#9ee7ff" font-size="11">STANDARDS</text><text x="490" y="56" text-anchor="middle" fill="#a7a6a6"
+                font-size="9">checked against</text>
+            </g>
+            <g class="node">
+              <rect x="600" y="20" width="140" height="48" rx="4" /><text x="670" y="40" text-anchor="middle"
+                fill="#fff" font-size="11">PROOF</text><text x="670" y="56" text-anchor="middle" fill="#a7a6a6"
+                font-size="9">verifiable record</text>
+            </g>
+            <text x="380" y="98" text-anchor="middle" fill="#a7a6a6" font-size="10" letter-spacing="1.4">WHERE IT RUNS ·
+              WHAT IT USES · WHAT IT MEETS · HOW IT PROVES IT</text>
           </svg>
         </div>
       </div>
@@ -2921,7 +4773,7 @@
           <text x="${cx}" y="${cy + 8}" text-anchor="middle" fill="#fff" font-size="22" font-weight="600" font-family="Poppins, sans-serif">7<tspan fill="#9ee7ff">X</tspan></text>`;
         svg.innerHTML = h;
         const nodes = svg.querySelectorAll('.orbit-node'), pillars = document.querySelectorAll('#pillarList .pillar');
-        const urls = ['pillar-connect.html','pillar-enterprise.html','pillar-rabadan.html','pillar-flow.html','pillar-cybersecurity.html','pillar-govern.html','pillar-proof.html'];
+        const urls = ['pillar-connect.html', 'pillar-enterprise.html', 'pillar-rabadan.html', 'pillar-flow.html', 'pillar-cybersecurity.html', 'pillar-govern.html', 'pillar-proof.html'];
         nodes.forEach((n, i) => {
           n.style.cursor = 'pointer';
           n.addEventListener('mouseenter', () => { const p = pillars[i]; if (p) p.dispatchEvent(new Event('mouseenter')); });
@@ -3289,10 +5141,10 @@
       const NS = 'http://www.w3.org/2000/svg';
       let svg = null;
       const O = () => body.getBoundingClientRect();
-      const box = (el) => { const r = el.getBoundingClientRect(), o = O(); return { l:r.left-o.left, r:r.right-o.left, t:r.top-o.top, b:r.bottom-o.top, cx:(r.left+r.right)/2-o.left, cy:(r.top+r.bottom)/2-o.top }; };
+      const box = (el) => { const r = el.getBoundingClientRect(), o = O(); return { l: r.left - o.left, r: r.right - o.left, t: r.top - o.top, b: r.bottom - o.top, cx: (r.left + r.right) / 2 - o.left, cy: (r.top + r.bottom) / 2 - o.top }; };
       const add = (tag, a, cls) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); if (cls) e.setAttribute('class', cls); svg.appendChild(e); return e; };
       const link = (d, rev) => { add('path', { d }, 'ln'); add('path', { d }, 'fl' + (rev ? ' rev' : '')); };
-      const dot = (x, y) => add('circle', { cx:x, cy:y, r:2.5 });
+      const dot = (x, y) => add('circle', { cx: x, cy: y, r: 2.5 });
       const q = (sel) => [...root.querySelectorAll(sel)];
 
       const draw = () => {
