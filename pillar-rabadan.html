@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>YAS Cybersecurity · YAS71</title>
+  <title>YAS Rabdaan · YAS71</title>
   <style>
     :root { --bg:#050505; --fg:#fff; --muted:#9a9a9a; --line:rgba(255,255,255,.11); --cyan:#9ee7ff; --cyan-rgb:158,231,255; --mono:ui-monospace,SFMono-Regular,Menlo,monospace; --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif; }
     * { box-sizing:border-box; margin:0; padding:0; }
@@ -27,6 +27,103 @@
     .cap b { display:block; font-size:16px; color:#fff; margin-bottom:6px; }
     .cap span { font:500 12px var(--mono); color:var(--cyan); }
     .fx-frame{position:relative;box-shadow:0 0 28px rgba(158,231,255,.06);transition:border-color .3s,box-shadow .3s}.fx-frame:hover{border-color:rgba(158,231,255,.38);box-shadow:0 0 36px rgba(158,231,255,.12)}.fx-hud-bar::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 8px var(--cyan);margin-right:8px;display:inline-block}
+
+    /* ===== YAS RABDAAN DIAGRAM ===== */
+    :root { --gold:#ffd37a; --gold-rgb:255,211,122; }
+    .il { display:grid; gap:14px; }
+    .il-title { text-align:center; padding:6px 0 4px; }
+    .il-title h2 { font-size:clamp(26px,4vw,40px); font-weight:600; letter-spacing:-.02em; }
+    .il-title h2 em { font-style:normal; color:var(--gold); }
+    .il-title p { color:var(--muted); font-size:14px; margin-top:2px; }
+    .il-main { display:grid; grid-template-columns:230px 1fr 230px; gap:14px; align-items:start; }
+    .il-col { display:grid; gap:12px; }
+    .il-box { border:1px solid rgba(var(--cyan-rgb),.22); border-radius:10px; background:rgba(255,255,255,.025); padding:14px 16px; }
+    .il-box h3 { font:600 15px var(--sans); color:var(--gold); margin-bottom:8px; display:flex; align-items:center; gap:8px; }
+    .il-box h3 i { font-style:normal; color:var(--cyan); font-size:15px; }
+    .il-box h3 small { display:block; font:400 10.5px var(--sans); color:var(--muted); }
+    .il-box p, .il-box li { font-size:12.5px; line-height:1.45; color:#d8dee6; }
+    .il-box p b { color:#fff; font-weight:600; }
+    .il-box ul { gap:6px; }
+    .il-box li { padding-left:18px; }
+    .il-box li::before { content:'✓'; color:#6fe3a0; font-size:12px; }
+    .il-center { display:grid; grid-template-columns:1fr 170px 1fr; gap:10px; align-items:center; }
+    .il-list { display:grid; gap:8px; }
+    .il-list .hd { font:600 13px var(--sans); color:#fff; padding:0 4px 2px; }
+    .il-list .hd small { display:block; font:400 10.5px var(--sans); color:var(--muted); }
+    .il-item { border:1px solid rgba(var(--cyan-rgb),.22); border-radius:8px; padding:9px 11px; background:rgba(158,231,255,.04); font-size:12px; line-height:1.3; }
+    .il-item b { display:block; font-size:12.5px; color:#fff; }
+    .il-item span { color:var(--muted); font-size:10.5px; }
+    .il-orb { aspect-ratio:1; border-radius:50%; display:grid; place-items:center; text-align:center; padding:10px;
+      background:radial-gradient(circle at 50% 40%, rgba(var(--gold-rgb),.28), rgba(var(--cyan-rgb),.10) 55%, rgba(0,0,0,.6) 75%);
+      border:2px solid rgba(var(--gold-rgb),.7); box-shadow:0 0 40px rgba(var(--gold-rgb),.35), inset 0 0 30px rgba(var(--gold-rgb),.18); animation:ilPulse 3.2s ease-in-out infinite; }
+    .il-orb b { display:block; font:700 15px var(--sans); letter-spacing:.05em; color:#fff; }
+    .il-orb span { font-size:10.5px; color:#d8dee6; line-height:1.25; display:block; }
+    .il-orb .lg { font-size:28px; color:var(--gold); line-height:1; margin-bottom:4px; }
+    @keyframes ilPulse { 50% { box-shadow:0 0 58px rgba(var(--gold-rgb),.55), inset 0 0 36px rgba(var(--gold-rgb),.26); } }
+
+    .il-wrap { border:1px solid rgba(var(--gold-rgb),.3); border-radius:10px; padding:14px 16px; background:rgba(var(--gold-rgb),.025); }
+    .il-wrap > h3 { text-align:center; font:600 17px var(--sans); margin-bottom:12px; }
+    .il-wrap > h3 em { font-style:normal; color:var(--gold); }
+    .il-routes { display:grid; grid-template-columns:repeat(5,1fr) 1.35fr; gap:10px; align-items:stretch; }
+    .il-feat { border:1px solid rgba(var(--gold-rgb),.3); border-radius:8px; padding:10px 6px; text-align:center; background:rgba(255,255,255,.02); }
+    .il-feat .ic { font-size:20px; color:var(--gold); line-height:1.2; }
+    .il-feat b { display:block; font:600 11.5px var(--sans); color:#fff; line-height:1.25; margin-top:2px; }
+    .il-feat span { display:block; font-size:10px; color:var(--muted); line-height:1.25; margin-top:2px; }
+    .il-feat.hot { border-color:rgba(var(--gold-rgb),.95); background:rgba(var(--gold-rgb),.09); box-shadow:0 0 22px rgba(var(--gold-rgb),.25); }
+    .il-feat.hot em { display:block; font:700 10px var(--mono); font-style:normal; color:#6fe3a0; margin-top:3px; }
+    .il-routes .il-box { padding:10px 12px; }
+    .il-routes .il-box li { font-size:11.5px; }
+
+    .il-flow { display:grid; grid-template-columns:repeat(6,1fr); gap:12px; }
+    .il-step { border:1px solid rgba(var(--gold-rgb),.35); border-radius:8px; padding:10px 8px; text-align:center; position:relative; background:rgba(255,255,255,.02); }
+    .il-step .n { font:600 10px var(--mono); color:var(--gold); }
+    .il-step .ic { font-size:20px; line-height:1.3; }
+    .il-step b { display:block; font:700 11px var(--sans); letter-spacing:.03em; color:#fff; }
+    .il-step span { display:block; font-size:10.5px; color:var(--muted); line-height:1.3; margin-top:2px; }
+    .il-step:not(:last-child)::after { content:'›'; position:absolute; right:-9px; top:50%; transform:translateY(-50%); color:var(--gold); font-size:14px; z-index:2; }
+
+    .il-out { display:grid; grid-template-columns:repeat(7,1fr); gap:10px; }
+    .il-oc { border:1px solid rgba(var(--gold-rgb),.3); border-radius:10px; padding:12px 6px; text-align:center; background:rgba(255,255,255,.02); }
+    .il-oc .ic { font-size:21px; color:var(--cyan); line-height:1.2; }
+    .il-oc b { display:block; font:600 12px var(--sans); color:#fff; margin-top:3px; line-height:1.25; }
+    .il-note { text-align:center; font:500 10.5px var(--mono); letter-spacing:.08em; color:var(--muted); margin-top:-4px; }
+
+    .il-tag { text-align:center; padding:14px 10px 4px; border-top:1px solid var(--line); }
+    .il-tag b { display:block; font:600 clamp(16px,2.4vw,22px) var(--mono); letter-spacing:.3em; color:var(--gold); }
+    .il-tag span { font-size:14px; color:#d8dee6; }
+
+    .il { position:relative; }
+    .il > * { position:relative; z-index:1; }
+    .il > svg.il-lines { position:absolute; inset:0; width:100%; height:100%; z-index:0; pointer-events:none; overflow:visible; }
+    .il-lines path { fill:none; stroke-linecap:round; }
+    .il-lines .ln { stroke:rgba(158,231,255,.38); stroke-width:1.2; }
+    .il-lines .ln.g { stroke:rgba(255,211,122,.55); }
+    .il-lines .fl { stroke:#9ee7ff; stroke-width:1.8; stroke-dasharray:3 16; animation:ilDash 1.6s linear infinite; filter:drop-shadow(0 0 3px #9ee7ff); }
+    .il-lines .fl.g { stroke:#ffd37a; filter:drop-shadow(0 0 3px #ffd37a); }
+    .il-lines .fl.rev { animation-direction:reverse; }
+    .il-lines circle { fill:#9ee7ff; filter:drop-shadow(0 0 4px #9ee7ff); }
+    .il-lines circle.g { fill:#ffd37a; filter:drop-shadow(0 0 4px #ffd37a); }
+    @keyframes ilDash { to { stroke-dashoffset:-19; } }
+    @media (max-width: 768px) { .il > svg.il-lines { display:none; } }
+    @media (prefers-reduced-motion: reduce) { .il-lines .fl, .il-orb { animation:none; } }
+    @media (max-width: 980px) {
+      .il-main { grid-template-columns:1fr 1fr; }
+      .il-main .il-center { grid-column:1 / -1; order:-1; }
+      .il-routes { grid-template-columns:repeat(3,1fr); }
+      .il-routes .il-box { grid-column:1 / -1; }
+      .il-flow { grid-template-columns:repeat(3,1fr); }
+      .il-step:nth-child(3)::after { display:none; }
+      .il-out { grid-template-columns:repeat(4,1fr); }
+    }
+    @media (max-width: 768px) {
+      .il-main { grid-template-columns:1fr !important; }
+      .il-center { grid-template-columns:1fr !important; }
+      .il-orb { width:170px; margin:0 auto; order:-1; }
+      .il-routes { grid-template-columns:repeat(2,1fr) !important; }
+      .il-flow { grid-template-columns:repeat(2,1fr) !important; }
+      .il-step::after { display:none !important; }
+      .il-out { grid-template-columns:repeat(2,1fr) !important; }
+    }
     @media (max-width: 768px) {
       html, body { overflow-x: hidden; }
       .wrap { padding: 20px 16px 56px !important; }
@@ -41,20 +138,161 @@
   <div class="wrap" style="position:relative;z-index:1">
     <header class="nav">
       <a class="back" href="index.html#ecosystem">← BACK TO 7X ECOSYSTEM</a>
-      <span style="font:500 11px var(--mono);color:var(--muted);letter-spacing:.12em">YAS71 · PILLAR 05 OF 7</span>
+      <span style="font:500 11px var(--mono);color:var(--muted);letter-spacing:.12em">YAS71 · PILLAR 03 OF 7</span>
     </header>
-    <div class="eyebrow">Pillar 05 of 7 · Protect every step</div>
-    <h1>YAS Cybersecurity</h1>
-    <p class="sub">Protect every step</p>
+    <div class="eyebrow">Pillar 03 of 7 · Reach every site</div>
+    <h1>YAS Rabdaan</h1>
+    <p class="sub">Sovereign satellite and remote connectivity</p>
+
+    <!-- ===== ARCHITECTURE DIAGRAM ===== -->
+    <div class="fx-frame" style="margin-top:20px">
+      <div class="fx-hud-bar"><span>YAS RABDAAN · SOVEREIGN SATELLITE &amp; REMOTE CONNECTIVITY ECOSYSTEM</span><span>ARCHITECTURE DIAGRAM</span></div>
+      <div class="fx-body il" id="il">
+
+        <div class="il-title">
+          <h2>YAS <em>RABDAAN</em></h2>
+          <p style="font-size:18px;color:#fff;margin-top:2px">Sovereign Satellite &amp; Remote Connectivity Ecosystem</p>
+          <p>A secure, resilient and intelligent communication layer that connects people, systems and physical assets anywhere: on land, at sea, in the air and in remote or offline locations.</p>
+        </div>
+
+        <div class="il-main">
+          <!-- LEFT COLUMN : ecosystem integration -->
+          <div class="il-col">
+            <div class="il-box">
+              <h3><i>◈</i>Ecosystem Integration<small>(YAS Platform)</small></h3>
+              <p style="color:var(--muted);font-size:11px">Four YAS pillars wrap every satellite link</p>
+            </div>
+            <div class="il-box">
+              <h3><i>⛓</i>YAS Connect</h3>
+              <p><b>(Interlink)</b> Universal connection and interface orchestration (API, IoT, industrial, cloud, legacy)</p>
+            </div>
+            <div class="il-box">
+              <h3><i>⚖</i>YAS Govern</h3>
+              <p><b>Policy · Access · Compliance.</b> Sovereign control and operational rules across satellite and field operations</p>
+            </div>
+            <div class="il-box">
+              <h3><i>⛨</i>YAS Cybersecurity</h3>
+              <p><b>End-to-end protection.</b> Threat detection, zero trust, encrypted satellite links, continuous monitoring</p>
+            </div>
+            <div class="il-box">
+              <h3><i>▤</i>YAS Proof</h3>
+              <p><b>Trusted evidence and audit.</b> Tamper-proof records, telemetry and command logs, verification and compliance</p>
+            </div>
+          </div>
+
+          <!-- CENTER : satellite layer -->
+          <div class="il-center">
+            <div class="il-list">
+              <div class="hd">Enterprise &amp; Control Systems<small>(Via YAS Connect / Interlink)</small></div>
+              <div class="il-item"><b>AI / Applications</b><span>(Models, agents, apps)</span></div>
+              <div class="il-item"><b>Operations &amp; SCADA</b><span>(Plant and site control)</span></div>
+              <div class="il-item"><b>ERP / Enterprise</b><span>(Records and workflows)</span></div>
+              <div class="il-item"><b>Command &amp; Control</b><span>(Issue tasks and commands)</span></div>
+              <div class="il-item"><b>Data &amp; Analytics</b><span>(Telemetry and reports)</span></div>
+            </div>
+            <div class="il-orb">
+              <div>
+                <div class="lg">✦</div>
+                <b>SKY RABDAAN</b>
+                <span>Sovereign Satellite Layer</span>
+              </div>
+            </div>
+            <div class="il-list">
+              <div class="hd">Remote Site / Field<small>(Anywhere, anytime)</small></div>
+              <div class="il-item"><b>iHead</b><span>(Edge / site gateway)</span></div>
+              <div class="il-item"><b>Sensors</b><span>(Environmental, industrial, safety)</span></div>
+              <div class="il-item"><b>Machines</b><span>(Pumps, valves, generators, etc.)</span></div>
+              <div class="il-item"><b>IoT / Field Devices</b><span>(Tracking, monitoring, control)</span></div>
+              <div class="il-item"><b>Field Teams</b><span>(Vehicles, wearables, mobile)</span></div>
+            </div>
+          </div>
+
+          <!-- RIGHT COLUMN : transport -->
+          <div class="il-col">
+            <div class="il-box">
+              <h3><i>◍</i>Satellite Transport</h3>
+              <p>Global · Remote · Resilient · Secure</p>
+            </div>
+            <div class="il-box">
+              <h3><i>↗</i>Uplink</h3>
+              <p><b>Command / Data / Task.</b> From Interlink, enterprise and control systems to the satellite</p>
+            </div>
+            <div class="il-box">
+              <h3><i>↘</i>Downlink</h3>
+              <p><b>Data / Telemetry / Outcome.</b> From the satellite to iHead, remote sites and field assets</p>
+            </div>
+            <div class="il-box">
+              <h3><i>⟲</i>Resilience &amp; Continuity</h3>
+              <ul>
+                <li>Terrestrial outage (fiber / cellular / internet) switches automatically to YAS Rabdaan</li>
+                <li>Maintains operations during outages</li>
+                <li>Supports remote and hard-to-reach sites</li>
+                <li>Multi-path and high availability</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- INTELLIGENT ROUTE SELECTION -->
+        <div class="il-wrap il-route-wrap">
+          <h3>Intelligent Route Selection <em>(Interlink)</em></h3>
+          <div class="il-routes">
+            <div class="il-feat"><div class="ic">≋</div><b>Fiber</b><span>(Preferred)</span></div>
+            <div class="il-feat"><div class="ic">◠</div><b>Terrestrial / Internet</b></div>
+            <div class="il-feat"><div class="ic">⌁</div><b>Cellular</b><span>(4G / 5G)</span></div>
+            <div class="il-feat hot"><div class="ic">✦</div><b>Sky Rabdaan</b><span>(Satellite)</span><em>✓ Auto-Select</em></div>
+            <div class="il-feat"><div class="ic">⑂</div><b>Redundant / Multi-Path</b><span>(High availability)</span></div>
+            <div class="il-box">
+              <ul>
+                <li>Real-time path evaluation</li>
+                <li>Automatic failover</li>
+                <li>Performance and cost-aware</li>
+                <li>Mission and policy based routing</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- END-TO-END DATA FLOW -->
+        <div class="il-wrap il-flow-wrap">
+          <h3>End-to-End <em>Data Flow</em></h3>
+          <div class="il-flow">
+            <div class="il-step"><div class="n">01</div><div class="ic">▤</div><b>DATA / REQUEST</b><span>From enterprise, AI or user</span></div>
+            <div class="il-step"><div class="n">02</div><div class="ic">⑂</div><b>PROCESS &amp; ROUTE</b><span>Interlink analyzes, applies policy, selects best path</span></div>
+            <div class="il-step"><div class="n">03</div><div class="ic">↗</div><b>UPLINK</b><span>Send command / data to Sky Rabdaan</span></div>
+            <div class="il-step"><div class="n">04</div><div class="ic">✦</div><b>SATELLITE TRANSPORT</b><span>Secure, sovereign, long-range communication</span></div>
+            <div class="il-step"><div class="n">05</div><div class="ic">↘</div><b>DOWNLINK &amp; EDGE</b><span>Receive at remote site via iHead, to devices and teams</span></div>
+            <div class="il-step"><div class="n">06</div><div class="ic">▮▮</div><b>TELEMETRY &amp; OUTCOME</b><span>Device data, status and results return the same path with verification</span></div>
+          </div>
+        </div>
+
+        <!-- OUTCOMES -->
+        <div class="il-out">
+          <div class="il-oc"><div class="ic">◔</div><b>Always-On Connectivity</b></div>
+          <div class="il-oc"><div class="ic">⛨</div><b>Sovereign &amp; Secure</b></div>
+          <div class="il-oc"><div class="ic">⚙</div><b>Operational Continuity</b></div>
+          <div class="il-oc"><div class="ic">◍</div><b>Global &amp; Remote Reach</b></div>
+          <div class="il-oc"><div class="ic">▼</div><b>Cost &amp; Risk Reduction</b></div>
+          <div class="il-oc"><div class="ic">▲</div><b>Higher Productivity</b></div>
+          <div class="il-oc"><div class="ic">❦</div><b>Safer &amp; More Sustainable Operations</b></div>
+        </div>
+        <div class="il-note">OUTCOMES &amp; BENEFITS</div>
+
+        <div class="il-tag">
+          <b>YAS RABDAAN</b>
+          <span>When the ground link fails, the work does not stop.</span>
+        </div>
+      </div>
+    </div>
 
     <div class="twocol">
       <div class="fx-frame">
         <div class="fx-hud-bar"><span>THE PROBLEM WE ARE SOLVING</span><span>01</span></div>
         <div class="fx-body">
           <ul>
-            <li>A model can be talked into things, so prompt-only controls fail</li>
-            <li>Credentials in an agent's hands can leak</li>
-            <li>Quantum computers may one day weaken today's key exchange and signatures</li>
+            <li>Remote sites at sea, in the air or off the grid have weak or no ground links</li>
+            <li>When fiber, cellular or internet fails, operations stop</li>
+            <li>Satellite links are rarely governed, secured or audited like the rest of the stack</li>
           </ul>
         </div>
       </div>
@@ -62,75 +300,63 @@
         <div class="fx-hud-bar"><span>HOW WE SOLVE IT</span><span>02</span></div>
         <div class="fx-body">
           <ul>
-            <li>Eight code checks on every action, outside the model</li>
-            <li>Secrets are encrypted and used only inside the connector</li>
-            <li>If a check cannot run, the answer is no</li>
-            <li>Post-quantum key exchange and signatures are designed in</li>
+            <li>Interlink picks the best path by policy, cost and performance, and fails over automatically</li>
+            <li>Sky Rabdaan carries traffic over a sovereign satellite layer</li>
+            <li>iHead receives at the site and talks to sensors, machines and teams</li>
+            <li>Govern, Cybersecurity and Proof wrap every link</li>
           </ul>
         </div>
       </div>
     </div>
 
     <div class="fx-frame" style="margin-top:20px">
-      <div class="fx-hud-bar"><span>INTERACTIVE SECURITY LAYER SIMULATOR</span><span id="connBadge">STEP 1 OF 4</span></div>
+      <div class="fx-hud-bar"><span>INTERACTIVE ROUTE &amp; FAILOVER SIMULATOR</span><span id="connBadge">STEP 1 OF 4</span></div>
       <div class="fx-body" style="display:grid;gap:16px">
         <div style="display:flex;gap:10px;flex-wrap:wrap" id="connSteps">
-          <button data-s="0" style="cursor:pointer;padding:8px 14px;border-radius:8px;border:1px solid var(--cyan);background:rgba(158,231,255,.14);color:#fff;font:500 12px var(--mono)">1. Two-Step & RBAC</button>
-          <button data-s="1" style="cursor:pointer;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--muted);font:500 12px var(--mono)">2. Eight Code Checks</button>
-          <button data-s="2" style="cursor:pointer;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--muted);font:500 12px var(--mono)">3. Encrypted Secrets</button>
-          <button data-s="3" style="cursor:pointer;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--muted);font:500 12px var(--mono)">4. Fails Closed</button>
+          <button data-s="0" style="cursor:pointer;padding:8px 14px;border-radius:8px;border:1px solid var(--cyan);background:rgba(158,231,255,.14);color:#fff;font:500 12px var(--mono)">1. Request</button>
+          <button data-s="1" style="cursor:pointer;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--muted);font:500 12px var(--mono)">2. Route (Interlink)</button>
+          <button data-s="2" style="cursor:pointer;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--muted);font:500 12px var(--mono)">3. Satellite Failover</button>
+          <button data-s="3" style="cursor:pointer;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--muted);font:500 12px var(--mono)">4. Edge &amp; Verify</button>
         </div>
         <div id="connOut" style="padding:14px 16px;border:1px solid var(--line);border-radius:8px;background:rgba(255,255,255,.02);font:400 14px var(--sans);color:#d8dee6">
-          TWO-STEP SIGN-IN & RBAC: Passwords alone are not enough; people and agents see only what their role allows.
+          <b style="color:var(--cyan);font-family:var(--mono)">REQUEST:</b> A command or data task starts in your enterprise, AI or control system and enters through YAS Connect.
         </div>
       </div>
     </div>
 
     <div class="fx-frame" style="margin-top:20px">
-      <div class="fx-hud-bar"><span>LIVE SECURITY CHECK & TAINT MONITOR</span><span>8 CHECKS · FAIL CLOSED</span></div>
+      <div class="fx-hud-bar"><span>ROUTE &amp; FAILOVER PATH</span><span>ILLUSTRATIVE</span></div>
       <div class="fx-body" style="padding:16px 20px">
-        <svg viewBox="0 0 720 90" fill="none" style="width:100%;height:auto;margin-bottom:14px"><circle cx="360" cy="45" r="36" stroke="rgba(158,231,255,.35)" stroke-dasharray="4 4"/><circle cx="360" cy="45" r="24" stroke="#ffd37a"/><circle cx="360" cy="45" r="10" fill="#9ee7ff"/><line x1="60" y1="45" x2="324" y2="45" stroke="rgba(158,231,255,.4)" stroke-dasharray="5 5"/><line x1="396" y1="45" x2="660" y2="45" stroke="rgba(74,222,128,.5)" stroke-dasharray="5 5"/></svg>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;font:500 11px ui-monospace,monospace;text-align:center">
-    <div style="padding:10px;border:1px solid rgba(158,231,255,.35);border-radius:6px;color:#9ee7ff">2-STEP SIGN-IN</div>
-    <div style="padding:10px;border:1px solid rgba(158,231,255,.35);border-radius:6px;color:#9ee7ff">RBAC</div>
-    <div style="padding:10px;border:1px solid #ffd37a;border-radius:6px;color:#ffd37a;background:#12100a">8 CODE CHECKS</div>
-    <div style="padding:10px;border:1px solid rgba(158,231,255,.35);border-radius:6px;color:#9ee7ff">ENCRYPTED SECRETS</div>
-    <div style="padding:10px;border:1px solid #ff7b7b;border-radius:6px;color:#ff7b7b">FAILS CLOSED</div>
-  </div>
+        <svg viewBox="0 0 720 90" fill="none" style="width:100%;height:auto;margin-bottom:14px"><line x1="90" y1="45" x2="630" y2="45" stroke="rgba(158,231,255,.4)" stroke-width="1.5" stroke-dasharray="6 6"/><circle cx="90" cy="45" r="22" fill="#0b0d10" stroke="#9ee7ff"/><text x="90" y="49" fill="#fff" font-size="9" text-anchor="middle" font-family="monospace">ENTERPRISE</text><rect x="190" y="23" width="100" height="44" rx="6" fill="#12100a" stroke="#ffd37a"/><text x="240" y="49" fill="#ffd37a" font-size="10" text-anchor="middle" font-family="monospace">INTERLINK</text><circle cx="400" cy="45" r="24" fill="#12100a" stroke="#ffd37a"/><text x="400" y="49" fill="#ffd37a" font-size="9" text-anchor="middle" font-family="monospace">SATELLITE</text><circle cx="520" cy="45" r="22" fill="#0b0d10" stroke="#9ee7ff"/><text x="520" y="49" fill="#fff" font-size="10" text-anchor="middle" font-family="monospace">iHEAD</text><circle cx="630" cy="45" r="22" fill="#0b0d10" stroke="#4ade80"/><text x="630" y="49" fill="#4ade80" font-size="10" text-anchor="middle" font-family="monospace">FIELD</text></svg>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;font:500 11px ui-monospace,monospace">
+          <div style="padding:12px;border:1px solid rgba(158,231,255,.35);border-radius:8px;background:#0b0d10;text-align:center"><div style="color:#9ee7ff">FIBER FIRST</div><div style="color:#9a9a9a;margin-top:4px">Preferred path</div></div>
+          <div style="padding:12px;border:1px solid #ffd37a;border-radius:8px;background:#12100a;text-align:center"><div style="color:#ffd37a">AUTO-SELECT</div><div style="color:#9a9a9a;margin-top:4px">Satellite on outage</div></div>
+          <div style="padding:12px;border:1px solid rgba(158,231,255,.35);border-radius:8px;background:#0b0d10;text-align:center"><div style="color:#9ee7ff">iHEAD</div><div style="color:#9a9a9a;margin-top:4px">Site gateway</div></div>
+          <div style="padding:12px;border:1px solid rgba(74,222,128,.5);border-radius:8px;background:#0b0d10;text-align:center"><div style="color:#4ade80">VERIFIED RETURN</div><div style="color:#9a9a9a;margin-top:4px">Same path back</div></div>
+        </div>
       </div>
     </div>
 
-    <div id="fxMount" data-pillar="cybersecurity" style="margin-top:20px"></div>
-
-    <div class="fx-frame" style="margin-top:20px">
-      <div class="fx-hud-bar"><span>POST-QUANTUM CRYPTOGRAPHY (PQC) · PRIVATE LLM BOUNDARY</span><span>ML-KEM · ML-DSA</span></div>
-      <div class="fx-body" style="padding:18px 20px">
-        <svg viewBox="0 0 720 110" fill="none" style="width:100%;height:auto;margin-bottom:12px">
-          <line x1="90" y1="55" x2="630" y2="55" stroke="rgba(158,231,255,.4)" stroke-width="1.5" stroke-dasharray="6 6"/>
-          <rect x="20" y="25" width="140" height="60" rx="8" fill="#0b0d10" stroke="#9ee7ff"/><text x="90" y="50" fill="#fff" font-size="11" text-anchor="middle" font-family="monospace">PRIVATE PROMPT</text><text x="90" y="68" fill="#9a9a9a" font-size="9" text-anchor="middle" font-family="monospace">Sensitive Data</text>
-          <rect x="200" y="25" width="150" height="60" rx="8" fill="#12100a" stroke="#ffd37a"/><text x="275" y="50" fill="#ffd37a" font-size="11" text-anchor="middle" font-family="monospace">PQC KEY EXCHANGE</text><text x="275" y="68" fill="#9a9a9a" font-size="9" text-anchor="middle" font-family="monospace">ML-KEM (Kyber)</text>
-          <rect x="390" y="25" width="140" height="60" rx="8" fill="#0b0d10" stroke="#9ee7ff"/><text x="460" y="50" fill="#9ee7ff" font-size="11" text-anchor="middle" font-family="monospace">PQC SIGNATURES</text><text x="460" y="68" fill="#9a9a9a" font-size="9" text-anchor="middle" font-family="monospace">ML-DSA (Dilithium)</text>
-          <rect x="570" y="25" width="130" height="60" rx="8" fill="#0b0d10" stroke="#4ade80"/><text x="635" y="50" fill="#4ade80" font-size="11" text-anchor="middle" font-family="monospace">LOCAL / PRIVATE</text><text x="635" y="68" fill="#9a9a9a" font-size="9" text-anchor="middle" font-family="monospace">Quantum-Safe LLM</text>
-        </svg>
-        <div style="font:400 13px var(--sans);color:#d8dee6">Post-quantum key exchange (ML-KEM) and digital signatures (ML-DSA) protect prompts, model routing, and private LLM inference inside your boundary against future quantum threats.</div>
-      </div>
-    </div>
+    <div id="fxMount" data-pillar="rabadan" style="margin-top:20px"></div>
 
     <div class="eyebrow" style="margin-top:36px">Three Capabilities That Matter Most</div>
     <div class="caps">
-      <div class="cap"><b>1 · Outside-the-model control</b><span>● Built · fails closed</span></div>
-      <div class="cap"><b>2 · Encrypted secrets</b><span>● Built</span></div>
-      <div class="cap"><b>3 · Session taint</b><span>● Built · detection is heuristic</span></div>
+      <div class="cap"><b>1 · Intelligent route selection</b><span>● Designed · satellite paths simulated so far</span></div>
+      <div class="cap"><b>2 · Automatic failover</b><span>● Designed · satellite paths simulated so far</span></div>
+      <div class="cap"><b>3 · Governed, secured, proven links</b><span>● Built on Govern, Cybersecurity and Proof</span></div>
     </div>
+
+    <div class="eyebrow" style="margin-top:36px;font:500 11px ui-monospace,monospace;letter-spacing:.16em;color:#9ee7ff;text-transform:uppercase">Key Benefits</div>
+    <div class="caps" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:20px"><div class="cap" style="border:1px solid rgba(158,231,255,.2);border-radius:10px;padding:18px;background:rgba(255,255,255,.02)"><b style="display:block;font-size:16px;color:#fff;margin-bottom:6px">Data Sovereignty</b><span style="font:500 12px ui-monospace,monospace;color:#4ade80">✓ Sensitive data never leaves your boundary</span></div><div class="cap" style="border:1px solid rgba(158,231,255,.2);border-radius:10px;padding:18px;background:rgba(255,255,255,.02)"><b style="display:block;font-size:16px;color:#fff;margin-bottom:6px">No Vendor Lock-In</b><span style="font:500 12px ui-monospace,monospace;color:#4ade80">✓ Switch across 11 cloud & local models</span></div><div class="cap" style="border:1px solid rgba(158,231,255,.2);border-radius:10px;padding:18px;background:rgba(255,255,255,.02)"><b style="display:block;font-size:16px;color:#fff;margin-bottom:6px">Cost Visibility</b><span style="font:500 12px ui-monospace,monospace;color:#4ade80">✓ Live spend & model attribution per answer</span></div></div>
   </div>
 
   <script>
     (() => {
       const msgs = [
-        ['STEP 1 OF 4', 'TWO-STEP SIGN-IN & RBAC: Passwords alone are not enough; people and agents see only what their role allows.'],
-        ['STEP 2 OF 4', '<b style="color:var(--cyan);font-family:var(--mono)">MAP (INTERLINK):</b> Maps legacy fields to the shared YAS vocabulary so agents speak one language.'],
-        ['STEP 3 OF 4', '<b style="color:var(--cyan);font-family:var(--mono)">QUALIFY:</b> Runs real test calls against the live system and verifies health probes.'],
-        ['STEP 4 OF 4', '<b style="color:#ffd37a;font-family:var(--mono)">APPROVE (SEPARATION OF DUTIES):</b> A second person signs off (the creator cannot). Versioned for 1-step rollback.']
+        ['STEP 1 OF 4', '<b style="color:var(--cyan);font-family:var(--mono)">REQUEST:</b> A command or data task starts in your enterprise, AI or control system and enters through YAS Connect.'],
+        ['STEP 2 OF 4', '<b style="color:var(--cyan);font-family:var(--mono)">ROUTE (INTERLINK):</b> Interlink applies policy and picks the best path: fiber first, then internet, cellular, satellite or multi-path.'],
+        ['STEP 3 OF 4', '<b style="color:#ffd37a;font-family:var(--mono)">SATELLITE FAILOVER:</b> When the ground link fails, traffic switches automatically to Sky Rabdaan: secure, sovereign, long-range.'],
+        ['STEP 4 OF 4', '<b style="color:#4ade80;font-family:var(--mono)">EDGE &amp; VERIFY:</b> iHead receives at the remote site and passes the task to devices and teams. Results return the same path with verification.']
       ];
       const btns = document.querySelectorAll('#connSteps button');
       btns.forEach((b, i) => b.addEventListener('click', () => {
@@ -142,29 +368,6 @@
         document.getElementById('connBadge').textContent = msgs[i][0];
         document.getElementById('connOut').innerHTML = msgs[i][1];
       }));
-
-      const c = document.getElementById('connGraph');
-      if (!c) return;
-      const x = c.getContext('2d');
-      const pts = Array.from({ length: 42 }, (_, i) => 0.45 + 0.18 * Math.sin(i * 0.4));
-      const resize = () => { c.width = c.clientWidth * (devicePixelRatio || 1); c.height = 150 * (devicePixelRatio || 1); };
-      resize(); addEventListener('resize', resize);
-      const draw = (t) => {
-        const w = c.width, h = c.height;
-        x.clearRect(0, 0, w, h);
-        x.strokeStyle = 'rgba(158,231,255,.08)'; x.lineWidth = 1;
-        for (let i = 1; i < 4; i++) { const y = (h / 4) * i; x.beginPath(); x.moveTo(0, y); x.lineTo(w, y); x.stroke(); }
-        pts.shift(); pts.push(0.42 + 0.18 * Math.sin(t * 0.004) + (Math.random() - 0.5) * 0.08);
-        x.strokeStyle = '#9ee7ff'; x.lineWidth = 2; x.shadowColor = 'rgba(158,231,255,.7)'; x.shadowBlur = 10;
-        x.beginPath();
-        pts.forEach((p, i) => {
-          const px = (i / (pts.length - 1)) * w, py = h - p * h;
-          i ? x.lineTo(px, py) : x.moveTo(px, py);
-        });
-        x.stroke(); x.shadowBlur = 0;
-        requestAnimationFrame(draw);
-      };
-      requestAnimationFrame(draw);
 
       const bg = document.getElementById('bgLines');
       if (bg) {
@@ -210,6 +413,119 @@
         };
         requestAnimationFrame(bDraw);
       }
+    })();
+  </script>
+
+  <!-- animated connector lines for the diagram -->
+  <script>
+    (() => {
+      const root = document.getElementById('il');
+      if (!root) return;
+      const NS = 'http://www.w3.org/2000/svg';
+      let svg = null;
+      const add = (tag, attrs, cls) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (cls) e.setAttribute('class', cls); svg.appendChild(e); return e; };
+      const box = (el) => { const r = el.getBoundingClientRect(), o = root.getBoundingClientRect(); return { l:r.left-o.left, r:r.right-o.left, t:r.top-o.top, b:r.bottom-o.top, cx:(r.left+r.right)/2-o.left, cy:(r.top+r.bottom)/2-o.top, w:r.width, h:r.height }; };
+      const link = (d, g, rev) => { add('path', { d }, 'ln' + (g ? ' g' : '')); add('path', { d }, 'fl' + (g ? ' g' : '') + (rev ? ' rev' : '')); };
+      const dot = (x, y, g) => add('circle', { cx:x, cy:y, r:2.6 }, g ? 'g' : '');
+
+      const draw = () => {
+        if (svg) svg.remove();
+        svg = document.createElementNS(NS, 'svg');
+        svg.setAttribute('class', 'il-lines');
+        root.insertBefore(svg, root.firstChild);
+        if (innerWidth <= 768) return;
+        const stacked = innerWidth <= 980;
+        const o = box(root.querySelector('.il-orb')), rad = o.w / 2;
+
+        // 1. every system / field item -> orb
+        if (!stacked) {
+          root.querySelectorAll('.il-center .il-list').forEach((list, li) => {
+            const left = li === 0;
+            list.querySelectorAll('.il-item').forEach(it => {
+              const b = box(it);
+              const sx = left ? b.r : b.l, sy = b.cy;
+              let vx = sx - o.cx, vy = sy - o.cy; const len = Math.hypot(vx, vy); vx /= len; vy /= len;
+              const ex = o.cx + vx * rad, ey = o.cy + vy * rad;
+              const c1x = sx + (left ? 1 : -1) * Math.abs(ex - sx) * .55, c1y = sy;
+              const c2x = o.cx + vx * (rad + 55), c2y = o.cy + vy * (rad + 55);
+              link(`M${sx},${sy} C${c1x},${c1y} ${c2x},${c2y} ${ex},${ey}`, false, !left);
+              dot(sx, sy); dot(ex, ey, true);
+            });
+          });
+        }
+
+        // 2. side columns <-> centre, plus vertical chains inside each column
+        const cols = root.querySelectorAll('.il-main > .il-col');
+        const ctr = box(root.querySelector('.il-center'));
+        if (!stacked && cols.length === 2) {
+          cols.forEach((col, i) => {
+            const left = i === 0;
+            const bs = [...col.querySelectorAll('.il-box')];
+            bs.forEach(bx => {
+              const b = box(bx);
+              const sx = left ? b.r : b.l, ex = left ? ctr.l : ctr.r, y = b.cy;
+              const mx = (sx + ex) / 2;
+              link(`M${sx},${y} C${mx},${y} ${mx},${y} ${ex},${y}`, true, !left);
+              dot(sx, y, true);
+            });
+            for (let k = 0; k < bs.length - 1; k++) {
+              const a = box(bs[k]), c2 = box(bs[k + 1]), x = a.l + 18;
+              link(`M${x},${a.b} L${x},${c2.t}`, true);
+              dot(x, a.b, true); dot(x, c2.t, true);
+            }
+          });
+        }
+
+        // 3. orb -> route selection panel
+        const rw = box(root.querySelector('.il-route-wrap'));
+        link(`M${o.cx},${o.b} L${o.cx},${rw.t}`, true);
+        dot(o.cx, o.b, true); dot(o.cx, rw.t, true);
+
+        // route chips chained, orb fans into the chips
+        const chips = [...root.querySelectorAll('.il-routes .il-feat')];
+        if (!stacked) {
+          for (let i = 0; i < chips.length - 1; i++) {
+            const a = box(chips[i]), c = box(chips[i + 1]);
+            link(`M${a.r},${a.cy} L${c.l},${c.cy}`, true);
+          }
+        }
+
+        // 4. route panel -> data flow panel
+        const fw = box(root.querySelector('.il-flow-wrap'));
+        link(`M${o.cx},${rw.b} L${o.cx},${fw.t}`, true);
+        dot(o.cx, rw.b, true); dot(o.cx, fw.t, true);
+
+        // flow steps chained + return path (same path back, verified)
+        const steps = [...root.querySelectorAll('.il-flow .il-step')];
+        if (!stacked) {
+          for (let i = 0; i < steps.length - 1; i++) {
+            const a = box(steps[i]), c = box(steps[i + 1]);
+            link(`M${a.r},${a.cy} L${c.l},${c.cy}`, true);
+          }
+          const first = box(steps[0]), last = box(steps[steps.length - 1]);
+          link(`M${last.cx},${last.b} C${last.cx},${last.b + 18} ${first.cx},${first.b + 18} ${first.cx},${first.b}`, false, true);
+        }
+
+        // 5. flow panel -> outcomes, outcomes chained
+        const outs = [...root.querySelectorAll('.il-out .il-oc')];
+        if (!stacked) {
+          outs.forEach(oc => {
+            const b = box(oc), sy = fw.b, ey = b.t, my = (sy + ey) / 2;
+            link(`M${o.cx},${sy} C${o.cx},${my} ${b.cx},${my} ${b.cx},${ey}`, true);
+            dot(b.cx, ey, true);
+          });
+          for (let i = 0; i < outs.length - 1; i++) {
+            const a = box(outs[i]), c = box(outs[i + 1]);
+            link(`M${a.r},${a.cy} L${c.l},${c.cy}`, false);
+          }
+        }
+      };
+      let raf;
+      const sched = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(draw); };
+      addEventListener('resize', sched);
+      addEventListener('load', sched);
+      if (window.ResizeObserver) new ResizeObserver(sched).observe(root);
+      sched();
     })();
   </script>
   <script src="pillar-fx.js"></script>

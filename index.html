@@ -1845,6 +1845,89 @@
     .holo-j-step.lit { border-color:var(--cyan); color:#fff; background:rgba(var(--cyan-rgb),.12); box-shadow:0 0 14px rgba(var(--cyan-rgb),.2); }
     @media (max-width:980px) { .holo-3col { grid-template-columns:1fr; } .holo-ind4 { grid-template-columns:repeat(2,1fr); } .holo-j-steps { grid-template-columns:repeat(2,1fr); } }
     @media (prefers-reduced-motion: reduce) { .holo-core-sphere, .holo-core-sphere span { animation:none; } }
+
+    /* ---------- YAS Ecosystem execution-platform diagram (xe) ---------- */
+    .xe { --xg:#ffd37a; --xg-rgb:255,211,122; --xb:58,160,255; --xok:#4ade80; margin-top:20px; }
+    .xe .fx-body { padding:22px; }
+    .xe-head { display:grid; grid-template-columns:1fr auto; gap:18px; align-items:start; text-align:center; }
+    .xe-head h3::before, .xe-head h3::after { display:none !important; }
+    .xe-head h3 { font-size:clamp(26px,4vw,44px); font-weight:800; letter-spacing:.06em; margin:0; background:linear-gradient(180deg,#fff,#ffe6a8 55%,#ffd37a); -webkit-background-clip:text; background-clip:text; color:transparent; }
+    .xe-head h3 sup { font-size:.35em; -webkit-text-fill-color:#ffd37a; }
+    .xe-head .s1 { font:600 15px var(--sans,system-ui); color:#fff; margin:4px 0 0; }
+    .xe-head .s2 { font:500 12px var(--mono); letter-spacing:.08em; color:var(--cyan); margin:6px 0 0; }
+    .xe-brand { display:flex; gap:16px; text-align:left; font-size:11px; color:var(--muted); line-height:1.35; }
+    .xe-brand div + div { padding-left:16px; border-left:1px solid var(--line); }
+    .xe-brand b { display:block; font:800 17px var(--sans,system-ui); color:#fff; letter-spacing:.04em; }
+    .xe-grid { display:grid; grid-template-columns:240px minmax(0,1fr) 285px; gap:16px; margin-top:20px; align-items:stretch; }
+    .xe-box { border:1px solid rgba(var(--xb),.4); border-radius:14px; padding:14px; background:linear-gradient(180deg,rgba(var(--xb),.1),rgba(255,255,255,.015)); box-shadow:inset 0 0 24px rgba(var(--xb),.06); }
+    .xe-box > h4 { text-align:center; font:700 15px var(--sans,system-ui); color:#fff; margin:0 0 2px; letter-spacing:.02em; }
+    .xe-box > h4 + p { text-align:center; font-size:11.5px; color:var(--muted); margin:0 0 12px; }
+    .xe-steps { display:grid; gap:8px; counter-reset:xs; position:relative; }
+    .xe-st { display:grid; grid-template-columns:30px 1fr; gap:10px; align-items:center; padding:8px 10px; border:1px solid rgba(var(--cyan-rgb),.25); border-radius:10px; background:rgba(var(--xb),.07); transition:all .25s; position:relative; }
+    .xe-st::before { counter-increment:xs; content:counter(xs); width:28px; height:28px; border-radius:50%; display:grid; place-items:center; font:800 14px var(--sans,system-ui); color:#1a1204; background:linear-gradient(160deg,#fff4cf,#ffd37a); box-shadow:0 0 12px rgba(var(--xg-rgb),.45); }
+    .xe-st:not(:last-child)::after { content:''; position:absolute; left:24px; top:100%; height:8px; border-left:1px dashed rgba(var(--xg-rgb),.55); }
+    .xe-st b { display:block; font:700 12.5px var(--sans,system-ui); color:#fff; line-height:1.2; }
+    .xe-st i { display:block; font-style:normal; font-size:10.5px; color:var(--cyan); line-height:1.3; margin-top:1px; }
+    .xe-st span { display:block; font-size:10.5px; color:var(--muted); line-height:1.3; }
+    .xe-st.lit, .xe-st:hover { border-color:var(--xg); background:rgba(var(--xg-rgb),.1); box-shadow:0 0 16px rgba(var(--xg-rgb),.2); }
+
+    .xe-mid { display:grid; grid-template-columns:minmax(0,1fr); gap:12px; min-width:0; }
+    .xe-stage { position:relative; aspect-ratio:600/620; border:1px solid rgba(var(--xb),.35); border-radius:16px; background:radial-gradient(ellipse at 50% 48%,rgba(var(--xb),.26),rgba(var(--xb),.06) 55%,rgba(2,8,16,.6) 75%); overflow:hidden; box-shadow:0 0 40px rgba(var(--xb),.14) inset; }
+    .xe-stage svg { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+    .xe-stage .ring { fill:none; stroke:rgba(158,231,255,.3); stroke-width:1.2; }
+    .xe-stage .ring.g { stroke:rgba(255,211,122,.55); stroke-width:1.6; filter:drop-shadow(0 0 6px rgba(255,211,122,.5)); }
+    .xe-stage .ring.d { stroke-dasharray:5 8; transform-origin:300px 305px; animation:xeSpin 60s linear infinite; }
+    .xe-stage .spoke { stroke:rgba(255,211,122,.55); stroke-width:1.4; stroke-dasharray:4 9; fill:none; animation:xeDash 1.6s linear infinite; }
+    @keyframes xeDash { to { stroke-dashoffset:-26; } }
+    @keyframes xeSpin { to { transform:rotate(360deg); } }
+    .xe-core { position:absolute; left:50%; top:49%; transform:translate(-50%,-50%); width:31%; text-align:center; z-index:2; }
+    .xe-core .t { font:800 clamp(14px,1.7vw,22px) var(--sans,system-ui); color:#fff; letter-spacing:.03em; line-height:1.05; text-shadow:0 0 14px rgba(var(--xg-rgb),.6); }
+    .xe-core .t sup { font-size:.45em; }
+    .xe-core .u { font-size:clamp(9px,.9vw,11px); color:#d8dee6; margin:3px 0 8px; }
+    .xe-core .h { display:inline-block; padding:7px 10px; border:1.5px solid var(--xg); border-radius:10px; background:rgba(8,14,24,.92); box-shadow:0 0 20px rgba(var(--xg-rgb),.45); }
+    .xe-core .h b { display:block; font:800 clamp(12px,1.3vw,16px) var(--sans,system-ui); color:#ffd37a; }
+    .xe-core .h span { font-size:clamp(8.5px,.85vw,10.5px); color:#fff; line-height:1.25; display:block; }
+    .xe-p { position:absolute; width:23.5%; transform:translate(-50%,-50%); text-align:center; padding:7px 6px 8px; border:1px solid rgba(var(--xg-rgb),.35); border-radius:12px; background:rgba(2,11,22,.93); transition:all .25s; z-index:3; text-decoration:none; display:block; }
+    .xe-p:hover, .xe-p.lit { border-color:var(--xg); box-shadow:0 0 22px rgba(var(--xg-rgb),.4); background:rgba(var(--xg-rgb),.1); }
+    .xe-p .ic { font-size:18px; color:var(--xg); line-height:1; }
+    .xe-p b { display:block; font:800 clamp(9.5px,1vw,12px) var(--sans,system-ui); color:#ffd37a; letter-spacing:.02em; margin-top:2px; }
+    .xe-p strong { display:block; font:700 clamp(8.5px,.9vw,10.5px) var(--sans,system-ui); color:#fff; line-height:1.2; margin-top:1px; }
+    .xe-p span { display:block; font-size:clamp(7.5px,.78vw,9.5px); color:var(--muted); line-height:1.3; margin-top:2px; }
+    .xe-p[data-s="1"] { left:50%; top:10%; }
+    .xe-p[data-s="7"] { left:21%; top:24.5%; }
+    .xe-p[data-s="2"] { left:79%; top:24.5%; }
+    .xe-p[data-s="6"] { left:13%; top:52%; }
+    .xe-p[data-s="3"] { left:87%; top:52%; }
+    .xe-p[data-s="5"] { left:23%; top:81%; }
+    .xe-p[data-s="4"] { left:77%; top:81%; }
+    .xe-right { display:grid; grid-template-columns:minmax(0,1fr); gap:12px; min-width:0; }
+    .xe-ben { display:grid; grid-template-columns:1fr 1fr; gap:8px 18px; margin:0; padding:0; list-style:none; }
+    .xe-ben li { font-size:12px; line-height:1.3; color:#d8dee6; padding-left:16px; position:relative; }
+    .xe-ben li::before { content:'✓'; position:absolute; left:0; top:0; color:var(--xok); font-weight:700; }
+    .xe-ben li small { display:block; font-size:10.5px; color:var(--muted); }
+    .xe-sec { display:grid; grid-template-columns:repeat(5,1fr); gap:12px 6px; text-align:center; }
+    .xe-sec div { font-size:10.5px; line-height:1.2; color:#d8dee6; }
+    .xe-sec i { display:block; font-style:normal; font-size:20px; color:var(--xg); margin-bottom:2px; }
+    .xe-foot { text-align:center; margin-top:18px; font-size:13px; color:#d8dee6; }
+    .xe-foot b { color:#fff; }
+    @media (max-width:1180px) { .xe-grid { grid-template-columns:1fr 1fr; } .xe-mid { grid-column:1 / -1; order:-1; } }
+    @media (max-width:760px) {
+      .xe-head { grid-template-columns:1fr; } .xe-brand { justify-content:center; }
+      .xe-grid { grid-template-columns:1fr; }
+      .xe-stage { aspect-ratio:auto; padding:12px; display:grid; gap:8px; } .xe-stage svg { display:none; }
+      .xe-core, .xe-p { position:static; transform:none; width:auto; }
+      .xe-core { margin:0 0 6px; }
+      .xe-sec { grid-template-columns:repeat(3,1fr); } .xe-ben { grid-template-columns:1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) { .xe-stage .ring.d, .xe-stage .spoke { animation:none; } }
+
+    .xe-right { align-self:start; }
+    .xe-ci::before { display:none; }
+    .xe-ci { grid-template-columns:30px 1fr; }
+    .xe-ci i { width:28px; height:28px; border-radius:50%; display:grid; place-items:center; font-style:normal; font-size:15px; font-weight:800; color:#1a1204; background:linear-gradient(160deg,#fff4cf,#ffd37a); box-shadow:0 0 12px rgba(var(--xg-rgb),.45); }
+    .xe-ci em { display:block; font-style:normal; font-size:10.5px; color:var(--cyan); line-height:1.3; margin-top:1px; }
+    .xe-ci:not(:last-child)::after { display:none; }
+
   </style>
 </head>
 
@@ -2050,6 +2133,129 @@
           </div>
           <div class="caption">Illustrative diagram</div>
         </div>
+
+        <!-- YAS ECOSYSTEM · UNIFIED EXECUTION PLATFORM DIAGRAM -->
+        <div class="fx-frame xe" id="xe" data-reveal>
+          <div class="fx-hud-bar">
+            <span class="fx-live-wrap"><span class="fx-live"></span>YAS ECOSYSTEM // EXECUTION PLATFORM</span>
+            <span class="dim">FROM DATA TO VERIFIED OUTCOMES</span>
+          </div>
+          <div class="fx-body">
+            <div class="xe-head">
+              <div>
+                <h3>YAS ECOSYSTEM<sup>™</sup></h3>
+                <p class="s1">The Unified Intelligence, Connectivity and Execution Platform</p>
+                <p class="s2">7 PILLARS × INTERLINK × SKY RABDAAN × iHEAD — FROM DATA TO VERIFIED OUTCOMES</p>
+              </div>
+              <div class="xe-brand">
+                <div><b>AIOS™</b>Autonomous Intelligent<br>Operating System</div>
+                <div><b>HVT71™</b>Governance &amp; Control</div>
+              </div>
+            </div>
+
+            <div class="xe-grid">
+              <!-- LEFT: end-to-end flow -->
+              <div class="xe-box">
+                <h4>End-to-End Flow</h4><p>From Data to Verified Outcome</p>
+                <div class="xe-steps" id="xeSteps">
+                  <div class="xe-st" data-s="0"><div><b>Data Comes In</b><span>People · Systems · Devices · Enterprise · Cloud · Satellite · Field (iHead)</span></div></div>
+                  <div class="xe-st" data-s="1"><div><b>Ingest &amp; Integrate</b><i>YAS Connect + Interlink</i><span>Discover · Connect · Normalize</span></div></div>
+                  <div class="xe-st" data-s="2"><div><b>Process &amp; Understand</b><i>YAS Database + AI</i><span>Enrich · Analyze · Contextualize</span></div></div>
+                  <div class="xe-st" data-s="3"><div><b>Orchestrate &amp; Execute</b><i>YAS Enterprise</i><span>Plan · Automate · Coordinate (Digital · Human · Physical)</span></div></div>
+                  <div class="xe-st" data-s="4"><div><b>Control &amp; Govern</b><i>YAS Govern (HVT71)</i><span>Authorize · Limit · Hold · Revoke · Audit</span></div></div>
+                  <div class="xe-st" data-s="5"><div><b>Secure &amp; Monitor</b><i>YAS Cybersecurity</i><span>Protect · Detect · Respond · Recover (PQC + Zero-Trust)</span></div></div>
+                  <div class="xe-st" data-s="6"><div><b>Connect Anywhere</b><i>YAS Rabdaan (Satellite) + iHead (Field)</i><span>Reach · Operate · Collect · Control (Any Location)</span></div></div>
+                  <div class="xe-st" data-s="7"><div><b>Verify &amp; Prove</b><i>YAS Proof</i><span>Evidence · Traceability · Compliance · Certification</span></div></div>
+                  <div class="xe-st" data-s="8"><div><b>Outcome &amp; Benefits</b><i>Verified, Measurable and Scalable Results</i><span>Efficiency · Cost Saving · Security · Continuity · Growth</span></div></div>
+                </div>
+              </div>
+
+              <!-- CENTER: ring + fabric bands -->
+              <div class="xe-mid">
+                <div class="xe-stage" id="xeStage">
+                  <svg viewBox="0 0 600 620" fill="none" aria-hidden="true">
+                    <ellipse class="ring" cx="300" cy="305" rx="288" ry="292"/>
+                    <ellipse class="ring d" cx="300" cy="305" rx="218" ry="220"/>
+                    <ellipse class="ring g" cx="300" cy="305" rx="120" ry="108"/>
+                    <path class="spoke" d="M300,305 L300,80"/>
+                    <path class="spoke" d="M300,305 L126,170"/>
+                    <path class="spoke" d="M300,305 L474,170"/>
+                    <path class="spoke" d="M300,305 L78,322"/>
+                    <path class="spoke" d="M300,305 L522,322"/>
+                    <path class="spoke" d="M300,305 L138,500"/>
+                    <path class="spoke" d="M300,305 L462,500"/>
+                  </svg>
+                  <div class="xe-core">
+                    <div class="t">YAS AIOS<sup>™</sup></div>
+                    <div class="u">Unified Operating System</div>
+                    <div class="h"><b>HVT71™</b><span>Governance, Authority &amp; Control</span></div>
+                  </div>
+                  <a class="xe-p" data-s="1" href="pillar-connect.html"><div class="ic">⛓</div><b>YAS CONNECT</b><strong>Universal Connectivity</strong><span>People · Systems · Devices<br>Apps · Cloud · Satellite</span></a>
+                  <a class="xe-p" data-s="7" href="pillar-proof.html"><div class="ic">✔</div><b>YAS PROOF</b><strong>Evidence &amp; Assurance</strong><span>Verification · Audit<br>Traceability · Certification<br>Compliance</span></a>
+                  <div class="xe-p" data-s="2"><div class="ic">▤</div><b>YAS DATABASE</b><strong>Trusted Data Foundation</strong><span>Ingestion · Integration<br>Processing · Knowledge<br>Real-time · Sovereign</span></div>
+                  <a class="xe-p" data-s="6" href="pillar-rabadan.html"><div class="ic">✦</div><b>YAS RABDAAN</b><strong>Sovereign Space &amp; Communication</strong><span>Satellite · Remote Sites<br>Global Coverage · Resilient<br>Secure · Always-On</span></a>
+                  <a class="xe-p" data-s="3" href="pillar-enterprise.html"><div class="ic">▥</div><b>YAS ENTERPRISE</b><strong>Applications &amp; Operations</strong><span>ERP · CRM · SCM · Finance<br>HR · Assets · Workflows<br>AI Operations</span></a>
+                  <a class="xe-p" data-s="5" href="pillar-cybersecurity.html"><div class="ic">⛨</div><b>YAS CYBERSECURITY</b><strong>End-to-End Protection</strong><span>Zero-Trust · PQC · Encryption<br>Identity · Threat Monitoring<br>Response · Resilience</span></a>
+                  <a class="xe-p" data-s="4" href="pillar-govern.html"><div class="ic">⚖</div><b>YAS GOVERN</b><strong>Authority, Policy &amp; Control</strong><span>Capability Passport<br>Authority Graph · HVT SWITCH<br>Decision Validity · Reversibility</span></a>
+                </div>
+        <div class="xe-box">
+          <h4>Key Benefits</h4>
+          <ul class="xe-ben" style="margin-top:10px">
+            <li>One Ecosystem, Seven Pillars</li>
+            <li>Faster Execution &amp; Lower Cost</li>
+            <li>Connects Digital, Human and Physical</li>
+            <li>Verified and Auditable Outcomes</li>
+            <li>Works Anywhere<small>(UAE · India · USA · Global)</small></li>
+            <li>Scalable Across Industries</li>
+            <li>Sovereign, Secure and Compliant<small>(ISO/IEC 27001 · NIS2 · UAE Policy · PQC)</small></li>
+            <li>Future-Ready<small>(AI · Space · Devices · Enterprise · Global Operations)</small></li>
+          </ul>
+        </div>
+        <div class="xe-box">
+          <h4>Applicable Sectors</h4>
+          <div class="xe-sec" style="margin-top:10px">
+            <div><i>⌂</i>Government &amp; Public</div>
+            <div><i>⚡</i>Energy (Oil &amp; Gas)</div>
+            <div><i>✈︎</i>Aviation &amp; Space</div>
+            <div><i>⛨</i>Defence &amp; Security</div>
+            <div><i>▤</i>Logistics &amp; Supply Chain</div>
+            <div><i>◈</i>Finance &amp; Insurance</div>
+            <div><i>✚</i>Healthcare &amp; Life Sciences</div>
+            <div><i>▥</i>Smart Cities</div>
+            <div><i>⚙</i>Manufacturing &amp; Industry</div>
+          </div>
+        </div>
+            
+              </div>
+
+              <!-- RIGHT -->
+              <div class="xe-right">
+                <div class="xe-box">
+                  <div class="xe-steps">
+                    <div class="xe-st xe-ci"><i>∞</i><div><b>INTERLINK™</b><em>The Universal Connection Fabric</em><span>Discover · Map · Configure · Connect · Orchestrate · Verify</span></div></div>
+                    <div class="xe-st xe-ci"><i>✦</i><div><b>Sky Rabdaan™</b><em>Sovereign Satellite Network</em><span>Global · Secured · Low Latency · Remote Access</span></div></div>
+                    <div class="xe-st xe-ci"><i>⌁</i><div><b>iHead™</b><em>Field &amp; Device Connectivity</em><span>Any Device · Any Site · Anywhere · Operate · Control · Collect · Execute</span></div></div>
+                    <div class="xe-st xe-ci"><i>⚖</i><div><b>Governed A.I</b><em>Every agent action controlled</em><span>Authorize · Limit · Hold · Revoke · Audit</span></div></div>
+                    <div class="xe-st xe-ci"><i>⇄</i><div><b>Fragmented to Unfragmented</b><em>One connected ecosystem</em><span>Legacy systems, data and routes unified through Interlink</span></div></div>
+                    <div class="xe-st xe-ci"><i>✺</i><div><b>Enterprise A.I Intelligence</b><em>Intelligence across the enterprise</em><span>AI on a trusted data foundation, across ERP, CRM, operations and field</span></div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="xe-foot"><b>A Unified, Sovereign and Scalable Ecosystem</b> — Connecting Intelligence, Data, Space and the Physical World to Deliver Verified Outcomes.</div>
+          </div>
+          <div class="caption">Illustrative diagram</div>
+        </div>
+        <script>
+          (() => {
+            const root = document.getElementById('xe'); if (!root) return;
+            const steps = [...root.querySelectorAll('.xe-st')], ps = [...root.querySelectorAll('.xe-p')];
+            const on = (s, v) => { steps.forEach(x => x.classList.toggle('lit', v && +x.dataset.s === s)); ps.forEach(x => x.classList.toggle('lit', v && +x.dataset.s === s)); };
+            [...steps, ...ps].forEach(el => { el.addEventListener('mouseenter', () => on(+el.dataset.s, true)); el.addEventListener('mouseleave', () => on(+el.dataset.s, false)); });
+          })();
+        </script>
+
 
         <div class="eco-layout">
           <div class="fx-frame" data-reveal>

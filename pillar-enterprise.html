@@ -27,6 +27,94 @@
     .cap b { display:block; font-size:16px; color:#fff; margin-bottom:6px; }
     .cap span { font:500 12px var(--mono); color:var(--cyan); }
     .fx-frame{position:relative;box-shadow:0 0 28px rgba(158,231,255,.06);transition:border-color .3s,box-shadow .3s}.fx-frame:hover{border-color:rgba(158,231,255,.38);box-shadow:0 0 36px rgba(158,231,255,.12)}.fx-hud-bar::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 8px var(--cyan);margin-right:8px;display:inline-block}
+
+    /* ===== YAS ENTERPRISE DIAGRAM ===== */
+    :root { --gold:#ffd37a; --gold-rgb:255,211,122; }
+    .il { display:grid; gap:14px; }
+    .il-title { text-align:center; padding:6px 0 4px; }
+    .il-title h2 { font-size:clamp(26px,4vw,40px); font-weight:600; letter-spacing:-.02em; }
+    .il-title h2 em { font-style:normal; color:var(--gold); }
+    .il-title p { color:var(--muted); font-size:14px; margin-top:2px; }
+    .il-main { display:grid; grid-template-columns:230px 1fr 230px; gap:14px; align-items:start; }
+    .il-col { display:grid; gap:12px; }
+    .il-box { border:1px solid rgba(var(--cyan-rgb),.22); border-radius:10px; background:rgba(255,255,255,.025); padding:14px 16px; }
+    .il-box h3 { font:600 15px var(--sans); color:var(--gold); margin-bottom:8px; display:flex; align-items:center; gap:8px; }
+    .il-box h3 i { font-style:normal; color:var(--cyan); font-size:15px; }
+    .il-box h3 small { display:block; font:400 10.5px var(--sans); color:var(--muted); }
+    .il-box p, .il-box li { font-size:12.5px; line-height:1.45; color:#d8dee6; }
+    .il-box ul { gap:6px; }
+    .il-box li { padding-left:18px; }
+    .il-box li::before { content:'✓'; color:#6fe3a0; font-size:12px; }
+    .il-box li b { color:#fff; font-weight:600; }
+    .il-pass { text-align:center; font:600 11px var(--mono); letter-spacing:.1em; color:var(--cyan); padding:2px 0; }
+    .il-center { display:grid; grid-template-columns:1fr 170px 1fr; gap:10px; align-items:center; }
+    .il-list { display:grid; gap:8px; }
+    .il-list .hd { font:600 13px var(--sans); color:#fff; padding:0 4px 2px; }
+    .il-list .hd small { display:block; font:400 10.5px var(--sans); color:var(--muted); }
+    .il-item { border:1px solid rgba(var(--cyan-rgb),.22); border-radius:8px; padding:9px 11px; background:rgba(158,231,255,.04); font-size:12px; line-height:1.3; }
+    .il-item b { display:block; font-size:12.5px; color:#fff; }
+    .il-item span { color:var(--muted); font-size:10.5px; }
+    .il-orb { aspect-ratio:1; border-radius:50%; display:grid; place-items:center; text-align:center; padding:10px;
+      background:radial-gradient(circle at 50% 40%, rgba(var(--gold-rgb),.28), rgba(var(--cyan-rgb),.10) 55%, rgba(0,0,0,.6) 75%);
+      border:2px solid rgba(var(--gold-rgb),.7); box-shadow:0 0 40px rgba(var(--gold-rgb),.35), inset 0 0 30px rgba(var(--gold-rgb),.18); animation:ilPulse 3.2s ease-in-out infinite; }
+    .il-orb b { display:block; font:700 16px var(--sans); letter-spacing:.06em; color:#fff; }
+    .il-orb span { font-size:10.5px; color:#d8dee6; line-height:1.25; display:block; }
+    .il-orb .lg { font-size:28px; color:var(--gold); line-height:1; margin-bottom:4px; }
+    @keyframes ilPulse { 50% { box-shadow:0 0 58px rgba(var(--gold-rgb),.55), inset 0 0 36px rgba(var(--gold-rgb),.26); } }
+
+    .il-flow-wrap { border:1px solid rgba(var(--gold-rgb),.3); border-radius:10px; padding:14px 16px; background:rgba(var(--gold-rgb),.025); }
+    .il-flow-wrap > h3 { text-align:center; font:600 17px var(--sans); margin-bottom:12px; }
+    .il-flow-wrap > h3 em { font-style:normal; color:var(--gold); }
+    .il-field { display:grid; grid-template-columns:1fr 44px 1fr; gap:10px; align-items:stretch; }
+    .il-unit { border:1px solid rgba(var(--cyan-rgb),.28); border-radius:10px; padding:14px; background:rgba(255,255,255,.02); }
+    .il-unit h4 { font:700 18px var(--sans); color:#fff; letter-spacing:.02em; }
+    .il-unit > p { font-size:12px; color:var(--muted); margin-bottom:10px; }
+    .il-feats { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; }
+    .il-feat { border:1px solid rgba(var(--gold-rgb),.3); border-radius:8px; padding:9px 6px; text-align:center; background:rgba(255,255,255,.02); }
+    .il-feat .ic { font-size:18px; color:var(--gold); line-height:1.2; }
+    .il-feat b { display:block; font:600 11px var(--sans); color:#fff; line-height:1.25; margin-top:2px; }
+    .il-link { display:grid; place-items:center; color:var(--gold); font-size:22px; }
+
+    .il-out { display:grid; grid-template-columns:repeat(5,1fr); gap:12px; }
+    .il-oc { border:1px solid rgba(var(--gold-rgb),.3); border-radius:10px; padding:14px 10px; text-align:center; background:rgba(255,255,255,.02); }
+    .il-oc .ic { font-size:22px; color:var(--cyan); line-height:1.2; }
+    .il-oc b { display:block; font:600 14px var(--sans); color:#fff; margin-top:2px; }
+    .il-oc .v { display:block; font:700 22px var(--mono); color:var(--gold); margin:4px 0; }
+    .il-oc span { display:block; font-size:11px; color:var(--muted); line-height:1.3; }
+    .il-note { text-align:center; font:500 10.5px var(--mono); letter-spacing:.08em; color:var(--muted); margin-top:-4px; }
+
+    .il-tag { text-align:center; padding:14px 10px 4px; border-top:1px solid var(--line); }
+    .il-tag b { display:block; font:600 clamp(16px,2.4vw,22px) var(--mono); letter-spacing:.3em; color:var(--gold); }
+    .il-tag span { font-size:14px; color:#d8dee6; }
+
+    .il { position:relative; }
+    .il > * { position:relative; z-index:1; }
+    .il > svg.il-lines { position:absolute; inset:0; width:100%; height:100%; z-index:0; pointer-events:none; overflow:visible; }
+    .il-lines path { fill:none; stroke-linecap:round; }
+    .il-lines .ln { stroke:rgba(158,231,255,.38); stroke-width:1.2; }
+    .il-lines .ln.g { stroke:rgba(255,211,122,.55); }
+    .il-lines .fl { stroke:#9ee7ff; stroke-width:1.8; stroke-dasharray:3 16; animation:ilDash 1.6s linear infinite; filter:drop-shadow(0 0 3px #9ee7ff); }
+    .il-lines .fl.g { stroke:#ffd37a; filter:drop-shadow(0 0 3px #ffd37a); }
+    .il-lines .fl.rev { animation-direction:reverse; }
+    .il-lines circle { fill:#9ee7ff; filter:drop-shadow(0 0 4px #9ee7ff); }
+    .il-lines circle.g { fill:#ffd37a; filter:drop-shadow(0 0 4px #ffd37a); }
+    @keyframes ilDash { to { stroke-dashoffset:-19; } }
+    @media (max-width: 768px) { .il > svg.il-lines { display:none; } }
+    @media (prefers-reduced-motion: reduce) { .il-lines .fl, .il-orb { animation:none; } }
+    @media (max-width: 980px) {
+      .il-main { grid-template-columns:1fr 1fr; }
+      .il-main .il-center { grid-column:1 / -1; order:-1; }
+      .il-out { grid-template-columns:repeat(3,1fr); }
+      .il-field { grid-template-columns:1fr; }
+      .il-link { transform:rotate(90deg); }
+    }
+    @media (max-width: 768px) {
+      .il-main { grid-template-columns:1fr !important; }
+      .il-center { grid-template-columns:1fr !important; }
+      .il-orb { width:170px; margin:0 auto; order:-1; }
+      .il-feats { grid-template-columns:repeat(2,1fr) !important; }
+      .il-out { grid-template-columns:repeat(2,1fr) !important; }
+    }
     @media (max-width: 768px) {
       html, body { overflow-x: hidden; }
       .wrap { padding: 20px 16px 56px !important; }
@@ -46,6 +134,140 @@
     <div class="eyebrow">Pillar 02 of 7 · Work on your enterprise data</div>
     <h1>YAS Enterprise</h1>
     <p class="sub">Work on your enterprise data</p>
+
+    <!-- ===== ARCHITECTURE DIAGRAM ===== -->
+    <div class="fx-frame" style="margin-top:20px">
+      <div class="fx-hud-bar"><span>YAS ENTERPRISE · AI-POWERED ENTERPRISE OPERATIONS ECOSYSTEM</span><span>ARCHITECTURE DIAGRAM</span></div>
+      <div class="fx-body il" id="il">
+
+        <div class="il-title">
+          <h2>YAS <em>ENTERPRISE</em></h2>
+          <p style="font-size:18px;color:#fff;margin-top:2px">AI-Powered Enterprise Operations Ecosystem</p>
+          <p>The Enterprise Execution Layer that turns Trusted Data into Operational Action, Measurable Outcomes and Sustainable Growth.</p>
+        </div>
+
+        <div class="il-main">
+          <!-- LEFT COLUMN : inputs -->
+          <div class="il-col">
+            <div class="il-box">
+              <h3><i>⛓</i><span>YAS Connect<small>Secure &amp; Trusted Connectivity</small></span></h3>
+              <ul>
+                <li>APIs &amp; Applications</li>
+                <li>Enterprise Systems (ERP / CRM / SCM)</li>
+                <li>Partners &amp; Third Parties</li>
+                <li>IoT / Field Devices</li>
+                <li>Cloud &amp; On-Premise</li>
+                <li>Real-time Data &amp; Requests</li>
+              </ul>
+            </div>
+            <div class="il-pass">TRUSTED DATA &amp; REQUESTS ›</div>
+            <div class="il-box">
+              <h3><i>▤</i><span>YAS Database<small>Unified &amp; Trusted Data Foundation</small></span></h3>
+              <ul>
+                <li>Operational Data</li>
+                <li>Asset &amp; Facility Data</li>
+                <li>Customer &amp; Service Data</li>
+                <li>Business &amp; Financial Data</li>
+                <li>Historical &amp; Real-time Data</li>
+                <li>Governed &amp; High-Quality Data</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- CENTER : enterprise core -->
+          <div class="il-center">
+            <div class="il-list">
+              <div class="hd">Run the Operation<small>(Core enterprise modules)</small></div>
+              <div class="il-item"><b>Operations Management</b><span>(Plan, run and track daily work)</span></div>
+              <div class="il-item"><b>Workflow &amp; Process Automation</b><span>(Routine steps run on their own)</span></div>
+              <div class="il-item"><b>Asset &amp; Maintenance Management</b><span>(Equipment, upkeep, uptime)</span></div>
+              <div class="il-item"><b>Business Intelligence &amp; Analytics</b><span>(Reports from your own records)</span></div>
+            </div>
+            <div class="il-orb">
+              <div>
+                <div class="lg">▦</div>
+                <b>YAS ENTERPRISE</b>
+                <span>Intelligent Enterprise Operations</span>
+              </div>
+            </div>
+            <div class="il-list">
+              <div class="hd">See &amp; Decide<small>(Visibility and coordination)</small></div>
+              <div class="il-item"><b>Enterprise Dashboards</b><span>(Real-time)</span></div>
+              <div class="il-item"><b>Remote-Site Coordination</b><span>(Multi-location)</span></div>
+              <div class="il-item"><b>Service &amp; Resource Management</b><span>(People, parts, requests)</span></div>
+              <div class="il-item"><b>Executive Decision Support</b><span>(AI insights)</span></div>
+            </div>
+          </div>
+
+          <!-- RIGHT COLUMN : connected ecosystem -->
+          <div class="il-col">
+            <div class="il-box">
+              <h3><i>⇄</i>Connected Ecosystem</h3>
+              <p style="color:var(--muted);font-size:11px">Two-way link between YAS Enterprise and the people it serves</p>
+            </div>
+            <div class="il-box">
+              <h3><i>☺</i>Customers</h3>
+              <p>Services, requests, status and outcomes</p>
+            </div>
+            <div class="il-box">
+              <h3><i>⚭</i>Partners</h3>
+              <p>Secure collaboration, data exchange and joint operations</p>
+            </div>
+            <div class="il-box">
+              <h3><i>⛑</i>Operational Teams</h3>
+              <p>Field, site and control-center execution</p>
+            </div>
+            <div class="il-box">
+              <h3><i>▥</i>Business Units</h3>
+              <p>Operations, finance, supply chain, HR and more</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- CONNECTIVITY & FIELD EXECUTION -->
+        <div class="il-flow-wrap">
+          <h3>YAS <em>Connectivity &amp; Field Execution</em></h3>
+          <div class="il-field">
+            <div class="il-unit">
+              <h4>SKY RABDAAN</h4>
+              <p>Satellite Transport &amp; Remote Connectivity</p>
+              <div class="il-feats">
+                <div class="il-feat"><div class="ic">◍</div><b>Ubiquitous Coverage</b></div>
+                <div class="il-feat"><div class="ic">((•))</div><b>Remote &amp; Harsh Locations</b></div>
+                <div class="il-feat"><div class="ic">⛨</div><b>Secure &amp; Resilient Link</b></div>
+                <div class="il-feat"><div class="ic">⏱</div><b>Real-time Data Transfer</b></div>
+              </div>
+            </div>
+            <div class="il-link">⇄</div>
+            <div class="il-unit">
+              <h4>iHEAD</h4>
+              <p>Site Gateway &amp; Device Connectivity</p>
+              <div class="il-feats">
+                <div class="il-feat"><div class="ic">⌁</div><b>Local Device Interface</b></div>
+                <div class="il-feat"><div class="ic">◉</div><b>Sensors &amp; Equipment</b></div>
+                <div class="il-feat"><div class="ic">⚙</div><b>Industrial &amp; Field Assets</b></div>
+                <div class="il-feat"><div class="ic">▣</div><b>Remote Monitoring &amp; Control</b></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- OUTCOMES -->
+        <div class="il-out">
+          <div class="il-oc"><div class="ic">⚙</div><b>Efficiency</b><span class="v">↑ 30–50%</span><span>Higher operational productivity</span></div>
+          <div class="il-oc"><div class="ic">⛨</div><b>Resilience</b><span class="v">↑ 99.9%</span><span>Continuity across sites and conditions</span></div>
+          <div class="il-oc"><div class="ic">◍</div><b>Cost Control</b><span class="v">↓ 15–40%</span><span>Lower operational and maintenance costs</span></div>
+          <div class="il-oc"><div class="ic">☆</div><b>Service Delivery</b><span class="v">↑ 40–60%</span><span>Faster, more reliable, higher-quality services</span></div>
+          <div class="il-oc"><div class="ic">▲</div><b>Growth</b><span class="v">↑ 20–50%</span><span>Higher utilization, new revenues, scalable expansion</span></div>
+        </div>
+        <div class="il-note">ENTERPRISE OUTCOMES &amp; BENEFITS · TARGET RANGES, NOT GUARANTEES</div>
+
+        <div class="il-tag">
+          <b>YAS ENTERPRISE</b>
+          <span>Trusted data in, operational action out, from the head office to the remote site.</span>
+        </div>
+      </div>
+    </div>
 
     <div class="twocol">
       <div class="fx-frame">
@@ -91,11 +313,11 @@
       <div class="fx-body" style="padding:16px 20px">
         <svg viewBox="0 0 720 90" fill="none" style="width:100%;height:auto;margin-bottom:14px"><line x1="90" y1="45" x2="630" y2="45" stroke="rgba(158,231,255,.4)" stroke-width="1.5" stroke-dasharray="6 6"/><circle cx="90" cy="45" r="22" fill="#0b0d10" stroke="#9ee7ff"/><text x="90" y="49" fill="#fff" font-size="10" text-anchor="middle" font-family="monospace">LEADER</text><circle cx="270" cy="45" r="22" fill="#0b0d10" stroke="#9ee7ff"/><text x="270" y="49" fill="#fff" font-size="10" text-anchor="middle" font-family="monospace">WORKER</text><rect x="410" y="23" width="100" height="44" rx="6" fill="#12100a" stroke="#ffd37a"/><text x="460" y="49" fill="#ffd37a" font-size="10" text-anchor="middle" font-family="monospace">GOVERN</text><circle cx="630" cy="45" r="22" fill="#0b0d10" stroke="#4ade80"/><text x="630" y="49" fill="#4ade80" font-size="10" text-anchor="middle" font-family="monospace">ERP</text></svg>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;font:500 11px ui-monospace,monospace">
-    <div style="padding:12px;border:1px solid rgba(158,231,255,.35);border-radius:8px;background:#0b0d10;text-align:center"><div style="color:#9ee7ff">LEADER AGENT</div><div style="color:#9a9a9a;margin-top:4px">Plans &amp; Verifies</div></div>
-    <div style="padding:12px;border:1px solid rgba(158,231,255,.35);border-radius:8px;background:#0b0d10;text-align:center"><div style="color:#9ee7ff">WORKER AGENT</div><div style="color:#9a9a9a;margin-top:4px">1 Step at a Time</div></div>
-    <div style="padding:12px;border:1px solid #ffd37a;border-radius:8px;background:#12100a;text-align:center"><div style="color:#ffd37a">YAS GOVERN</div><div style="color:#9a9a9a;margin-top:4px">49/49 ERP Tests</div></div>
-    <div style="padding:12px;border:1px solid rgba(158,231,255,.35);border-radius:8px;background:#0b0d10;text-align:center"><div style="color:#fff">LIVE ERP</div><div style="color:#9a9a9a;margin-top:4px">Read-Back Confirmed</div></div>
-  </div>
+          <div style="padding:12px;border:1px solid rgba(158,231,255,.35);border-radius:8px;background:#0b0d10;text-align:center"><div style="color:#9ee7ff">LEADER AGENT</div><div style="color:#9a9a9a;margin-top:4px">Plans &amp; Verifies</div></div>
+          <div style="padding:12px;border:1px solid rgba(158,231,255,.35);border-radius:8px;background:#0b0d10;text-align:center"><div style="color:#9ee7ff">WORKER AGENT</div><div style="color:#9a9a9a;margin-top:4px">1 Step at a Time</div></div>
+          <div style="padding:12px;border:1px solid #ffd37a;border-radius:8px;background:#12100a;text-align:center"><div style="color:#ffd37a">YAS GOVERN</div><div style="color:#9a9a9a;margin-top:4px">49/49 ERP Tests</div></div>
+          <div style="padding:12px;border:1px solid rgba(158,231,255,.35);border-radius:8px;background:#0b0d10;text-align:center"><div style="color:#fff">LIVE ERP</div><div style="color:#9a9a9a;margin-top:4px">Read-Back Confirmed</div></div>
+        </div>
       </div>
     </div>
 
@@ -107,6 +329,9 @@
       <div class="cap"><b>2 · Leader and worker teams</b><span>● Built · tested on one ERP</span></div>
       <div class="cap"><b>3 · Verified on a real ERP</b><span>● Verified on one running ERP so far</span></div>
     </div>
+
+    <div class="eyebrow" style="margin-top:36px;font:500 11px ui-monospace,monospace;letter-spacing:.16em;color:#9ee7ff;text-transform:uppercase">Key Benefits</div>
+    <div class="caps" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:20px"><div class="cap" style="border:1px solid rgba(158,231,255,.2);border-radius:10px;padding:18px;background:rgba(255,255,255,.02)"><b style="display:block;font-size:16px;color:#fff;margin-bottom:6px">Grounded Answers</b><span style="font:500 12px ui-monospace,monospace;color:#4ade80">✓ Every response cited from your own records</span></div><div class="cap" style="border:1px solid rgba(158,231,255,.2);border-radius:10px;padding:18px;background:rgba(255,255,255,.02)"><b style="display:block;font-size:16px;color:#fff;margin-bottom:6px">Clear Accountability</b><span style="font:500 12px ui-monospace,monospace;color:#4ade80">✓ Named owner & role-limited tools per agent</span></div><div class="cap" style="border:1px solid rgba(158,231,255,.2);border-radius:10px;padding:18px;background:rgba(255,255,255,.02)"><b style="display:block;font-size:16px;color:#fff;margin-bottom:6px">Production Proven</b><span style="font:500 12px ui-monospace,monospace;color:#4ade80">✓ Verified against live ERP policy tests</span></div></div>
   </div>
 
   <script>
@@ -128,29 +353,7 @@
         document.getElementById('connOut').innerHTML = msgs[i][1];
       }));
 
-      const c = document.getElementById('connGraph');
-      if (!c) return;
-      const x = c.getContext('2d');
-      const pts = Array.from({ length: 42 }, (_, i) => 0.45 + 0.18 * Math.sin(i * 0.4));
-      const resize = () => { c.width = c.clientWidth * (devicePixelRatio || 1); c.height = 150 * (devicePixelRatio || 1); };
-      resize(); addEventListener('resize', resize);
-      const draw = (t) => {
-        const w = c.width, h = c.height;
-        x.clearRect(0, 0, w, h);
-        x.strokeStyle = 'rgba(158,231,255,.08)'; x.lineWidth = 1;
-        for (let i = 1; i < 4; i++) { const y = (h / 4) * i; x.beginPath(); x.moveTo(0, y); x.lineTo(w, y); x.stroke(); }
-        pts.shift(); pts.push(0.42 + 0.18 * Math.sin(t * 0.004) + (Math.random() - 0.5) * 0.08);
-        x.strokeStyle = '#9ee7ff'; x.lineWidth = 2; x.shadowColor = 'rgba(158,231,255,.7)'; x.shadowBlur = 10;
-        x.beginPath();
-        pts.forEach((p, i) => {
-          const px = (i / (pts.length - 1)) * w, py = h - p * h;
-          i ? x.lineTo(px, py) : x.moveTo(px, py);
-        });
-        x.stroke(); x.shadowBlur = 0;
-        requestAnimationFrame(draw);
-      };
-      requestAnimationFrame(draw);
-
+      /* background snake lines */
       const bg = document.getElementById('bgLines');
       if (bg) {
         const bx = bg.getContext('2d');
@@ -195,6 +398,126 @@
         };
         requestAnimationFrame(bDraw);
       }
+    })();
+  </script>
+
+  <!-- animated connector lines for the diagram -->
+  <script>
+    (() => {
+      const root = document.getElementById('il');
+      if (!root) return;
+      const NS = 'http://www.w3.org/2000/svg';
+      let svg = null;
+      const add = (tag, attrs, cls) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (cls) e.setAttribute('class', cls); svg.appendChild(e); return e; };
+      const box = (el) => { const r = el.getBoundingClientRect(), o = root.getBoundingClientRect(); return { l:r.left-o.left, r:r.right-o.left, t:r.top-o.top, b:r.bottom-o.top, cx:(r.left+r.right)/2-o.left, cy:(r.top+r.bottom)/2-o.top, w:r.width, h:r.height }; };
+      const link = (d, g, rev) => { add('path', { d }, 'ln' + (g ? ' g' : '')); add('path', { d }, 'fl' + (g ? ' g' : '') + (rev ? ' rev' : '')); };
+      const dot = (x, y, g) => add('circle', { cx:x, cy:y, r:2.6 }, g ? 'g' : '');
+
+      const draw = () => {
+        if (svg) svg.remove();
+        svg = document.createElementNS(NS, 'svg');
+        svg.setAttribute('class', 'il-lines');
+        root.insertBefore(svg, root.firstChild);
+        if (innerWidth <= 768) return;
+        const stacked = innerWidth <= 980;
+        const orbEl = root.querySelector('.il-orb');
+        const o = box(orbEl), rad = o.w / 2;
+
+        // 1. every module -> orb
+        if (!stacked) {
+          root.querySelectorAll('.il-center .il-list').forEach((list, li) => {
+            const left = li === 0;
+            list.querySelectorAll('.il-item').forEach(it => {
+              const b = box(it);
+              const sx = left ? b.r : b.l, sy = b.cy;
+              let vx = sx - o.cx, vy = sy - o.cy; const len = Math.hypot(vx, vy); vx /= len; vy /= len;
+              const ex = o.cx + vx * rad, ey = o.cy + vy * rad;
+              const c1x = sx + (left ? 1 : -1) * Math.abs(ex - sx) * .55, c1y = sy;
+              const c2x = o.cx + vx * (rad + 55), c2y = o.cy + vy * (rad + 55);
+              link(`M${sx},${sy} C${c1x},${c1y} ${c2x},${c2y} ${ex},${ey}`, false, !left);
+              dot(sx, sy); dot(ex, ey, true);
+            });
+          });
+        }
+
+        // 2. side columns <-> centre block (inputs flow in, ecosystem is two-way)
+        const cols = root.querySelectorAll('.il-main > .il-col');
+        const ctr = box(root.querySelector('.il-center'));
+        if (!stacked && cols.length === 2) {
+          cols.forEach((col, i) => {
+            const left = i === 0;
+            col.querySelectorAll('.il-box').forEach(bx => {
+              const b = box(bx);
+              const sx = left ? b.r : b.l, ex = left ? ctr.l : ctr.r, y = b.cy;
+              const mx = (sx + ex) / 2;
+              link(`M${sx},${y} C${mx},${y} ${mx},${y} ${ex},${y}`, true, !left);
+              dot(sx, y, true);
+            });
+          });
+        }
+
+        // 2b. chain the boxes inside each side column top-to-bottom
+        if (!stacked) {
+          cols.forEach(col => {
+            const bs = [...col.querySelectorAll('.il-box')];
+            for (let i = 0; i < bs.length - 1; i++) {
+              const a = box(bs[i]), c2 = box(bs[i + 1]), x = a.l + 18;
+              link(`M${x},${a.b} L${x},${c2.t}`, true);
+              dot(x, a.b, true); dot(x, c2.t, true);
+            }
+          });
+        }
+
+        // 3. orb -> connectivity & field execution
+        const fw = box(root.querySelector('.il-flow-wrap'));
+        link(`M${o.cx},${o.b} L${o.cx},${fw.t}`, true);
+        dot(o.cx, o.b, true); dot(o.cx, fw.t, true);
+
+        // 3b. orb -> each unit (Sky Rabdaan, iHEAD) through the panel
+        const units = [...root.querySelectorAll('.il-unit')];
+        if (!stacked) {
+          units.forEach(u => {
+            const b = box(u), my = (o.b + b.t) / 2;
+            link(`M${o.cx},${o.b} C${o.cx},${my} ${b.cx},${my} ${b.cx},${b.t}`, true);
+            dot(b.cx, b.t, true);
+          });
+          // Sky Rabdaan <-> iHEAD
+          if (units.length === 2) {
+            const a = box(units[0]), c = box(units[1]);
+            link(`M${a.r},${a.cy} L${c.l},${c.cy}`, false);
+            dot(a.r, a.cy); dot(c.l, c.cy);
+          }
+          // chain the four capability chips in each unit
+          root.querySelectorAll('.il-feats').forEach(row => {
+            const fs = [...row.querySelectorAll('.il-feat')];
+            for (let i = 0; i < fs.length - 1; i++) {
+              const a = box(fs[i]), c = box(fs[i + 1]);
+              link(`M${a.r},${a.cy} L${c.l},${c.cy}`, true);
+            }
+          });
+        }
+
+        // 4. connectivity panel -> each outcome (fanned like the Connect page)
+        const outs = [...root.querySelectorAll('.il-out .il-oc')];
+        if (!stacked) {
+          outs.forEach(oc => {
+            const b = box(oc), sy = fw.b, ey = b.t, my = (sy + ey) / 2;
+            link(`M${o.cx},${sy} C${o.cx},${my} ${b.cx},${my} ${b.cx},${ey}`, true);
+            dot(b.cx, ey, true);
+          });
+          // 5. outcomes linked sideways
+          for (let i = 0; i < outs.length - 1; i++) {
+            const a = box(outs[i]), c = box(outs[i + 1]);
+            link(`M${a.r},${a.cy} L${c.l},${c.cy}`, false);
+          }
+        }
+      };
+      let raf;
+      const sched = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(draw); };
+      addEventListener('resize', sched);
+      addEventListener('load', sched);
+      if (window.ResizeObserver) new ResizeObserver(sched).observe(root);
+      sched();
     })();
   </script>
   <script src="pillar-fx.js"></script>

@@ -27,6 +27,107 @@
     .cap b { display:block; font-size:16px; color:#fff; margin-bottom:6px; }
     .cap span { font:500 12px var(--mono); color:var(--cyan); }
     .fx-frame{position:relative;box-shadow:0 0 28px rgba(158,231,255,.06);transition:border-color .3s,box-shadow .3s}.fx-frame:hover{border-color:rgba(158,231,255,.38);box-shadow:0 0 36px rgba(158,231,255,.12)}.fx-hud-bar::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 8px var(--cyan);margin-right:8px;display:inline-block}
+
+    /* ===== YAS CYBERSECURITY DIAGRAM (shield hero + hex controls + elbow buses) ===== */
+    :root { --blue:#3aa0ff; --blue-rgb:58,160,255; --ok:#4ade80; }
+    .fw { display:grid; gap:16px; position:relative; }
+    .fw > * { position:relative; z-index:1; }
+    .fw > svg.fw-lines { position:absolute; inset:0; width:100%; height:100%; z-index:0; pointer-events:none; overflow:visible; }
+    .fw-title { text-align:center; padding:4px 0 2px; }
+    .fw-title h2 { font-size:clamp(26px,4.2vw,44px); font-weight:700; letter-spacing:.02em; background:linear-gradient(180deg,#fff,#9ee7ff 60%,#3aa0ff); -webkit-background-clip:text; background-clip:text; color:transparent; }
+    .fw-title .s1 { color:#fff; font-size:16px; margin-top:2px; }
+    .fw-chips { display:flex; justify-content:center; flex-wrap:wrap; gap:10px; margin-top:10px; }
+    .fw-chips span { font:500 12px var(--mono); letter-spacing:.14em; color:var(--cyan); padding:5px 14px; border:1px solid rgba(var(--cyan-rgb),.3); border-radius:999px; background:rgba(var(--blue-rgb),.08); }
+
+    .fw-hexrow { display:grid; grid-template-columns:repeat(8,1fr); gap:8px; }
+    .fw-hex { clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%); background:linear-gradient(180deg,rgba(var(--cyan-rgb),.85),rgba(var(--blue-rgb),.45)); padding:1.5px; }
+    .fw-hex > div { clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%); background:radial-gradient(circle at 50% 0%,#0d2a4a,#06101c 70%); min-height:156px; padding:22px 8px 26px; text-align:center; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; }
+    .fw-hex .ic { font-size:22px; color:var(--cyan); line-height:1; margin-bottom:4px; }
+    .fw-hex b { font:700 12px var(--sans); color:#fff; line-height:1.2; }
+    .fw-hex span { font-size:10px; color:var(--muted); line-height:1.25; }
+
+    .fw-hero { display:grid; grid-template-columns:1fr 250px 1fr; gap:18px; align-items:center; padding:6px 0; }
+    .fw-pill { text-align:center; padding:14px 18px; border-radius:999px; border:1px solid rgba(var(--cyan-rgb),.5); background:linear-gradient(180deg,rgba(var(--blue-rgb),.22),rgba(var(--blue-rgb),.06)); box-shadow:0 0 24px rgba(var(--blue-rgb),.22); }
+    .fw-pill b { display:block; font:700 15px var(--sans); color:#fff; letter-spacing:.03em; }
+    .fw-pill span { font-size:12px; color:var(--muted); }
+    .fw-shield-w { width:250px; height:282px; justify-self:center; filter:drop-shadow(0 0 22px rgba(var(--blue-rgb),.55)); animation:fwGlow 3.4s ease-in-out infinite; }
+    .fw-shield, .fw-shield .in { width:100%; height:100%; clip-path:polygon(50% 0,96% 12%,96% 54%,78% 80%,50% 100%,22% 80%,4% 54%,4% 12%); }
+    .fw-shield { padding:2px; background:linear-gradient(160deg,#9ee7ff,#3aa0ff 50%,#1b4fa0); }
+    .fw-shield .in { background:radial-gradient(circle at 50% 28%,#12467a,#07192e 62%,#050c16); display:grid; place-items:center; text-align:center; padding-bottom:18px; }
+    .fw-shield .lk { font-size:46px; line-height:1; color:var(--cyan); text-shadow:0 0 16px rgba(var(--cyan-rgb),.8); margin-bottom:6px; }
+    .fw-shield b { display:block; font:800 34px var(--sans); letter-spacing:.06em; color:#fff; line-height:1; }
+    .fw-shield b.sm { font:700 15px var(--sans); letter-spacing:.08em; margin-top:4px; }
+    @keyframes fwGlow { 50% { filter:drop-shadow(0 0 36px rgba(var(--blue-rgb),.85)); } }
+
+    .fw-nodes { display:grid; grid-template-columns:repeat(9,1fr); gap:20px; }
+    .fw-node { border:1px solid rgba(var(--cyan-rgb),.4); border-radius:10px; padding:12px 4px; text-align:center; background:linear-gradient(180deg,rgba(var(--blue-rgb),.16),rgba(var(--blue-rgb),.04)); }
+    .fw-node .ic { font-size:22px; color:var(--cyan); line-height:1.1; }
+    .fw-node b { display:block; font:700 12px var(--sans); color:#fff; line-height:1.2; margin-top:3px; }
+    .fw-node span { display:block; font-size:9.5px; color:var(--muted); line-height:1.25; margin-top:2px; }
+    .fw-strip { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:2px 6px; }
+    .fw-strip .tx { text-align:center; flex:1; }
+    .fw-strip .tx small { display:block; font:500 10px var(--mono); letter-spacing:.14em; color:var(--muted); }
+    .fw-strip .tx b { font:600 12px var(--mono); letter-spacing:.16em; color:#fff; }
+    .fw-strip .tx b i { font-style:normal; color:var(--cyan); padding:0 6px; }
+    .fw-strip .lock { width:30px; height:30px; border-radius:50%; display:grid; place-items:center; border:1px solid rgba(var(--cyan-rgb),.55); color:var(--cyan); background:rgba(var(--blue-rgb),.15); box-shadow:0 0 14px rgba(var(--blue-rgb),.4); font-size:14px; }
+
+    .fw-triple { display:grid; grid-template-columns:1fr 1.15fr 1fr; gap:14px; align-items:start; }
+    .fw-panel { border:1px solid rgba(var(--cyan-rgb),.3); border-radius:12px; padding:14px 16px; background:linear-gradient(180deg,rgba(var(--blue-rgb),.1),rgba(255,255,255,.015)); }
+    .fw-panel h3 { text-align:center; font:700 15px var(--sans); color:#fff; letter-spacing:.02em; }
+    .fw-panel h3 small { display:block; font:400 11px var(--sans); color:var(--muted); margin-bottom:10px; }
+    .fw-layers, .fw-ctls { display:grid; gap:8px; }
+    .fw-layer { padding:9px 16px; background:linear-gradient(90deg,rgba(var(--blue-rgb),.38),rgba(var(--blue-rgb),.06)); clip-path:polygon(4% 0,100% 0,96% 100%,0 100%); border-left:2px solid var(--cyan); }
+    .fw-layer b, .fw-ctl b { display:block; font:700 12px var(--sans); color:#fff; }
+    .fw-layer span, .fw-ctl span { font-size:10.5px; color:var(--muted); line-height:1.3; }
+    .fw-ctl { border:1px solid rgba(var(--cyan-rgb),.25); border-radius:8px; padding:8px 12px 8px 34px; background:rgba(var(--blue-rgb),.06); position:relative; }
+    .fw-ctl::before { content:'◈'; position:absolute; left:11px; top:50%; transform:translateY(-50%); color:var(--cyan); font-size:14px; }
+    .fw-soc { display:grid; gap:7px; margin-top:4px; }
+    .fw-soc li { padding:6px 10px 6px 30px; border-radius:6px; background:rgba(255,255,255,.03); font-size:12.5px; }
+    .fw-soc li::before { content:'✓'; left:9px; width:15px; height:15px; border-radius:50%; background:rgba(74,222,128,.18); border:1px solid var(--ok); color:var(--ok); font-size:10px; display:grid; place-items:center; top:50%; transform:translateY(-50%); }
+
+    .fw-wf { border:1px solid rgba(var(--cyan-rgb),.3); border-radius:12px; padding:14px 16px 24px; background:rgba(var(--blue-rgb),.05); }
+    .fw-wf > h3 { text-align:center; font:700 15px var(--sans); color:#fff; margin-bottom:12px; letter-spacing:.03em; }
+    .fw-steps { display:grid; grid-template-columns:repeat(7,1fr); gap:20px; }
+    .fw-step { border:1px solid rgba(var(--cyan-rgb),.4); border-radius:10px; padding:10px 6px; text-align:center; background:linear-gradient(180deg,rgba(var(--blue-rgb),.16),rgba(var(--blue-rgb),.03)); }
+    .fw-step .ic { font-size:20px; color:var(--cyan); line-height:1.1; }
+    .fw-step b { display:block; font:700 12px var(--sans); color:#fff; margin-top:2px; }
+    .fw-step span { display:block; font-size:10px; color:var(--muted); line-height:1.25; margin-top:2px; }
+
+    .fw-out { display:grid; grid-template-columns:repeat(6,1fr); gap:10px; }
+    .fw-oc { border:1px solid rgba(var(--cyan-rgb),.4); border-radius:10px; padding:12px 8px; background:linear-gradient(180deg,rgba(var(--blue-rgb),.18),rgba(var(--blue-rgb),.04)); text-align:center; }
+    .fw-oc .ic { font-size:22px; color:var(--ok); line-height:1.1; }
+    .fw-oc b { display:block; font:700 13px var(--sans); color:#fff; margin-top:2px; }
+    .fw-oc span { display:block; font-size:10.5px; color:var(--muted); line-height:1.3; margin-top:2px; }
+    .fw-note { text-align:center; font:500 10.5px var(--mono); letter-spacing:.08em; color:var(--muted); }
+
+    .fw-lines path { fill:none; stroke-linecap:round; stroke-linejoin:round; }
+    .fw-lines .ln { stroke:rgba(158,231,255,.4); stroke-width:1.2; }
+    .fw-lines .ln.g { stroke:rgba(74,222,128,.55); }
+    .fw-lines .fl { stroke:#9ee7ff; stroke-width:1.8; stroke-dasharray:3 16; animation:fwDash 1.6s linear infinite; filter:drop-shadow(0 0 3px #9ee7ff); }
+    .fw-lines .fl.g { stroke:#4ade80; filter:drop-shadow(0 0 3px #4ade80); }
+    .fw-lines .fl.rev { animation-direction:reverse; }
+    .fw-lines circle { fill:#9ee7ff; filter:drop-shadow(0 0 4px #9ee7ff); }
+    .fw-lines circle.g { fill:#4ade80; filter:drop-shadow(0 0 4px #4ade80); }
+    @keyframes fwDash { to { stroke-dashoffset:-19; } }
+    @media (max-width: 980px) {
+      .fw > svg.fw-lines { display:none; }
+      .fw-hexrow { grid-template-columns:repeat(4,1fr); }
+      .fw-hero { grid-template-columns:1fr; }
+      .fw-nodes { grid-template-columns:repeat(3,1fr); gap:10px; }
+      .fw-triple { grid-template-columns:1fr; }
+      .fw-steps { grid-template-columns:repeat(4,1fr); gap:10px; }
+      .fw-out { grid-template-columns:repeat(3,1fr); }
+    }
+    @media (max-width: 600px) {
+      .fw-hexrow { grid-template-columns:repeat(2,1fr); }
+      .fw-steps, .fw-out { grid-template-columns:repeat(2,1fr); }
+      .fw-strip .lock { display:none; }
+      .fw-strip .tx b { font-size:10px; letter-spacing:.08em; }
+    }
+    @media (prefers-reduced-motion: reduce) { .fw-lines .fl, .fw-shield-w { animation:none; } }
+    .fw-step.gate { border-color:rgba(255,211,122,.7); background:linear-gradient(180deg,rgba(255,211,122,.14),rgba(255,211,122,.03)); }
+    .fw-step.gate .ic { color:#ffd37a; }
+
     @media (max-width: 768px) {
       html, body { overflow-x: hidden; }
       .wrap { padding: 20px 16px 56px !important; }
@@ -46,6 +147,120 @@
     <div class="eyebrow">Pillar 04 of 7 · Deliver agentic workflows</div>
     <h1>YAS Flow</h1>
     <p class="sub">Deliver agentic workflows</p>
+
+    <!-- ===== ARCHITECTURE DIAGRAM ===== -->
+    <div class="fx-frame" style="margin-top:20px">
+      <div class="fx-hud-bar"><span>YAS FLOW · GOVERNED AGENTIC WORKFLOW ECOSYSTEM</span><span>ARCHITECTURE DIAGRAM</span></div>
+      <div class="fx-body fw" id="fw">
+
+        <div class="fw-title">
+          <h2>YAS FLOW</h2>
+          <p class="s1">A Governed, End-to-End Agentic Workflow Layer for the Entire YAS Ecosystem</p>
+          <div class="fw-chips"><span>Tested</span><span>Human-Checked</span><span>Read Before Retry</span><span>Restart-Safe</span></div>
+        </div>
+
+        <!-- 8 control hexes -->
+        <div class="fw-hexrow">
+          <div class="fw-hex"><div><div class="ic">⚡</div><b>Triggers</b><span>(Request / Schedule / Event)</span></div></div>
+          <div class="fw-hex"><div><div class="ic">◈</div><b>Agent Steps</b><span>(Prepare the action)</span></div></div>
+          <div class="fw-hex"><div><div class="ic">⚖</div><b>Policy Gate</b><span>(Allow / Hold / Block)</span></div></div>
+          <div class="fw-hex"><div><div class="ic">☺</div><b>Human Checkpoints</b><span>(Named person, single-use)</span></div></div>
+          <div class="fw-hex"><div><div class="ic">⛨</div><b>Protected Execution</b><span>(Approved action only)</span></div></div>
+          <div class="fw-hex"><div><div class="ic">◎</div><b>Read-Back</b><span>(Verify before any retry)</span></div></div>
+          <div class="fw-hex"><div><div class="ic">▥</div><b>Durable Inbox &amp; Outbox</b><span>(Saved, restart-safe)</span></div></div>
+          <div class="fw-hex"><div><div class="ic">☑</div><b>Tested Workflows</b><span>(Versioned, repeatable)</span></div></div>
+        </div>
+
+        <!-- shield hero -->
+        <div class="fw-hero">
+          <div class="fw-pill l"><b>SAFE AUTOMATION</b><span>(Trigger to Result)</span></div>
+          <div class="fw-shield-w"><div class="fw-shield"><div class="in"><div><div class="lk">⇄</div><b>YAS</b><b class="sm">FLOW</b></div></div></div></div>
+          <div class="fw-pill r"><b>PROPOSE · APPROVE · EXECUTE · VERIFY</b></div>
+        </div>
+
+        <!-- ecosystem coverage chain -->
+        <div class="fw-nodes">
+          <div class="fw-node"><div class="ic">✉</div><b>Requests</b><span>(People &amp; Systems)</span></div>
+          <div class="fw-node"><div class="ic">◔</div><b>Schedules</b><span>(Recurring Runs)</span></div>
+          <div class="fw-node"><div class="ic">⚡</div><b>Events</b><span>(Signals &amp; Alerts)</span></div>
+          <div class="fw-node"><div class="ic">◈</div><b>AI Agents</b><span>(Prepare &amp; Propose)</span></div>
+          <div class="fw-node"><div class="ic">☺</div><b>People</b><span>(Approvers &amp; Owners)</span></div>
+          <div class="fw-node"><div class="ic">⑂</div><b>Interlink</b><span>(Universal Connection Layer)</span></div>
+          <div class="fw-node"><div class="ic">▥</div><b>Enterprise Systems</b><span>(ERP, Operations, Business)</span></div>
+          <div class="fw-node"><div class="ic">✦</div><b>Sky Rabdaan · iHead</b><span>(Remote &amp; Field Reach)</span></div>
+          <div class="fw-node"><div class="ic">⚙</div><b>Machines</b><span>(Devices &amp; Equipment)</span></div>
+        </div>
+        <div class="fw-strip">
+          <div class="lock">⇄</div>
+          <div class="tx"><small>WORKFLOW COVERAGE · SAFE FROM TRIGGER TO RESULT</small><b>SAVED<i>·</i>PROPOSED<i>·</i>APPROVED<i>·</i>EXECUTED<i>·</i>VERIFIED</b></div>
+          <div class="lock">⇄</div>
+        </div>
+
+        <!-- layers | core controls | operations -->
+        <div class="fw-triple">
+          <div class="fw-panel" id="fwLayers">
+            <h3>WORKFLOW BUILDING BLOCKS<small>(Trigger, agent, person, system, check)</small></h3>
+            <div class="fw-layers">
+              <div class="fw-layer"><b>Trigger Layer</b><span>(What starts the run)</span></div>
+              <div class="fw-layer"><b>Agent Layer</b><span>(Prepare &amp; propose actions)</span></div>
+              <div class="fw-layer"><b>Person Layer</b><span>(Named approval at risky steps)</span></div>
+              <div class="fw-layer"><b>System Layer</b><span>(Protected write via Interlink)</span></div>
+              <div class="fw-layer"><b>Check Layer</b><span>(Read back the result)</span></div>
+              <div class="fw-layer"><b>Record Layer</b><span>(Signed into YAS Proof)</span></div>
+            </div>
+          </div>
+          <div class="fw-panel" id="fwCtls">
+            <h3>CORE FLOW CONTROLS<small>(What runs inside the shield)</small></h3>
+            <div class="fw-ctls">
+              <div class="fw-ctl"><b>Human Checkpoints</b><span>(Single-use, bound to the exact step)</span></div>
+              <div class="fw-ctl"><b>Protected Execution</b><span>(Only the approved action runs)</span></div>
+              <div class="fw-ctl"><b>Durable Inbox &amp; Outbox</b><span>(Requests and results survive a restart)</span></div>
+              <div class="fw-ctl"><b>Read Before Retry</b><span>(Check what happened, then decide)</span></div>
+              <div class="fw-ctl"><b>Tested Workflows</b><span>(Defined, versioned, repeatable)</span></div>
+              <div class="fw-ctl"><b>Policy Gate</b><span>(YAS Govern: allow, hold or block)</span></div>
+              <div class="fw-ctl"><b>Signed Record</b><span>(Every approval and result in YAS Proof)</span></div>
+            </div>
+          </div>
+          <div class="fw-panel" id="fwSoc">
+            <h3>WORKFLOW OPERATIONS<small>(Watch, approve, recover)</small></h3>
+            <ul class="fw-soc">
+              <li>Pending approvals queue</li>
+              <li>Run status and history</li>
+              <li>Failed or stuck step review</li>
+              <li>Resume from saved requests</li>
+              <li>No blind retries</li>
+              <li>Nothing sent or changed twice</li>
+              <li>Full trail in YAS Proof</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- workflow -->
+        <div class="fw-wf">
+          <h3>WORKFLOW: FROM TRIGGER TO VERIFIED RESULT</h3>
+          <div class="fw-steps">
+            <div class="fw-step"><div class="ic">⚡</div><b>Trigger</b><span>(Request, schedule, event)</span></div>
+            <div class="fw-step"><div class="ic">◈</div><b>Agent</b><span>(Prepare the action)</span></div>
+            <div class="fw-step"><div class="ic">⚖</div><b>Gate</b><span>(Allow, hold or block)</span></div>
+            <div class="fw-step gate"><div class="ic">☺</div><b>Person</b><span>(Named, single-use approval)</span></div>
+            <div class="fw-step"><div class="ic">⛨</div><b>Execute</b><span>(Protected system write)</span></div>
+            <div class="fw-step"><div class="ic">◎</div><b>Read-Back</b><span>(Verify the result)</span></div>
+            <div class="fw-step"><div class="ic">✔</div><b>Record</b><span>(Signed into YAS Proof)</span></div>
+          </div>
+        </div>
+
+        <!-- outcomes -->
+        <div class="fw-out">
+          <div class="fw-oc"><div class="ic">⛨</div><b>Safe Automation</b><span>Risky steps never run unchecked</span></div>
+          <div class="fw-oc"><div class="ic">☺</div><b>Human Control</b><span>People approve exactly what matters</span></div>
+          <div class="fw-oc"><div class="ic">◎</div><b>No Double Actions</b><span>Read back before any retry</span></div>
+          <div class="fw-oc"><div class="ic">▥</div><b>Restart-Safe</b><span>Saved requests lose nothing</span></div>
+          <div class="fw-oc"><div class="ic">▤</div><b>Repeatable Process</b><span>Tested, versioned workflows</span></div>
+          <div class="fw-oc"><div class="ic">✔</div><b>Verifiable Record</b><span>Every step signed into YAS Proof</span></div>
+        </div>
+        <div class="fw-note">KEY OUTCOMES &amp; BENEFITS · THE DIAGRAM SHOWS THE TARGET WORKFLOW LAYER · BUILT STATUS IS LISTED UNDER CAPABILITIES</div>
+      </div>
+    </div>
 
     <div class="twocol">
       <div class="fx-frame">
@@ -81,7 +296,7 @@
           <button data-s="3" style="cursor:pointer;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--muted);font:500 12px var(--mono)">4. Read-Back + Inbox</button>
         </div>
         <div id="connOut" style="padding:14px 16px;border:1px solid var(--line);border-radius:8px;background:rgba(255,255,255,.02);font:400 14px var(--sans);color:#d8dee6">
-          TRIGGER → AGENT STEP: Request, schedule, or event starts the workflow and the agent prepares the action.
+          <b style="color:var(--cyan);font-family:var(--mono)">TRIGGER → AGENT STEP:</b> Request, schedule, or event starts the workflow and the agent prepares the action.
         </div>
       </div>
     </div>
@@ -91,12 +306,12 @@
       <div class="fx-body" style="padding:16px 20px">
         <svg viewBox="0 0 720 80" fill="none" style="width:100%;height:auto;margin-bottom:14px"><line x1="60" y1="40" x2="660" y2="40" stroke="rgba(158,231,255,.45)" stroke-width="1.5" stroke-dasharray="6 6"/><circle cx="60" cy="40" r="16" fill="#0b0d10" stroke="#9ee7ff"/><circle cx="210" cy="40" r="16" fill="#0b0d10" stroke="#9ee7ff"/><circle cx="360" cy="40" r="20" fill="#12100a" stroke="#ffd37a"/><circle cx="510" cy="40" r="16" fill="#0b0d10" stroke="#9ee7ff"/><circle cx="660" cy="40" r="16" fill="#0b0d10" stroke="#4ade80"/><text x="360" y="44" fill="#ffd37a" font-size="9" text-anchor="middle" font-family="monospace">GATE</text></svg>
         <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px;font:500 11px ui-monospace,monospace;text-align:center">
-    <div style="padding:10px;border:1px solid rgba(158,231,255,.3);border-radius:6px">1. TRIGGER</div>
-    <div style="padding:10px;border:1px solid rgba(158,231,255,.3);border-radius:6px">2. AGENT</div>
-    <div style="padding:10px;border:1px solid #ffd37a;border-radius:6px;color:#ffd37a;background:#12100a">3. PERSON</div>
-    <div style="padding:10px;border:1px solid rgba(158,231,255,.3);border-radius:6px">4. WRITE</div>
-    <div style="padding:10px;border:1px solid #4ade80;border-radius:6px;color:#4ade80">5. READ-BACK</div>
-  </div>
+          <div style="padding:10px;border:1px solid rgba(158,231,255,.3);border-radius:6px">1. TRIGGER</div>
+          <div style="padding:10px;border:1px solid rgba(158,231,255,.3);border-radius:6px">2. AGENT</div>
+          <div style="padding:10px;border:1px solid #ffd37a;border-radius:6px;color:#ffd37a;background:#12100a">3. PERSON</div>
+          <div style="padding:10px;border:1px solid rgba(158,231,255,.3);border-radius:6px">4. WRITE</div>
+          <div style="padding:10px;border:1px solid #4ade80;border-radius:6px;color:#4ade80">5. READ-BACK</div>
+        </div>
       </div>
     </div>
 
@@ -108,15 +323,18 @@
       <div class="cap"><b>2 · Protected execution</b><span>● Built · one workflow running in the pilot</span></div>
       <div class="cap"><b>3 · Durable inbox and outbox</b><span>● Built</span></div>
     </div>
+
+    <div class="eyebrow" style="margin-top:36px;font:500 11px ui-monospace,monospace;letter-spacing:.16em;color:#9ee7ff;text-transform:uppercase">Key Benefits</div>
+    <div class="caps" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:20px"><div class="cap" style="border:1px solid rgba(158,231,255,.2);border-radius:10px;padding:18px;background:rgba(255,255,255,.02)"><b style="display:block;font-size:16px;color:#fff;margin-bottom:6px">Human-in-the-Loop</b><span style="font:500 12px ui-monospace,monospace;color:#4ade80">✓ Named person approves every risky step</span></div><div class="cap" style="border:1px solid rgba(158,231,255,.2);border-radius:10px;padding:18px;background:rgba(255,255,255,.02)"><b style="display:block;font-size:16px;color:#fff;margin-bottom:6px">Zero Duplicate Writes</b><span style="font:500 12px ui-monospace,monospace;color:#4ade80">✓ Read-back confirmation before any retry</span></div><div class="cap" style="border:1px solid rgba(158,231,255,.2);border-radius:10px;padding:18px;background:rgba(255,255,255,.02)"><b style="display:block;font-size:16px;color:#fff;margin-bottom:6px">Crash-Safe Execution</b><span style="font:500 12px ui-monospace,monospace;color:#4ade80">✓ Durable inbox/outbox survives restarts</span></div></div>
   </div>
 
   <script>
     (() => {
       const msgs = [
-        ['STEP 1 OF 4', 'TRIGGER → AGENT STEP: Request, schedule, or event starts the workflow and the agent prepares the action.'],
-        ['STEP 2 OF 4', '<b style="color:var(--cyan);font-family:var(--mono)">MAP (INTERLINK):</b> Maps legacy fields to the shared YAS vocabulary so agents speak one language.'],
-        ['STEP 3 OF 4', '<b style="color:var(--cyan);font-family:var(--mono)">QUALIFY:</b> Runs real test calls against the live system and verifies health probes.'],
-        ['STEP 4 OF 4', '<b style="color:#ffd37a;font-family:var(--mono)">APPROVE (SEPARATION OF DUTIES):</b> A second person signs off (the creator cannot). Versioned for 1-step rollback.']
+        ['STEP 1 OF 4', '<b style="color:var(--cyan);font-family:var(--mono)">TRIGGER → AGENT STEP:</b> Request, schedule, or event starts the workflow and the agent prepares the action.'],
+        ['STEP 2 OF 4', '<b style="color:#ffd37a;font-family:var(--mono)">PERSON APPROVES:</b> A risky step is held for a named person. The approval is single-use and bound to exactly that step.'],
+        ['STEP 3 OF 4', '<b style="color:var(--cyan);font-family:var(--mono)">SYSTEM WRITE:</b> Only the approved action runs, through protected execution, and the result is captured.'],
+        ['STEP 4 OF 4', '<b style="color:#4ade80;font-family:var(--mono)">READ-BACK + INBOX:</b> The result is read back from the system before any retry, so nothing is sent or changed twice. Requests are saved in a durable inbox, so a restart loses nothing.']
       ];
       const btns = document.querySelectorAll('#connSteps button');
       btns.forEach((b, i) => b.addEventListener('click', () => {
@@ -128,29 +346,6 @@
         document.getElementById('connBadge').textContent = msgs[i][0];
         document.getElementById('connOut').innerHTML = msgs[i][1];
       }));
-
-      const c = document.getElementById('connGraph');
-      if (!c) return;
-      const x = c.getContext('2d');
-      const pts = Array.from({ length: 42 }, (_, i) => 0.45 + 0.18 * Math.sin(i * 0.4));
-      const resize = () => { c.width = c.clientWidth * (devicePixelRatio || 1); c.height = 150 * (devicePixelRatio || 1); };
-      resize(); addEventListener('resize', resize);
-      const draw = (t) => {
-        const w = c.width, h = c.height;
-        x.clearRect(0, 0, w, h);
-        x.strokeStyle = 'rgba(158,231,255,.08)'; x.lineWidth = 1;
-        for (let i = 1; i < 4; i++) { const y = (h / 4) * i; x.beginPath(); x.moveTo(0, y); x.lineTo(w, y); x.stroke(); }
-        pts.shift(); pts.push(0.42 + 0.18 * Math.sin(t * 0.004) + (Math.random() - 0.5) * 0.08);
-        x.strokeStyle = '#9ee7ff'; x.lineWidth = 2; x.shadowColor = 'rgba(158,231,255,.7)'; x.shadowBlur = 10;
-        x.beginPath();
-        pts.forEach((p, i) => {
-          const px = (i / (pts.length - 1)) * w, py = h - p * h;
-          i ? x.lineTo(px, py) : x.moveTo(px, py);
-        });
-        x.stroke(); x.shadowBlur = 0;
-        requestAnimationFrame(draw);
-      };
-      requestAnimationFrame(draw);
 
       const bg = document.getElementById('bgLines');
       if (bg) {
@@ -196,6 +391,108 @@
         };
         requestAnimationFrame(bDraw);
       }
+    })();
+  </script>
+  <script>
+    /* diagram connector lines: elbow buses + chains */
+    (() => {
+      const root = document.getElementById('fw');
+      if (!root) return;
+      const NS = 'http://www.w3.org/2000/svg';
+      let svg = null;
+      const add = (tag, attrs, cls) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (cls) e.setAttribute('class', cls); svg.appendChild(e); return e; };
+      const box = (el) => { const r = el.getBoundingClientRect(), o = root.getBoundingClientRect(); return { l:r.left-o.left, r:r.right-o.left, t:r.top-o.top, b:r.bottom-o.top, cx:(r.left+r.right)/2-o.left, cy:(r.top+r.bottom)/2-o.top, w:r.width, h:r.height }; };
+      const link = (d, g, rev) => { add('path', { d }, 'ln' + (g ? ' g' : '')); add('path', { d }, 'fl' + (g ? ' g' : '') + (rev ? ' rev' : '')); };
+      const dot = (x, y, g) => add('circle', { cx:x, cy:y, r:2.6 }, g ? 'g' : '');
+      const elbow = (x1, y1, x2, y2, my) => `M${x1},${y1} L${x1},${my} L${x2},${my} L${x2},${y2}`;
+      const qa = (s) => [...root.querySelectorAll(s)];
+
+      const draw = () => {
+        if (svg) svg.remove();
+        svg = document.createElementNS(NS, 'svg');
+        svg.setAttribute('class', 'fw-lines');
+        root.insertBefore(svg, root.firstChild);
+        if (innerWidth <= 980) return;
+
+        const sh = box(root.querySelector('.fw-shield-w'));
+
+        // 1. eight control hexes -> shield (bus)
+        const hexes = qa('.fw-hex').map(box);
+        const hb = Math.max(...hexes.map(h => h.b));
+        const my1 = (hb + sh.t) / 2;
+        hexes.forEach(h => { link(elbow(h.cx, h.b, sh.cx, sh.t, my1), false); dot(h.cx, h.b); });
+        dot(sh.cx, sh.t, true);
+
+        // 2. pills <-> shield
+        const pl = box(root.querySelector('.fw-pill.l')), pr = box(root.querySelector('.fw-pill.r'));
+        link(`M${pl.r},${sh.cy} L${sh.l + sh.w * .08},${sh.cy}`, true);
+        link(`M${sh.r - sh.w * .08},${sh.cy} L${pr.l},${sh.cy}`, true, true);
+        dot(pl.r, sh.cy, true); dot(pr.l, sh.cy, true);
+
+        // 3. shield -> nine ecosystem nodes (bus)
+        const nodes = qa('.fw-node').map(box);
+        const my2 = (sh.b + nodes[0].t) / 2;
+        nodes.forEach(n => { link(elbow(sh.cx, sh.b, n.cx, n.t, my2), true); dot(n.cx, n.t, true); });
+        dot(sh.cx, sh.b, true);
+
+        // nodes chained + return bus underneath
+        for (let i = 0; i < nodes.length - 1; i++) {
+          const a = nodes[i], c = nodes[i + 1];
+          link(`M${a.r},${a.cy} L${c.l},${c.cy}`, false);
+        }
+        const nb = Math.max(...nodes.map(n => n.b)), by = nb + 8;
+        link(`M${nodes[0].cx},${nodes[0].b} L${nodes[0].cx},${by} L${nodes[nodes.length - 1].cx},${by} L${nodes[nodes.length - 1].cx},${nodes[nodes.length - 1].b}`, false, true);
+
+        // 4. coverage strip -> three panels (bus)
+        const strip = box(root.querySelector('.fw-strip'));
+        const panels = qa('.fw-panel').map(box);
+        const my3 = (strip.b + panels[0].t) / 2;
+        panels.forEach(p => { link(elbow(strip.cx, strip.b, p.cx, p.t, my3), true); dot(p.cx, p.t, true); });
+
+        // panels linked sideways
+        for (let i = 0; i < panels.length - 1; i++) {
+          const a = panels[i], c = panels[i + 1];
+          const y = (Math.max(a.t, c.t) + Math.min(a.b, c.b)) / 2;
+          link(`M${a.r},${y} L${c.l},${y}`, false);
+        }
+
+        // vertical chains inside layers and controls
+        ['.fw-layer', '.fw-ctl'].forEach(sel => {
+          const items = qa(sel).map(box);
+          for (let i = 0; i < items.length - 1; i++) {
+            const a = items[i], c = items[i + 1], x = a.l + 12;
+            link(`M${x},${a.b} L${x},${c.t}`, false);
+          }
+        });
+
+        // 5. panels -> workflow
+        const wf = box(root.querySelector('.fw-wf'));
+        panels.forEach(p => { link(`M${p.cx},${p.b} L${p.cx},${wf.t}`, true); dot(p.cx, wf.t, true); });
+
+        // workflow steps chained + learning loop back to Monitor
+        const steps = qa('.fw-step').map(box);
+        for (let i = 0; i < steps.length - 1; i++) {
+          const a = steps[i], c = steps[i + 1];
+          link(`M${a.r},${a.cy} L${c.l},${c.cy}`, true);
+        }
+        const f = steps[0], l = steps[steps.length - 1], ly = f.b + 12;
+        link(`M${l.cx},${l.b} L${l.cx},${ly} L${f.cx},${ly} L${f.cx},${f.b}`, false, true);
+
+        // 6. workflow -> outcomes (bus), outcomes chained
+        const outs = qa('.fw-oc').map(box);
+        const my4 = (wf.b + outs[0].t) / 2;
+        outs.forEach(o => { link(elbow(wf.cx, wf.b, o.cx, o.t, my4), true); dot(o.cx, o.t, true); });
+        for (let i = 0; i < outs.length - 1; i++) {
+          const a = outs[i], c = outs[i + 1];
+          link(`M${a.r},${a.cy} L${c.l},${c.cy}`, false);
+        }
+      };
+      let raf;
+      const sched = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(draw); };
+      addEventListener('resize', sched);
+      addEventListener('load', sched);
+      if (window.ResizeObserver) new ResizeObserver(sched).observe(root);
+      sched();
     })();
   </script>
   <script src="pillar-fx.js"></script>

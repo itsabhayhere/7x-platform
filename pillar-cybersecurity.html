@@ -27,6 +27,105 @@
     .cap b { display:block; font-size:16px; color:#fff; margin-bottom:6px; }
     .cap span { font:500 12px var(--mono); color:var(--cyan); }
     .fx-frame{position:relative;box-shadow:0 0 28px rgba(158,231,255,.06);transition:border-color .3s,box-shadow .3s}.fx-frame:hover{border-color:rgba(158,231,255,.38);box-shadow:0 0 36px rgba(158,231,255,.12)}.fx-hud-bar::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 8px var(--cyan);margin-right:8px;display:inline-block}
+
+    /* ===== YAS CYBERSECURITY DIAGRAM (shield hero + hex controls + elbow buses) ===== */
+    :root { --blue:#3aa0ff; --blue-rgb:58,160,255; --ok:#4ade80; }
+    .cs { display:grid; gap:16px; position:relative; }
+    .cs > * { position:relative; z-index:1; }
+    .cs > svg.cs-lines { position:absolute; inset:0; width:100%; height:100%; z-index:0; pointer-events:none; overflow:visible; }
+    .cs-title { text-align:center; padding:4px 0 2px; }
+    .cs-title h2 { font-size:clamp(26px,4.2vw,44px); font-weight:700; letter-spacing:.02em; background:linear-gradient(180deg,#fff,#9ee7ff 60%,#3aa0ff); -webkit-background-clip:text; background-clip:text; color:transparent; }
+    .cs-title .s1 { color:#fff; font-size:16px; margin-top:2px; }
+    .cs-chips { display:flex; justify-content:center; flex-wrap:wrap; gap:10px; margin-top:10px; }
+    .cs-chips span { font:500 12px var(--mono); letter-spacing:.14em; color:var(--cyan); padding:5px 14px; border:1px solid rgba(var(--cyan-rgb),.3); border-radius:999px; background:rgba(var(--blue-rgb),.08); }
+
+    .cs-hexrow { display:grid; grid-template-columns:repeat(8,1fr); gap:8px; }
+    .cs-hex { clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%); background:linear-gradient(180deg,rgba(var(--cyan-rgb),.85),rgba(var(--blue-rgb),.45)); padding:1.5px; }
+    .cs-hex > div { clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%); background:radial-gradient(circle at 50% 0%,#0d2a4a,#06101c 70%); min-height:156px; padding:22px 8px 26px; text-align:center; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; }
+    .cs-hex .ic { font-size:22px; color:var(--cyan); line-height:1; margin-bottom:4px; }
+    .cs-hex b { font:700 12px var(--sans); color:#fff; line-height:1.2; }
+    .cs-hex span { font-size:10px; color:var(--muted); line-height:1.25; }
+
+    .cs-hero { display:grid; grid-template-columns:1fr 250px 1fr; gap:18px; align-items:center; padding:6px 0; }
+    .cs-pill { text-align:center; padding:14px 18px; border-radius:999px; border:1px solid rgba(var(--cyan-rgb),.5); background:linear-gradient(180deg,rgba(var(--blue-rgb),.22),rgba(var(--blue-rgb),.06)); box-shadow:0 0 24px rgba(var(--blue-rgb),.22); }
+    .cs-pill b { display:block; font:700 15px var(--sans); color:#fff; letter-spacing:.03em; }
+    .cs-pill span { font-size:12px; color:var(--muted); }
+    .cs-shield-w { width:250px; height:282px; justify-self:center; filter:drop-shadow(0 0 22px rgba(var(--blue-rgb),.55)); animation:csGlow 3.4s ease-in-out infinite; }
+    .cs-shield, .cs-shield .in { width:100%; height:100%; clip-path:polygon(50% 0,96% 12%,96% 54%,78% 80%,50% 100%,22% 80%,4% 54%,4% 12%); }
+    .cs-shield { padding:2px; background:linear-gradient(160deg,#9ee7ff,#3aa0ff 50%,#1b4fa0); }
+    .cs-shield .in { background:radial-gradient(circle at 50% 28%,#12467a,#07192e 62%,#050c16); display:grid; place-items:center; text-align:center; padding-bottom:18px; }
+    .cs-shield .lk { font-size:46px; line-height:1; color:var(--cyan); text-shadow:0 0 16px rgba(var(--cyan-rgb),.8); margin-bottom:6px; }
+    .cs-shield b { display:block; font:800 34px var(--sans); letter-spacing:.06em; color:#fff; line-height:1; }
+    .cs-shield b.sm { font:700 15px var(--sans); letter-spacing:.08em; margin-top:4px; }
+    @keyframes csGlow { 50% { filter:drop-shadow(0 0 36px rgba(var(--blue-rgb),.85)); } }
+
+    .cs-nodes { display:grid; grid-template-columns:repeat(9,1fr); gap:20px; }
+    .cs-node { border:1px solid rgba(var(--cyan-rgb),.4); border-radius:10px; padding:12px 4px; text-align:center; background:linear-gradient(180deg,rgba(var(--blue-rgb),.16),rgba(var(--blue-rgb),.04)); }
+    .cs-node .ic { font-size:22px; color:var(--cyan); line-height:1.1; }
+    .cs-node b { display:block; font:700 12px var(--sans); color:#fff; line-height:1.2; margin-top:3px; }
+    .cs-node span { display:block; font-size:9.5px; color:var(--muted); line-height:1.25; margin-top:2px; }
+    .cs-strip { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:2px 6px; }
+    .cs-strip .tx { text-align:center; flex:1; }
+    .cs-strip .tx small { display:block; font:500 10px var(--mono); letter-spacing:.14em; color:var(--muted); }
+    .cs-strip .tx b { font:600 12px var(--mono); letter-spacing:.16em; color:#fff; }
+    .cs-strip .tx b i { font-style:normal; color:var(--cyan); padding:0 6px; }
+    .cs-strip .lock { width:30px; height:30px; border-radius:50%; display:grid; place-items:center; border:1px solid rgba(var(--cyan-rgb),.55); color:var(--cyan); background:rgba(var(--blue-rgb),.15); box-shadow:0 0 14px rgba(var(--blue-rgb),.4); font-size:14px; }
+
+    .cs-triple { display:grid; grid-template-columns:1fr 1.15fr 1fr; gap:14px; align-items:start; }
+    .cs-panel { border:1px solid rgba(var(--cyan-rgb),.3); border-radius:12px; padding:14px 16px; background:linear-gradient(180deg,rgba(var(--blue-rgb),.1),rgba(255,255,255,.015)); }
+    .cs-panel h3 { text-align:center; font:700 15px var(--sans); color:#fff; letter-spacing:.02em; }
+    .cs-panel h3 small { display:block; font:400 11px var(--sans); color:var(--muted); margin-bottom:10px; }
+    .cs-layers, .cs-ctls { display:grid; gap:8px; }
+    .cs-layer { padding:9px 16px; background:linear-gradient(90deg,rgba(var(--blue-rgb),.38),rgba(var(--blue-rgb),.06)); clip-path:polygon(4% 0,100% 0,96% 100%,0 100%); border-left:2px solid var(--cyan); }
+    .cs-layer b, .cs-ctl b { display:block; font:700 12px var(--sans); color:#fff; }
+    .cs-layer span, .cs-ctl span { font-size:10.5px; color:var(--muted); line-height:1.3; }
+    .cs-ctl { border:1px solid rgba(var(--cyan-rgb),.25); border-radius:8px; padding:8px 12px 8px 34px; background:rgba(var(--blue-rgb),.06); position:relative; }
+    .cs-ctl::before { content:'◈'; position:absolute; left:11px; top:50%; transform:translateY(-50%); color:var(--cyan); font-size:14px; }
+    .cs-soc { display:grid; gap:7px; margin-top:4px; }
+    .cs-soc li { padding:6px 10px 6px 30px; border-radius:6px; background:rgba(255,255,255,.03); font-size:12.5px; }
+    .cs-soc li::before { content:'✓'; left:9px; width:15px; height:15px; border-radius:50%; background:rgba(74,222,128,.18); border:1px solid var(--ok); color:var(--ok); font-size:10px; display:grid; place-items:center; top:50%; transform:translateY(-50%); }
+
+    .cs-wf { border:1px solid rgba(var(--cyan-rgb),.3); border-radius:12px; padding:14px 16px 24px; background:rgba(var(--blue-rgb),.05); }
+    .cs-wf > h3 { text-align:center; font:700 15px var(--sans); color:#fff; margin-bottom:12px; letter-spacing:.03em; }
+    .cs-steps { display:grid; grid-template-columns:repeat(7,1fr); gap:20px; }
+    .cs-step { border:1px solid rgba(var(--cyan-rgb),.4); border-radius:10px; padding:10px 6px; text-align:center; background:linear-gradient(180deg,rgba(var(--blue-rgb),.16),rgba(var(--blue-rgb),.03)); }
+    .cs-step .ic { font-size:20px; color:var(--cyan); line-height:1.1; }
+    .cs-step b { display:block; font:700 12px var(--sans); color:#fff; margin-top:2px; }
+    .cs-step span { display:block; font-size:10px; color:var(--muted); line-height:1.25; margin-top:2px; }
+
+    .cs-out { display:grid; grid-template-columns:repeat(6,1fr); gap:10px; }
+    .cs-oc { border:1px solid rgba(var(--cyan-rgb),.4); border-radius:10px; padding:12px 8px; background:linear-gradient(180deg,rgba(var(--blue-rgb),.18),rgba(var(--blue-rgb),.04)); text-align:center; }
+    .cs-oc .ic { font-size:22px; color:var(--ok); line-height:1.1; }
+    .cs-oc b { display:block; font:700 13px var(--sans); color:#fff; margin-top:2px; }
+    .cs-oc span { display:block; font-size:10.5px; color:var(--muted); line-height:1.3; margin-top:2px; }
+    .cs-note { text-align:center; font:500 10.5px var(--mono); letter-spacing:.08em; color:var(--muted); }
+
+    .cs-lines path { fill:none; stroke-linecap:round; stroke-linejoin:round; }
+    .cs-lines .ln { stroke:rgba(158,231,255,.4); stroke-width:1.2; }
+    .cs-lines .ln.g { stroke:rgba(74,222,128,.55); }
+    .cs-lines .fl { stroke:#9ee7ff; stroke-width:1.8; stroke-dasharray:3 16; animation:csDash 1.6s linear infinite; filter:drop-shadow(0 0 3px #9ee7ff); }
+    .cs-lines .fl.g { stroke:#4ade80; filter:drop-shadow(0 0 3px #4ade80); }
+    .cs-lines .fl.rev { animation-direction:reverse; }
+    .cs-lines circle { fill:#9ee7ff; filter:drop-shadow(0 0 4px #9ee7ff); }
+    .cs-lines circle.g { fill:#4ade80; filter:drop-shadow(0 0 4px #4ade80); }
+    @keyframes csDash { to { stroke-dashoffset:-19; } }
+    @media (max-width: 980px) {
+      .cs > svg.cs-lines { display:none; }
+      .cs-hexrow { grid-template-columns:repeat(4,1fr); }
+      .cs-hero { grid-template-columns:1fr; }
+      .cs-nodes { grid-template-columns:repeat(3,1fr); gap:10px; }
+      .cs-triple { grid-template-columns:1fr; }
+      .cs-steps { grid-template-columns:repeat(4,1fr); gap:10px; }
+      .cs-out { grid-template-columns:repeat(3,1fr); }
+    }
+    @media (max-width: 600px) {
+      .cs-hexrow { grid-template-columns:repeat(2,1fr); }
+      .cs-steps, .cs-out { grid-template-columns:repeat(2,1fr); }
+      .cs-strip .lock { display:none; }
+      .cs-strip .tx b { font-size:10px; letter-spacing:.08em; }
+    }
+    @media (prefers-reduced-motion: reduce) { .cs-lines .fl, .cs-shield-w { animation:none; } }
+
     /* PQC scene */
     .pqc-modes{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line)}
     .pqc-modes button{cursor:pointer;padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);font:600 12px var(--mono);letter-spacing:.08em;transition:all .25s}
@@ -84,6 +183,120 @@
     <div class="eyebrow">Pillar 05 of 7 · Protect every step</div>
     <h1>YAS Cybersecurity</h1>
     <p class="sub">Protect every step</p>
+
+    <!-- ===== ARCHITECTURE DIAGRAM ===== -->
+    <div class="fx-frame" style="margin-top:20px">
+      <div class="fx-hud-bar"><span>YAS CYBERSECURITY · END-TO-END CYBER DEFENSE ECOSYSTEM</span><span>ARCHITECTURE DIAGRAM</span></div>
+      <div class="fx-body cs" id="cs">
+
+        <div class="cs-title">
+          <h2>YAS CYBERSECURITY</h2>
+          <p class="s1">A Unified, End-to-End Cyber Defense Ecosystem for the Entire YAS Ecosystem</p>
+          <div class="cs-chips"><span>Intelligent</span><span>Secure</span><span>Resilient</span><span>Continuous Protection</span></div>
+        </div>
+
+        <!-- 8 control hexes -->
+        <div class="cs-hexrow">
+          <div class="cs-hex"><div><div class="ic">▣</div><b>Identity Verification</b><span>(MFA / Zero Trust)</span></div></div>
+          <div class="cs-hex"><div><div class="ic">⚿</div><b>Encryption</b><span>(At Rest &amp; In Transit)</span></div></div>
+          <div class="cs-hex"><div><div class="ic">⑂</div><b>Network Segmentation</b><span>(Isolate &amp; Contain)</span></div></div>
+          <div class="cs-hex"><div><div class="ic">◔</div><b>Monitoring</b><span>(Real-Time 24/7)</span></div></div>
+          <div class="cs-hex"><div><div class="ic">◎</div><b>Threat Detection</b><span>(AI / Behavior / Anomaly)</span></div></div>
+          <div class="cs-hex"><div><div class="ic">⛨</div><b>Incident Containment</b><span>(Isolate / Block / Limit Impact)</span></div></div>
+          <div class="cs-hex"><div><div class="ic">↻</div><b>Recovery</b><span>(Restoration / Continuity)</span></div></div>
+          <div class="cs-hex"><div><div class="ic">☑</div><b>Continuous Security Validation</b><span>(Test / Audit / Review)</span></div></div>
+        </div>
+
+        <!-- shield hero -->
+        <div class="cs-hero">
+          <div class="cs-pill l"><b>SECURE DATA FLOW</b><span>(End-to-End)</span></div>
+          <div class="cs-shield-w"><div class="cs-shield"><div class="in"><div><div class="lk">⚿</div><b>YAS</b><b class="sm">CYBERSECURITY</b></div></div></div></div>
+          <div class="cs-pill r"><b>REAL-TIME PROTECTION &amp; RESPONSE</b></div>
+        </div>
+
+        <!-- ecosystem coverage chain -->
+        <div class="cs-nodes">
+          <div class="cs-node"><div class="ic">☺</div><b>Users</b><span>(People, Roles, Access)</span></div>
+          <div class="cs-node"><div class="ic">▦</div><b>Applications</b><span>(Web, Mobile, AI, APIs)</span></div>
+          <div class="cs-node"><div class="ic">▤</div><b>Databases</b><span>(Structured, Unstructured, AI)</span></div>
+          <div class="cs-node"><div class="ic">⑂</div><b>Interlink</b><span>(Universal Connection Layer)</span></div>
+          <div class="cs-node"><div class="ic">▥</div><b>Enterprise Systems</b><span>(ERP, Operations, Business)</span></div>
+          <div class="cs-node"><div class="ic">✦</div><b>Sky Rabdaan</b><span>(Satellite &amp; Remote Links)</span></div>
+          <div class="cs-node"><div class="ic">⌁</div><b>iHead</b><span>(Field &amp; Edge Connectivity)</span></div>
+          <div class="cs-node"><div class="ic">◉</div><b>Sensors</b><span>(IoT, Telemetry, Environment)</span></div>
+          <div class="cs-node"><div class="ic">⚙</div><b>Machines</b><span>(Industrial, Equipment, Autonomous)</span></div>
+        </div>
+        <div class="cs-strip">
+          <div class="lock">⚿</div>
+          <div class="tx"><small>ECOSYSTEM COVERAGE · END-TO-END PROTECTION</small><b>ENCRYPTED<i>·</i>AUTHENTICATED<i>·</i>VERIFIED<i>·</i>SEGMENTED<i>·</i>MONITORED</b></div>
+          <div class="lock">⚿</div>
+        </div>
+
+        <!-- layers | core controls | SOC -->
+        <div class="cs-triple">
+          <div class="cs-panel" id="csLayers">
+            <h3>PROTECTION LAYERS<small>(Defense-in-Depth)</small></h3>
+            <div class="cs-layers">
+              <div class="cs-layer"><b>Access &amp; Identity Layer</b><span>(Who can access)</span></div>
+              <div class="cs-layer"><b>Application Layer</b><span>(Secure use &amp; transactions)</span></div>
+              <div class="cs-layer"><b>Data Layer</b><span>(Protect, encrypt &amp; verify)</span></div>
+              <div class="cs-layer"><b>Network Layer</b><span>(Segment &amp; control traffic)</span></div>
+              <div class="cs-layer"><b>Connectivity Layer</b><span>(Interlink · Sky Rabdaan)</span></div>
+              <div class="cs-layer"><b>Edge &amp; Device Layer</b><span>(iHead · Sensors · Machines)</span></div>
+            </div>
+          </div>
+          <div class="cs-panel" id="csCtls">
+            <h3>CORE SECURITY CONTROLS<small>(What runs inside the shield)</small></h3>
+            <div class="cs-ctls">
+              <div class="cs-ctl"><b>Identity &amp; Access Management</b><span>(Verification, Roles, Least Privilege)</span></div>
+              <div class="cs-ctl"><b>Encryption &amp; Key Management</b><span>(Data, Devices, Communications)</span></div>
+              <div class="cs-ctl"><b>Network Segmentation</b><span>(Zero Trust, Micro-Segmentation)</span></div>
+              <div class="cs-ctl"><b>Threat Detection &amp; Response</b><span>(AI/ML, Anomaly, Indicators of Compromise)</span></div>
+              <div class="cs-ctl"><b>Incident Management</b><span>(Contain, Eradicate, Recover)</span></div>
+              <div class="cs-ctl"><b>Business Continuity &amp; Recovery</b><span>(Backup, Failover, Service Restoration)</span></div>
+              <div class="cs-ctl"><b>Security Validation</b><span>(Penetration Test, Red Team, Continuous Audit)</span></div>
+            </div>
+          </div>
+          <div class="cs-panel" id="csSoc">
+            <h3>SECURITY OPERATIONS CENTER (SOC)<small>(Watch, decide, respond)</small></h3>
+            <ul class="cs-soc">
+              <li>24/7 Monitoring &amp; Alerting</li>
+              <li>AI-Powered Threat Intelligence</li>
+              <li>Behavior &amp; Anomaly Analytics</li>
+              <li>Automated Response &amp; Containment</li>
+              <li>Forensic Analysis &amp; Investigations</li>
+              <li>Risk &amp; Vulnerability Management</li>
+              <li>Compliance &amp; Audit Monitoring</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- workflow -->
+        <div class="cs-wf">
+          <h3>WORKFLOW: FROM DETECTION TO RECOVERY</h3>
+          <div class="cs-steps">
+            <div class="cs-step"><div class="ic">◔</div><b>Monitor</b><span>(Detect activity)</span></div>
+            <div class="cs-step"><div class="ic">⌕</div><b>Detect</b><span>(Find threat / anomaly)</span></div>
+            <div class="cs-step"><div class="ic">▮▮</div><b>Analyze</b><span>(Assess risk &amp; impact)</span></div>
+            <div class="cs-step"><div class="ic">⛨</div><b>Contain</b><span>(Isolate &amp; limit spread)</span></div>
+            <div class="cs-step"><div class="ic">⚙</div><b>Respond</b><span>(Automated or guided action)</span></div>
+            <div class="cs-step"><div class="ic">↻</div><b>Recover</b><span>(Restore service &amp; data)</span></div>
+            <div class="cs-step"><div class="ic">☑</div><b>Validate</b><span>(Confirm security &amp; learn)</span></div>
+          </div>
+        </div>
+
+        <!-- outcomes -->
+        <div class="cs-out">
+          <div class="cs-oc"><div class="ic">⛨</div><b>Confidentiality</b><span>Keep data private &amp; controlled</span></div>
+          <div class="cs-oc"><div class="ic">⛨</div><b>Integrity</b><span>Ensure data is accurate &amp; trusted</span></div>
+          <div class="cs-oc"><div class="ic">▤</div><b>Availability</b><span>Keep systems and services running</span></div>
+          <div class="cs-oc"><div class="ic">↗</div><b>Resilience</b><span>Withstand, adapt and quickly recover</span></div>
+          <div class="cs-oc"><div class="ic">▮▮</div><b>Operational Continuity</b><span>Minimize disruption</span></div>
+          <div class="cs-oc"><div class="ic">⛨</div><b>Trust &amp; Compliance</b><span>Meet regulatory &amp; sovereign requirements</span></div>
+        </div>
+        <div class="cs-note">KEY OUTCOMES &amp; BENEFITS · THE DIAGRAM SHOWS THE TARGET ECOSYSTEM · BUILT STATUS IS LISTED UNDER CAPABILITIES</div>
+      </div>
+    </div>
 
     <div class="twocol">
       <div class="fx-frame">
@@ -200,6 +413,9 @@
       <div class="cap"><b>2 · Encrypted secrets</b><span>● Built</span></div>
       <div class="cap"><b>3 · Session taint</b><span>● Built · detection is heuristic</span></div>
     </div>
+
+    <div class="eyebrow" style="margin-top:36px;font:500 11px ui-monospace,monospace;letter-spacing:.16em;color:#9ee7ff;text-transform:uppercase">Key Benefits</div>
+    <div class="caps" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:20px"><div class="cap" style="border:1px solid rgba(158,231,255,.2);border-radius:10px;padding:18px;background:rgba(255,255,255,.02)"><b style="display:block;font-size:16px;color:#fff;margin-bottom:6px">Prompt-Proof Control</b><span style="font:500 12px ui-monospace,monospace;color:#4ade80">✓ 8 deterministic checks outside the model</span></div><div class="cap" style="border:1px solid rgba(158,231,255,.2);border-radius:10px;padding:18px;background:rgba(255,255,255,.02)"><b style="display:block;font-size:16px;color:#fff;margin-bottom:6px">Zero Secret Leaks</b><span style="font:500 12px ui-monospace,monospace;color:#4ade80">✓ Encrypted credentials never shown to AI</span></div><div class="cap" style="border:1px solid rgba(158,231,255,.2);border-radius:10px;padding:18px;background:rgba(255,255,255,.02)"><b style="display:block;font-size:16px;color:#fff;margin-bottom:6px">Quantum-Ready</b><span style="font:500 12px ui-monospace,monospace;color:#4ade80">✓ Post-quantum ML-KEM & ML-DSA designed in</span></div></div>
   </div>
 
   <script>
@@ -256,6 +472,107 @@
         requestAnimationFrame(bDraw);
       };
       requestAnimationFrame(bDraw);
+    })();
+
+    /* diagram connector lines: elbow buses + chains */
+    (() => {
+      const root = document.getElementById('cs');
+      if (!root) return;
+      const NS = 'http://www.w3.org/2000/svg';
+      let svg = null;
+      const add = (tag, attrs, cls) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (cls) e.setAttribute('class', cls); svg.appendChild(e); return e; };
+      const box = (el) => { const r = el.getBoundingClientRect(), o = root.getBoundingClientRect(); return { l:r.left-o.left, r:r.right-o.left, t:r.top-o.top, b:r.bottom-o.top, cx:(r.left+r.right)/2-o.left, cy:(r.top+r.bottom)/2-o.top, w:r.width, h:r.height }; };
+      const link = (d, g, rev) => { add('path', { d }, 'ln' + (g ? ' g' : '')); add('path', { d }, 'fl' + (g ? ' g' : '') + (rev ? ' rev' : '')); };
+      const dot = (x, y, g) => add('circle', { cx:x, cy:y, r:2.6 }, g ? 'g' : '');
+      const elbow = (x1, y1, x2, y2, my) => `M${x1},${y1} L${x1},${my} L${x2},${my} L${x2},${y2}`;
+      const qa = (s) => [...root.querySelectorAll(s)];
+
+      const draw = () => {
+        if (svg) svg.remove();
+        svg = document.createElementNS(NS, 'svg');
+        svg.setAttribute('class', 'cs-lines');
+        root.insertBefore(svg, root.firstChild);
+        if (innerWidth <= 980) return;
+
+        const sh = box(root.querySelector('.cs-shield-w'));
+
+        // 1. eight control hexes -> shield (bus)
+        const hexes = qa('.cs-hex').map(box);
+        const hb = Math.max(...hexes.map(h => h.b));
+        const my1 = (hb + sh.t) / 2;
+        hexes.forEach(h => { link(elbow(h.cx, h.b, sh.cx, sh.t, my1), false); dot(h.cx, h.b); });
+        dot(sh.cx, sh.t, true);
+
+        // 2. pills <-> shield
+        const pl = box(root.querySelector('.cs-pill.l')), pr = box(root.querySelector('.cs-pill.r'));
+        link(`M${pl.r},${sh.cy} L${sh.l + sh.w * .08},${sh.cy}`, true);
+        link(`M${sh.r - sh.w * .08},${sh.cy} L${pr.l},${sh.cy}`, true, true);
+        dot(pl.r, sh.cy, true); dot(pr.l, sh.cy, true);
+
+        // 3. shield -> nine ecosystem nodes (bus)
+        const nodes = qa('.cs-node').map(box);
+        const my2 = (sh.b + nodes[0].t) / 2;
+        nodes.forEach(n => { link(elbow(sh.cx, sh.b, n.cx, n.t, my2), true); dot(n.cx, n.t, true); });
+        dot(sh.cx, sh.b, true);
+
+        // nodes chained + return bus underneath
+        for (let i = 0; i < nodes.length - 1; i++) {
+          const a = nodes[i], c = nodes[i + 1];
+          link(`M${a.r},${a.cy} L${c.l},${c.cy}`, false);
+        }
+        const nb = Math.max(...nodes.map(n => n.b)), by = nb + 8;
+        link(`M${nodes[0].cx},${nodes[0].b} L${nodes[0].cx},${by} L${nodes[nodes.length - 1].cx},${by} L${nodes[nodes.length - 1].cx},${nodes[nodes.length - 1].b}`, false, true);
+
+        // 4. coverage strip -> three panels (bus)
+        const strip = box(root.querySelector('.cs-strip'));
+        const panels = qa('.cs-panel').map(box);
+        const my3 = (strip.b + panels[0].t) / 2;
+        panels.forEach(p => { link(elbow(strip.cx, strip.b, p.cx, p.t, my3), true); dot(p.cx, p.t, true); });
+
+        // panels linked sideways
+        for (let i = 0; i < panels.length - 1; i++) {
+          const a = panels[i], c = panels[i + 1];
+          const y = (Math.max(a.t, c.t) + Math.min(a.b, c.b)) / 2;
+          link(`M${a.r},${y} L${c.l},${y}`, false);
+        }
+
+        // vertical chains inside layers and controls
+        ['.cs-layer', '.cs-ctl'].forEach(sel => {
+          const items = qa(sel).map(box);
+          for (let i = 0; i < items.length - 1; i++) {
+            const a = items[i], c = items[i + 1], x = a.l + 12;
+            link(`M${x},${a.b} L${x},${c.t}`, false);
+          }
+        });
+
+        // 5. panels -> workflow
+        const wf = box(root.querySelector('.cs-wf'));
+        panels.forEach(p => { link(`M${p.cx},${p.b} L${p.cx},${wf.t}`, true); dot(p.cx, wf.t, true); });
+
+        // workflow steps chained + learning loop back to Monitor
+        const steps = qa('.cs-step').map(box);
+        for (let i = 0; i < steps.length - 1; i++) {
+          const a = steps[i], c = steps[i + 1];
+          link(`M${a.r},${a.cy} L${c.l},${c.cy}`, true);
+        }
+        const f = steps[0], l = steps[steps.length - 1], ly = f.b + 12;
+        link(`M${l.cx},${l.b} L${l.cx},${ly} L${f.cx},${ly} L${f.cx},${f.b}`, false, true);
+
+        // 6. workflow -> outcomes (bus), outcomes chained
+        const outs = qa('.cs-oc').map(box);
+        const my4 = (wf.b + outs[0].t) / 2;
+        outs.forEach(o => { link(elbow(wf.cx, wf.b, o.cx, o.t, my4), true); dot(o.cx, o.t, true); });
+        for (let i = 0; i < outs.length - 1; i++) {
+          const a = outs[i], c = outs[i + 1];
+          link(`M${a.r},${a.cy} L${c.l},${c.cy}`, false);
+        }
+      };
+      let raf;
+      const sched = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(draw); };
+      addEventListener('resize', sched);
+      addEventListener('load', sched);
+      if (window.ResizeObserver) new ResizeObserver(sched).observe(root);
+      sched();
     })();
 
     /* PQC cinematic scene — with TODAY vs POST-QUANTUM attack toggle */
@@ -403,5 +720,6 @@
     })();
   </script>
   <script src="pillar-fx.js"></script>
+  <script>addEventListener('load',()=>document.querySelectorAll('.fx-frame').forEach(f=>{if(/DEFENCE LAYERS|5 RINGS/i.test(f.textContent))f.remove()}));</script>
 </body>
 </html>

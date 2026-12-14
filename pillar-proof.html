@@ -27,6 +27,96 @@
     .cap b { display:block; font-size:16px; color:#fff; margin-bottom:6px; }
     .cap span { font:500 12px var(--mono); color:var(--cyan); }
     .fx-frame{position:relative;box-shadow:0 0 28px rgba(158,231,255,.06);transition:border-color .3s,box-shadow .3s}.fx-frame:hover{border-color:rgba(158,231,255,.38);box-shadow:0 0 36px rgba(158,231,255,.12)}.fx-hud-bar::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 8px var(--cyan);margin-right:8px;display:inline-block}
+
+    /* ===== YAS PROOF DIAGRAM (dome + lifecycle + ecosystem) ===== */
+    :root { --gold:#ffd37a; --gold-rgb:255,211,122; --blue:#3aa0ff; --blue-rgb:58,160,255; --ok:#4ade80; }
+    .gv { display:grid; gap:16px; position:relative; }
+    .gv > * { position:relative; z-index:1; }
+    .gv > svg.gv-lines { position:absolute; inset:0; width:100%; height:100%; z-index:0; pointer-events:none; overflow:visible; }
+    .gv-title { text-align:center; padding:4px 0 0; }
+    .gv-title h2 { font-size:clamp(28px,4.4vw,46px); font-weight:800; letter-spacing:.08em; background:linear-gradient(180deg,#fff,#c9dcff 55%,#6f9fe6); -webkit-background-clip:text; background-clip:text; color:transparent; }
+    .gv-title .s1 { font:600 13px var(--sans); letter-spacing:.1em; color:#fff; text-transform:uppercase; margin-top:2px; }
+    .gv-title .s2 { font-size:12.5px; color:var(--muted); max-width:760px; margin:6px auto 0; line-height:1.5; }
+    .gv-tags { display:flex; justify-content:center; flex-wrap:wrap; gap:8px; margin-top:12px; }
+    .gv-tags span { font:600 10.5px var(--mono); letter-spacing:.12em; color:var(--gold); padding:5px 12px; border:1px solid rgba(var(--gold-rgb),.4); border-radius:6px; background:rgba(var(--gold-rgb),.06); }
+
+    .gv-dome { position:relative; height:350px; }
+    .gv-dome::before { content:''; position:absolute; left:50%; bottom:0; width:70%; height:96%; transform:translateX(-50%); border:1px solid rgba(var(--blue-rgb),.35); border-bottom:0; border-radius:50% 50% 0 0 / 100% 100% 0 0; background:radial-gradient(ellipse at 50% 100%,rgba(var(--blue-rgb),.28),rgba(var(--blue-rgb),.05) 60%,transparent 75%); box-shadow:0 0 40px rgba(var(--blue-rgb),.18); }
+    .gv-dome::after { content:''; position:absolute; left:50%; bottom:0; width:48%; height:66%; transform:translateX(-50%); border:1px dashed rgba(var(--cyan-rgb),.3); border-bottom:0; border-radius:50% 50% 0 0 / 100% 100% 0 0; }
+    .gv-node { position:absolute; width:96px; text-align:center; transform:translate(-50%,-50%); z-index:2; }
+    .gv-node .ic { width:46px; height:46px; margin:0 auto; border-radius:50%; display:grid; place-items:center; font-size:20px; color:var(--gold); border:1px solid rgba(var(--cyan-rgb),.55); background:radial-gradient(circle at 50% 30%,#12324f,#07121f); box-shadow:0 0 16px rgba(var(--blue-rgb),.4); }
+    .gv-node b { display:block; font:700 10.5px var(--sans); color:#fff; line-height:1.15; margin-top:4px; }
+    .gv-shield-w { position:absolute; left:50%; bottom:0; width:200px; height:226px; transform:translateX(-50%); z-index:2; filter:drop-shadow(0 0 22px rgba(var(--blue-rgb),.6)); animation:gvGlow 3.4s ease-in-out infinite; }
+    .gv-shield, .gv-shield .in { width:100%; height:100%; clip-path:polygon(50% 0,96% 12%,96% 54%,78% 80%,50% 100%,22% 80%,4% 54%,4% 12%); }
+    .gv-shield { padding:2px; background:linear-gradient(160deg,#fff4cf,#ffd37a 45%,#8a6a22); }
+    .gv-shield .in { background:radial-gradient(circle at 50% 28%,#16365e,#081726 62%,#050c16); display:grid; place-items:center; text-align:center; padding-bottom:20px; }
+    .gv-shield b { display:block; font:800 30px var(--sans); letter-spacing:.05em; color:#fff; line-height:1.05; }
+    .gv-shield .col { font-size:34px; color:var(--gold); line-height:1; margin-top:6px; text-shadow:0 0 14px rgba(var(--gold-rgb),.6); }
+    @keyframes gvGlow { 50% { filter:drop-shadow(0 0 36px rgba(var(--blue-rgb),.95)); } }
+
+    .gv-main { display:grid; grid-template-columns:238px 1fr 238px; gap:14px; align-items:start; }
+    .gv-p { border:1px solid rgba(var(--blue-rgb),.4); border-radius:14px; padding:14px 14px; background:linear-gradient(180deg,rgba(var(--blue-rgb),.1),rgba(255,255,255,.015)); box-shadow:inset 0 0 24px rgba(var(--blue-rgb),.06); }
+    .gv-p > h3 { text-align:center; font:700 14px var(--sans); letter-spacing:.06em; color:#fff; margin-bottom:10px; text-transform:uppercase; }
+    .gv-caps { display:grid; gap:8px; }
+    .gv-capi { display:grid; grid-template-columns:34px 1fr; gap:10px; align-items:center; padding:7px 9px; border:1px solid rgba(var(--cyan-rgb),.22); border-radius:10px; background:rgba(var(--blue-rgb),.07); }
+    .gv-capi i { width:34px; height:34px; border-radius:50%; display:grid; place-items:center; font-style:normal; font-size:16px; color:var(--gold); border:1px solid rgba(var(--gold-rgb),.5); background:rgba(var(--gold-rgb),.06); }
+    .gv-capi b { display:block; font:700 12px var(--sans); color:#fff; line-height:1.2; }
+    .gv-capi span { display:block; font-size:10px; color:var(--muted); line-height:1.3; margin-top:1px; }
+
+    .gv-mid { display:grid; gap:14px; }
+    .gv-mid .gv-p > h3 small { display:block; font:400 10px var(--sans); letter-spacing:.04em; color:var(--muted); text-transform:none; margin-top:1px; }
+    .gv-phases { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; padding-bottom:8px; }
+    .gv-ph { border:1px solid rgba(var(--cyan-rgb),.3); border-radius:10px; padding:10px 10px 12px; background:rgba(5,14,26,.7); }
+    .gv-ph h4 { font:800 14px var(--sans); color:#fff; letter-spacing:.04em; }
+    .gv-ph h4 small { display:block; font:500 10px var(--sans); color:var(--cyan); letter-spacing:.04em; margin-bottom:6px; }
+    .gv-ph li, .gv-ob li, .gv-ph .ck { font-size:11px; line-height:1.35; color:#d8dee6; padding-left:19px; }
+    .gv-ph ul, .gv-ob ul { gap:5px; }
+    .gv-ph li::before, .gv-ob li::before { content:'✓'; left:0; top:1px; width:13px; height:13px; border:1px solid var(--ok); border-radius:3px; color:var(--ok); font-size:9px; display:grid; place-items:center; line-height:1; }
+    .gv-eco-g { display:grid; grid-template-columns:repeat(3,1fr); gap:12px 10px; margin-top:20px; }
+    .gv-ec { border:1px solid rgba(var(--cyan-rgb),.35); border-radius:10px; padding:10px 8px; text-align:center; background:linear-gradient(180deg,rgba(var(--blue-rgb),.16),rgba(var(--blue-rgb),.03)); }
+    .gv-ec .ic { font-size:19px; color:var(--cyan); line-height:1.1; }
+    .gv-ec b { display:block; font:700 12px var(--sans); color:#fff; margin-top:2px; }
+    .gv-ec span { display:block; font-size:10px; color:var(--muted); line-height:1.3; margin-top:3px; }
+
+    .gv-out { display:grid; gap:12px; }
+    .gv-ob { border:1px solid rgba(var(--cyan-rgb),.3); border-radius:12px; padding:12px; background:rgba(5,14,26,.6); }
+    .gv-ob h4 { text-align:center; font:800 15px var(--sans); color:#fff; letter-spacing:.03em; margin-bottom:8px; }
+    .gv-ob h4 i { display:block; font-style:normal; font-size:24px; color:var(--ok); line-height:1.1; }
+    .gv-ob h4.g i { color:var(--cyan); }
+
+    .gv-ben { display:grid; grid-template-columns:1.2fr repeat(6,1fr); gap:0; border:1px solid rgba(var(--blue-rgb),.4); border-radius:14px; background:linear-gradient(180deg,rgba(var(--blue-rgb),.12),rgba(255,255,255,.015)); overflow:hidden; }
+    .gv-ben > div { padding:12px 10px; display:grid; grid-template-columns:auto 1fr; gap:9px; align-items:center; border-left:1px solid rgba(var(--cyan-rgb),.18); }
+    .gv-ben > div:first-child { border:0; display:block; }
+    .gv-ben .t { font:800 13px var(--sans); color:#fff; line-height:1.2; letter-spacing:.03em; }
+    .gv-ben i { font-style:normal; font-size:20px; color:var(--cyan); }
+    .gv-ben span { font-size:11px; color:#d8dee6; line-height:1.3; }
+    .gv-note { text-align:center; font:500 10.5px var(--mono); letter-spacing:.08em; color:var(--muted); }
+
+    .gv-lines path { fill:none; stroke-linecap:round; stroke-linejoin:round; }
+    .gv-lines .ln { stroke:rgba(158,231,255,.4); stroke-width:1.2; }
+    .gv-lines .ln.g { stroke:rgba(255,211,122,.55); }
+    .gv-lines .fl { stroke:#9ee7ff; stroke-width:1.8; stroke-dasharray:3 16; animation:gvDash 1.6s linear infinite; filter:drop-shadow(0 0 3px #9ee7ff); }
+    .gv-lines .fl.g { stroke:#ffd37a; filter:drop-shadow(0 0 3px #ffd37a); }
+    .gv-lines .fl.rev { animation-direction:reverse; }
+    .gv-lines circle { fill:#9ee7ff; filter:drop-shadow(0 0 4px #9ee7ff); }
+    .gv-lines circle.g { fill:#ffd37a; filter:drop-shadow(0 0 4px #ffd37a); }
+    @keyframes gvDash { to { stroke-dashoffset:-19; } }
+    @media (max-width: 980px) {
+      .gv > svg.gv-lines { display:none; }
+      .gv-dome { height:auto; display:grid; grid-template-columns:repeat(5,1fr); gap:10px; padding-top:230px; }
+      .gv-dome::before, .gv-dome::after { display:none; }
+      .gv-node { position:static; transform:none; width:auto; }
+      .gv-shield-w { top:0; bottom:auto; }
+      .gv-main { grid-template-columns:1fr; }
+      .gv-ben { grid-template-columns:1fr 1fr; }
+      .gv-ben > div { border-top:1px solid rgba(var(--cyan-rgb),.18); }
+    }
+    @media (max-width: 600px) {
+      .gv-dome { grid-template-columns:repeat(2,1fr); }
+      .gv-phases, .gv-eco-g { grid-template-columns:1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) { .gv-lines .fl, .gv-shield-w { animation:none; } }
+
     @media (max-width: 768px) {
       html, body { overflow-x: hidden; }
       .wrap { padding: 20px 16px 56px !important; }
@@ -46,6 +136,103 @@
     <div class="eyebrow">Pillar 07 of 7 · Prove what happened</div>
     <h1>YAS Proof</h1>
     <p class="sub">Prove what happened</p>
+
+    <!-- ===== ARCHITECTURE DIAGRAM ===== -->
+    <div class="fx-frame" style="margin-top:20px">
+      <div class="fx-hud-bar"><span>YAS PROOF · EVIDENCE, AUDIT AND ASSURANCE LAYER</span><span>ARCHITECTURE DIAGRAM</span></div>
+      <div class="fx-body gv" id="gv">
+
+        <div class="gv-title">
+          <h2>YAS PROOF</h2>
+          <div class="s1">The Evidence, Audit and Assurance Layer for the YAS Ecosystem</div>
+          <p class="s2">Turns every decision, approval, route and action across all YAS technologies into signed, chained and independently verifiable evidence, from enterprise to satellite to field devices.</p>
+          <div class="gv-tags"><span>SIGNED</span><span>HASH-CHAINED</span><span>TAMPER-EVIDENT</span><span>VERIFIABLE OFFLINE</span></div>
+        </div>
+
+        <!-- dome: shield + 10 capability nodes on an arc -->
+        <div class="gv-dome" id="gvDome">
+          <div class="gv-node"><div class="ic">✍</div><b>Signed Decisions</b></div>
+          <div class="gv-node"><div class="ic">⛓</div><b>SHA-256 Hash Chain</b></div>
+          <div class="gv-node"><div class="ic">⚠</div><b>Tamper Evidence</b></div>
+          <div class="gv-node"><div class="ic">▣</div><b>Offline Verification Bundle</b></div>
+          <div class="gv-node"><div class="ic">▤</div><b>Policy Version &amp; Rule Trace</b></div>
+          <div class="gv-node"><div class="ic">⌕</div><b>Decision Provenance</b></div>
+          <div class="gv-node"><div class="ic">♛</div><b>Approval Evidence</b></div>
+          <div class="gv-node"><div class="ic">◎</div><b>Action &amp; Outcome Verification</b></div>
+          <div class="gv-node"><div class="ic">◫</div><b>Retention &amp; Legal Hold</b></div>
+          <div class="gv-node"><div class="ic">⇪</div><b>Audit &amp; Regulatory Export</b></div>
+          <div class="gv-shield-w"><div class="gv-shield"><div class="in"><div><b>YAS</b><b>PROOF</b><div class="col">✔</div></div></div></div></div>
+        </div>
+
+        <div class="gv-main">
+          <!-- LEFT: capabilities in detail -->
+          <div class="gv-p gv-cap">
+            <h3>Proof Capabilities</h3>
+            <div class="gv-caps">
+              <div class="gv-capi"><i>✍</i><div><b>Signed Decisions</b><span>Every allow, hold and block is signed with Ed25519 at the moment it is made</span></div></div>
+              <div class="gv-capi"><i>⛓</i><div><b>SHA-256 Hash Chain</b><span>Each entry carries the hash of the one before it, forming one unbroken chain</span></div></div>
+              <div class="gv-capi"><i>⚠</i><div><b>Tamper Evidence</b><span>Edit one entry and every later link breaks, so any change is visible</span></div></div>
+              <div class="gv-capi"><i>▣</i><div><b>Offline Verification Bundle</b><span>An auditor checks the full chain on their own machine, without our server</span></div></div>
+              <div class="gv-capi"><i>▤</i><div><b>Policy Version &amp; Rule Trace</b><span>Records which policy version and which rule produced the decision</span></div></div>
+              <div class="gv-capi"><i>⌕</i><div><b>Decision Provenance</b><span>Who, what, when, where and how, kept with every entry</span></div></div>
+              <div class="gv-capi"><i>♛</i><div><b>Approval Evidence</b><span>Single-use approvals by a named person, bound to the exact action</span></div></div>
+              <div class="gv-capi"><i>◎</i><div><b>Action &amp; Outcome Verification</b><span>Confirms the action that ran matches the action that was approved</span></div></div>
+              <div class="gv-capi"><i>◫</i><div><b>Retention &amp; Legal Hold</b><span>Keep evidence for the required period and freeze it when a case needs it</span></div></div>
+              <div class="gv-capi"><i>⇪</i><div><b>Audit &amp; Regulatory Export</b><span>Export evidence in a form ready for audit, review and legal use</span></div></div>
+            </div>
+          </div>
+
+          <!-- CENTER: lifecycle + ecosystem -->
+          <div class="gv-mid">
+            <div class="gv-p gv-life">
+              <h3>Evidence Lifecycle<small>(Applied to every decision, approval and action)</small></h3>
+              <div class="gv-phases">
+                <div class="gv-ph"><h4><small>(AT THE MOMENT OF DECISION)</small>CAPTURE</h4>
+                  <ul><li>Receive the decision from YAS Govern</li><li>Record who, what, when, where and how</li><li>Attach policy version and rule trace</li><li>Attach the named approver, if held</li><li>Link route and data lineage</li></ul></div>
+                <div class="gv-ph"><h4><small>(ON WRITE)</small>SEAL</h4>
+                  <ul><li>Sign the entry with Ed25519</li><li>Add the previous entry's SHA-256 hash</li><li>Append to the chain; no edits in place</li><li>Detect any gap or mismatch immediately</li><li>Store under retention and hold rules</li></ul></div>
+                <div class="gv-ph"><h4><small>(ON DEMAND)</small>VERIFY</h4>
+                  <ul><li>Export the offline bundle</li><li>Check every signature and every link</li><li>Pinpoint the first broken entry</li><li>Explain why: policy version and rule trace</li><li>Deliver evidence for audit and legal use</li></ul></div>
+              </div>
+            </div>
+            <div class="gv-p gv-eco">
+              <h3>Proving the YAS Ecosystem<small>One verifiable record across all connected YAS technologies</small></h3>
+              <div class="gv-eco-g">
+                <div class="gv-ec"><div class="ic">⚖</div><b>YAS GOVERN</b><span>Supplies decisions, approvals, policy versions and rule traces</span></div>
+                <div class="gv-ec"><div class="ic">⛓</div><b>YAS CONNECT</b><span>Supplies route choices, connections and transaction history</span></div>
+                <div class="gv-ec"><div class="ic">▤</div><b>YAS DATABASE</b><span>Supplies data access records, lineage and ownership</span></div>
+                <div class="gv-ec"><div class="ic">▥</div><b>YAS ENTERPRISE</b><span>Supplies business actions, workflows and operational results</span></div>
+                <div class="gv-ec"><div class="ic">⛨</div><b>YAS CYBERSECURITY</b><span>Supplies security events, incidents and response actions</span></div>
+                <div class="gv-ec"><div class="ic">✦</div><b>Sky Rabdaan · iHead</b><span>Supplies satellite routes, device commands and field results</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT: outputs -->
+          <div class="gv-p gv-outp">
+            <h3>Outputs &amp; Outcomes</h3>
+            <div class="gv-out">
+              <div class="gv-ob"><h4><i>⛨</i>AUDITOR VERIFICATION</h4>
+                <ul><li>Offline bundle, no vendor server needed</li><li>Signature and chain check on every entry</li><li>First broken link pinpointed</li><li>Policy version and rule trace per decision</li><li>Answer to "what did the AI do?"</li></ul></div>
+              <div class="gv-ob"><h4 class="g"><i>☺</i>REGULATORY &amp; LEGAL USE</h4>
+                <ul><li>Audit-ready evidence exports</li><li>Named approver for every held action</li><li>Full route and transaction history</li><li>Incident reconstruction from the record</li><li>Retention and legal hold support</li><li>Accountability you can show a third party</li></ul></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- benefits -->
+        <div class="gv-ben">
+          <div><div class="t">BUSINESS &amp;<br>OPERATIONAL BENEFITS</div></div>
+          <div><i>⛓</i><span>Tamper-evident records you can rely on</span></div>
+          <div><i>▣</i><span>Verification without trusting the vendor</span></div>
+          <div><i>⌕</i><span>Full accountability for every action</span></div>
+          <div><i>▤</i><span>Explainable AI decisions</span></div>
+          <div><i>⇪</i><span>Faster audits and regulatory reviews</span></div>
+          <div><i>◎</i><span>Verifiable outcomes across enterprise, satellite and field</span></div>
+        </div>
+        <div class="gv-note">THE DIAGRAM SHOWS THE TARGET EVIDENCE LAYER · BUILT STATUS IS LISTED UNDER CAPABILITIES</div>
+      </div>
+    </div>
 
     <div class="twocol">
       <div class="fx-frame">
@@ -81,7 +268,7 @@
           <button data-s="3" style="cursor:pointer;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--muted);font:500 12px var(--mono)">4. Offline Bundle</button>
         </div>
         <div id="connOut" style="padding:14px 16px;border:1px solid var(--line);border-radius:8px;background:rgba(255,255,255,.02);font:400 14px var(--sans);color:#d8dee6">
-          ENTRY 1 · ALLOW list orders: Signed with Ed25519, prev hash 0000… — chain valid.
+          <b style="color:#4ade80;font-family:var(--mono)">ENTRY 1 · ALLOW list orders:</b> Signed with Ed25519, prev hash 0000… — chain valid.
         </div>
       </div>
     </div>
@@ -91,11 +278,11 @@
       <div class="fx-body" style="padding:16px 20px">
         <svg viewBox="0 0 720 80" fill="none" style="width:100%;height:auto;margin-bottom:14px"><line x1="90" y1="40" x2="630" y2="40" stroke="rgba(74,222,128,.5)" stroke-width="2"/><rect x="40" y="20" width="100" height="40" rx="6" fill="#0b0d10" stroke="#4ade80"/><rect x="210" y="20" width="100" height="40" rx="6" fill="#0b0d10" stroke="#4ade80"/><rect x="380" y="20" width="100" height="40" rx="6" fill="#1a0d0d" stroke="#ff7b7b"/><rect x="550" y="20" width="100" height="40" rx="6" fill="#1a0d0d" stroke="#ff7b7b"/></svg>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;font:500 11px ui-monospace,monospace">
-    <div style="padding:12px;border:1px solid #4ade80;border-radius:8px;color:#4ade80">ENTRY 1 · VALID<div style="color:#9a9a9a;font-size:10px;margin-top:4px">prev: 0000…</div></div>
-    <div style="padding:12px;border:1px solid #4ade80;border-radius:8px;color:#4ade80">ENTRY 2 · VALID<div style="color:#9a9a9a;font-size:10px;margin-top:4px">prev: a91f…</div></div>
-    <div style="padding:12px;border:1px solid #ff7b7b;border-radius:8px;color:#ff7b7b">ENTRY 3 · EDITED<div style="color:#9a9a9a;font-size:10px;margin-top:4px">hash mismatch</div></div>
-    <div style="padding:12px;border:1px solid #ff7b7b;border-radius:8px;color:#ff7b7b">ENTRY 4 · BROKEN<div style="color:#9a9a9a;font-size:10px;margin-top:4px">chain halted</div></div>
-  </div>
+          <div style="padding:12px;border:1px solid #4ade80;border-radius:8px;color:#4ade80">ENTRY 1 · VALID<div style="color:#9a9a9a;font-size:10px;margin-top:4px">prev: 0000…</div></div>
+          <div style="padding:12px;border:1px solid #4ade80;border-radius:8px;color:#4ade80">ENTRY 2 · VALID<div style="color:#9a9a9a;font-size:10px;margin-top:4px">prev: a91f…</div></div>
+          <div style="padding:12px;border:1px solid #ff7b7b;border-radius:8px;color:#ff7b7b">ENTRY 3 · EDITED<div style="color:#9a9a9a;font-size:10px;margin-top:4px">hash mismatch</div></div>
+          <div style="padding:12px;border:1px solid #ff7b7b;border-radius:8px;color:#ff7b7b">ENTRY 4 · BROKEN<div style="color:#9a9a9a;font-size:10px;margin-top:4px">chain halted</div></div>
+        </div>
       </div>
     </div>
 
@@ -105,15 +292,18 @@
       <div class="cap"><b>2 · Offline bundle</b><span>● Built</span></div>
       <div class="cap"><b>3 · Tamper evidence</b><span>● Built · tested</span></div>
     </div>
+
+    <div class="eyebrow" style="margin-top:36px;font:500 11px ui-monospace,monospace;letter-spacing:.16em;color:#9ee7ff;text-transform:uppercase">Key Benefits</div>
+    <div class="caps" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:20px"><div class="cap" style="border:1px solid rgba(158,231,255,.2);border-radius:10px;padding:18px;background:rgba(255,255,255,.02)"><b style="display:block;font-size:16px;color:#fff;margin-bottom:6px">Tamper-Evident Logs</b><span style="font:500 12px ui-monospace,monospace;color:#4ade80">✓ Edit one entry and every later link breaks</span></div><div class="cap" style="border:1px solid rgba(158,231,255,.2);border-radius:10px;padding:18px;background:rgba(255,255,255,.02)"><b style="display:block;font-size:16px;color:#fff;margin-bottom:6px">Zero Vendor Trust</b><span style="font:500 12px ui-monospace,monospace;color:#4ade80">✓ Offline agov-audit/1 bundle verification</span></div><div class="cap" style="border:1px solid rgba(158,231,255,.2);border-radius:10px;padding:18px;background:rgba(255,255,255,.02)"><b style="display:block;font-size:16px;color:#fff;margin-bottom:6px">Complete Traceability</b><span style="font:500 12px ui-monospace,monospace;color:#4ade80">✓ Policy version & rule trace per decision</span></div></div>
   </div>
 
   <script>
     (() => {
       const msgs = [
-        ['STEP 1 OF 4', 'ENTRY 1 · ALLOW list orders: Signed with Ed25519, prev hash 0000… — chain valid.'],
-        ['STEP 2 OF 4', '<b style="color:var(--cyan);font-family:var(--mono)">MAP (INTERLINK):</b> Maps legacy fields to the shared YAS vocabulary so agents speak one language.'],
-        ['STEP 3 OF 4', '<b style="color:var(--cyan);font-family:var(--mono)">QUALIFY:</b> Runs real test calls against the live system and verifies health probes.'],
-        ['STEP 4 OF 4', '<b style="color:#ffd37a;font-family:var(--mono)">APPROVE (SEPARATION OF DUTIES):</b> A second person signs off (the creator cannot). Versioned for 1-step rollback.']
+        ['STEP 1 OF 4', '<b style="color:#4ade80;font-family:var(--mono)">ENTRY 1 · ALLOW list orders:</b> Signed with Ed25519, prev hash 0000… — chain valid.'],
+        ['STEP 2 OF 4', '<b style="color:#4ade80;font-family:var(--mono)">ENTRY 2 · VALID:</b> Signed, and it carries the hash of entry 1 (a91f…). The chain links forward — chain valid.'],
+        ['STEP 3 OF 4', '<b style="color:#ff7b7b;font-family:var(--mono)">ENTRY 3 · EDITED:</b> Someone changes the record after the fact. Its hash no longer matches, so entry 3 and every later link fail verification.'],
+        ['STEP 4 OF 4', '<b style="color:#ffd37a;font-family:var(--mono)">OFFLINE BUNDLE:</b> An auditor receives the chain, the public key and a verifier. They check every signature and link on their own machine, without our server.']
       ];
       const btns = document.querySelectorAll('#connSteps button');
       btns.forEach((b, i) => b.addEventListener('click', () => {
@@ -125,29 +315,6 @@
         document.getElementById('connBadge').textContent = msgs[i][0];
         document.getElementById('connOut').innerHTML = msgs[i][1];
       }));
-
-      const c = document.getElementById('connGraph');
-      if (!c) return;
-      const x = c.getContext('2d');
-      const pts = Array.from({ length: 42 }, (_, i) => 0.45 + 0.18 * Math.sin(i * 0.4));
-      const resize = () => { c.width = c.clientWidth * (devicePixelRatio || 1); c.height = 150 * (devicePixelRatio || 1); };
-      resize(); addEventListener('resize', resize);
-      const draw = (t) => {
-        const w = c.width, h = c.height;
-        x.clearRect(0, 0, w, h);
-        x.strokeStyle = 'rgba(158,231,255,.08)'; x.lineWidth = 1;
-        for (let i = 1; i < 4; i++) { const y = (h / 4) * i; x.beginPath(); x.moveTo(0, y); x.lineTo(w, y); x.stroke(); }
-        pts.shift(); pts.push(0.42 + 0.18 * Math.sin(t * 0.004) + (Math.random() - 0.5) * 0.08);
-        x.strokeStyle = '#9ee7ff'; x.lineWidth = 2; x.shadowColor = 'rgba(158,231,255,.7)'; x.shadowBlur = 10;
-        x.beginPath();
-        pts.forEach((p, i) => {
-          const px = (i / (pts.length - 1)) * w, py = h - p * h;
-          i ? x.lineTo(px, py) : x.moveTo(px, py);
-        });
-        x.stroke(); x.shadowBlur = 0;
-        requestAnimationFrame(draw);
-      };
-      requestAnimationFrame(draw);
 
       const bg = document.getElementById('bgLines');
       if (bg) {
@@ -193,6 +360,113 @@
         };
         requestAnimationFrame(bDraw);
       }
+    })();
+  </script>
+
+  <!-- diagram: place arc nodes, then draw animated connecting lines -->
+  <script>
+    (() => {
+      const root = document.getElementById('gv');
+      if (!root) return;
+      const NS = 'http://www.w3.org/2000/svg';
+      let svg = null;
+      const add = (tag, attrs, cls) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (cls) e.setAttribute('class', cls); svg.appendChild(e); return e; };
+      const box = (el) => { const r = el.getBoundingClientRect(), o = root.getBoundingClientRect(); return { l:r.left-o.left, r:r.right-o.left, t:r.top-o.top, b:r.bottom-o.top, cx:(r.left+r.right)/2-o.left, cy:(r.top+r.bottom)/2-o.top, w:r.width, h:r.height }; };
+      const link = (d, g, rev) => { add('path', { d }, 'ln' + (g ? ' g' : '')); add('path', { d }, 'fl' + (g ? ' g' : '') + (rev ? ' rev' : '')); };
+      const dot = (x, y, g) => add('circle', { cx:x, cy:y, r:2.6 }, g ? 'g' : '');
+      const elbow = (x1, y1, x2, y2, my) => `M${x1},${y1} L${x1},${my} L${x2},${my} L${x2},${y2}`;
+      const q = (s) => root.querySelector(s), qa = (s) => [...root.querySelectorAll(s)];
+
+      // put the 10 capability nodes on a half-ellipse around the shield
+      const place = () => {
+        const dome = document.getElementById('gvDome');
+        const nodes = [...dome.querySelectorAll('.gv-node')];
+        if (innerWidth <= 980) { nodes.forEach(n => { n.style.left = n.style.top = ''; }); return; }
+        const W = dome.clientWidth, H = dome.clientHeight;
+        const cx = W / 2, cy = H - 22, rx = W * .40, ry = H - 84;
+        nodes.forEach((n, i) => {
+          const th = (172 - i * (164 / (nodes.length - 1))) * Math.PI / 180;
+          n.style.left = (cx + rx * Math.cos(th)) + 'px';
+          n.style.top = (cy - ry * Math.sin(th) - 6) + 'px';
+        });
+      };
+
+      const draw = () => {
+        place();
+        if (svg) svg.remove();
+        svg = document.createElementNS(NS, 'svg');
+        svg.setAttribute('class', 'gv-lines');
+        root.insertBefore(svg, root.firstChild);
+        if (innerWidth <= 980) return;
+
+        const sh = box(q('.gv-shield-w'));
+
+        // 1. every capability node -> shield
+        qa('.gv-node').forEach(n => {
+          const b = box(n);
+          const vx = sh.cx - b.cx, vy = sh.cy - b.cy, len = Math.hypot(vx, vy), ux = vx / len, uy = vy / len;
+          const sx = b.cx + ux * 36, sy = b.cy + uy * 30;
+          const ex = sh.cx - ux * 112, ey = sh.cy - uy * 112;
+          const mx = (sx + ex) / 2, my = (sy + ey) / 2 - 16;
+          link(`M${sx},${sy} Q${mx},${my} ${ex},${ey}`, false);
+          dot(sx, sy); dot(ex, ey, true);
+        });
+
+        // 2. shield -> capabilities panel, lifecycle, outputs panel (bus)
+        const cap = box(q('.gv-cap')), life = box(q('.gv-life')), outp = box(q('.gv-outp'));
+        const topY = Math.min(cap.t, life.t, outp.t);
+        const my1 = (sh.b + topY) / 2;
+        [cap, life, outp].forEach(p => { link(elbow(sh.cx, sh.b, p.cx, p.t, my1), true); dot(p.cx, p.t, true); });
+        dot(sh.cx, sh.b, true);
+
+        // 3. lifecycle: Capture -> Seal -> Verify, loop back to Capture
+        const ph = qa('.gv-ph').map(box);
+        for (let i = 0; i < ph.length - 1; i++) link(`M${ph[i].r},${ph[i].cy} L${ph[i + 1].l},${ph[i + 1].cy}`, true);
+        const f = ph[0], l = ph[ph.length - 1], ly = Math.max(f.b, l.b) + 6;
+        link(`M${l.cx},${l.b} L${l.cx},${ly} L${f.cx},${ly} L${f.cx},${f.b}`, false, true);
+
+        // 4. capabilities panel <-> lifecycle ; Verify -> output boxes
+        link(`M${cap.r},${life.cy} L${life.l},${life.cy}`, false);
+        dot(cap.r, life.cy); dot(life.l, life.cy);
+        const after = ph[2], xm = (life.r + outp.l) / 2;
+        qa('.gv-ob').map(box).forEach(ob => {
+          link(`M${life.r},${after.cy} L${xm},${after.cy} L${xm},${ob.cy} L${ob.l},${ob.cy}`, true);
+          dot(ob.l, ob.cy, true);
+        });
+        dot(life.r, after.cy, true);
+
+        // 5. lifecycle -> ecosystem, then the six cards
+        const eco = box(q('.gv-eco'));
+        link(`M${life.cx},${life.b} L${life.cx},${eco.t}`, true);
+        dot(life.cx, life.b, true); dot(life.cx, eco.t, true);
+        const ecs = qa('.gv-ec').map(box), row1 = ecs.slice(0, 3), row2 = ecs.slice(3);
+        const by = row1[0].t - 9;
+        link(`M${row1[0].cx},${by} L${row1[2].cx},${by}`, true);
+        link(`M${eco.cx},${eco.t} L${eco.cx},${by}`, true);
+        row1.forEach((c, i) => {
+          link(`M${c.cx},${by} L${c.cx},${c.t}`, true); dot(c.cx, c.t, true);
+          if (row2[i]) link(`M${c.cx},${c.b} L${c.cx},${row2[i].t}`, false);
+        });
+
+        // 6. vertical chains in both side panels
+        [['.gv-capi'], ['.gv-ob']].forEach(([sel]) => {
+          const it = qa(sel).map(box);
+          for (let i = 0; i < it.length - 1; i++) {
+            const a = it[i], c = it[i + 1], x = sel === '.gv-capi' ? a.l + 17 : a.cx;
+            link(`M${x},${a.b} L${x},${c.t}`, false);
+          }
+        });
+
+        // 7. everything -> benefits strip
+        const ben = box(q('.gv-ben'));
+        [cap, eco, outp].forEach(p => { link(`M${p.cx},${p.b} L${p.cx},${ben.t}`, true); dot(p.cx, ben.t, true); });
+      };
+      let raf;
+      const sched = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(draw); };
+      addEventListener('resize', sched);
+      addEventListener('load', sched);
+      if (window.ResizeObserver) new ResizeObserver(sched).observe(root);
+      sched();
     })();
   </script>
 </body>
