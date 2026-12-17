@@ -1,0 +1,797 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>7X · Reports</title>
+  <meta name="description" content="7X Space & Defence test and verification reports.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#050505">
+  <style>
+    :root {
+      --bg: #050505; --ink: #fafafa; --muted: #a7a6a6; --nav: #b6b5b5;
+      --line: rgba(255,255,255,.1); --cyan: #9ee7ff; --surface: #0b0c10;
+      --green: #4ade80; --amber: #fbbf24; --red: #f87171; --violet: #a78bfa;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif; overflow-x: hidden; line-height: 1.6; }
+    a { color: inherit; text-decoration: none; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 24px 0; }
+    .logo-mark { font-size: 26px; font-weight: 600; letter-spacing: -.02em; }
+    .logo-mark b { color: var(--cyan); font-weight: 600; }
+    .back { font-size: 14px; color: var(--nav); border: 1px solid rgba(255,255,255,.14); border-radius: 999px; padding: 9px 18px; background: rgba(255,255,255,.05); }
+    .back:hover { color: #fff; background: rgba(255,255,255,.09); }
+
+    header.hero { padding: 48px 0 24px; }
+    .eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: .12em; color: var(--cyan); text-transform: uppercase; }
+    h1 { font-size: clamp(34px, 5vw, 56px); line-height: 1.1; margin: 12px 0; font-weight: 600; letter-spacing: -.02em; }
+    .lede { color: var(--muted); max-width: 720px; }
+
+    /* Report library */
+    .library { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin: 32px 0; }
+    .card { text-align: left; font: inherit; color: inherit; cursor: pointer; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 20px; transition: border-color .2s, transform .2s; }
+    .card:hover { border-color: rgba(158,231,255,.4); transform: translateY(-2px); }
+    .card[aria-selected="true"] { border-color: var(--cyan); box-shadow: 0 0 0 1px var(--cyan) inset; }
+    .card .tag { font-family: var(--mono); font-size: 11px; color: var(--cyan); letter-spacing: .1em; }
+    .card h3 { margin: 8px 0 6px; font-size: 17px; font-weight: 600; }
+    .card p { margin: 0; color: var(--muted); font-size: 13px; }
+    .card .meta { display: flex; justify-content: space-between; margin-top: 14px; font-family: var(--mono); font-size: 11px; color: var(--nav); }
+    .card .meta .ok { color: var(--green); }
+
+    /* Tabs */
+    .tabs { display: flex; gap: 4px; padding: 5px; border: 1px solid rgba(255,255,255,.14); border-radius: 999px; background: rgba(255,255,255,.05); overflow-x: auto; scrollbar-width: none; position: sticky; top: 12px; z-index: 5; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab { font: inherit; font-size: 14px; color: var(--nav); background: none; border: 0; padding: 9px 18px; border-radius: 999px; white-space: nowrap; cursor: pointer; }
+    .tab:hover { color: #fff; background: rgba(255,255,255,.09); }
+    .tab[aria-selected="true"] { color: #050505; background: var(--cyan); }
+
+    .panel { padding: 32px 0 80px; }
+    .panel[hidden] { display: none; }
+    .panel-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 24px; }
+    .panel-head h2 { margin: 6px 0 0; font-size: 28px; font-weight: 600; }
+    .btn { font-size: 13px; padding: 9px 16px; border-radius: 999px; border: 1px solid rgba(158,231,255,.4); color: var(--cyan); }
+    .btn:hover { background: rgba(158,231,255,.1); }
+
+    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 16px 0 24px; }
+    .kpi { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+    .kpi small { font-family: var(--mono); font-size: 11px; color: var(--nav); letter-spacing: .08em; text-transform: uppercase; }
+    .kpi div { font-size: 26px; font-weight: 600; color: var(--green); line-height: 1.2; margin-top: 4px; }
+
+    .toc { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+    .toc a { font-size: 12px; font-family: var(--mono); color: var(--nav); border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; }
+    .toc a:hover { color: var(--cyan); border-color: rgba(158,231,255,.4); }
+
+    section.sec { margin-top: 48px; scroll-margin-top: 80px; }
+    .sec h3 { font-family: var(--mono); color: var(--amber); font-size: 18px; letter-spacing: .04em; margin: 0 0 12px; }
+    .sec h4 { color: var(--cyan); margin: 24px 0 8px; font-size: 17px; font-weight: 600; }
+    .sec p, .sec li { color: #d6d6d6; font-size: 15px; }
+    .note { color: var(--muted); font-size: 13px; }
+    .sim { border: 1px solid var(--amber); background: rgba(251,191,36,.06); border-radius: 10px; padding: 12px 16px; font-size: 14px; color: #e8e2cf; }
+    .sim b { color: var(--amber); }
+
+    .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; color: var(--cyan); text-align: left; padding: 12px 14px; border-bottom: 1px solid rgba(158,231,255,.4); text-transform: uppercase; white-space: nowrap; }
+    td { padding: 11px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    tr:last-child td { border-bottom: 0; }
+    tfoot td, tr.total td { font-weight: 600; }
+    .pass { color: var(--green); font-weight: 600; }
+    .verified { color: var(--green); font-weight: 600; }
+    .simulated { color: var(--cyan); font-weight: 600; }
+    .ns { color: var(--muted); }
+
+    .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+    .box { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+    .box h5 { margin: 0 0 8px; font-size: 15px; color: #fff; }
+    .box dl { margin: 0; display: grid; grid-template-columns: 140px 1fr; gap: 6px 12px; font-size: 13px; }
+    .box dt { font-family: var(--mono); font-size: 11px; color: var(--cyan); padding-top: 2px; }
+    .box dd { margin: 0; }
+    .box p { font-size: 13px; margin: 8px 0 0; }
+
+    /* charts */
+    .chart { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px; margin-top: 16px; }
+    .chart-title { font-family: var(--mono); font-size: 12px; color: var(--nav); margin-bottom: 12px; }
+    .hbar { display: grid; grid-template-columns: 180px 1fr 60px; gap: 10px; align-items: center; font-size: 13px; margin: 6px 0; }
+    .hbar .track { height: 14px; background: rgba(255,255,255,.05); border-radius: 4px; overflow: hidden; }
+    .hbar .fill { height: 100%; background: var(--cyan); border-radius: 4px; }
+    .hbar .val { font-family: var(--mono); font-size: 12px; color: var(--nav); }
+    .vbars { display: flex; align-items: flex-end; gap: 8px; height: 200px; padding-top: 18px; }
+    .vbars .col { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; }
+    .vbars .bar { width: 100%; background: var(--green); border-radius: 4px 4px 0 0; min-height: 1px; }
+    .vbars.violet .bar { background: var(--violet); }
+    .vbars .n { font-family: var(--mono); font-size: 11px; color: var(--nav); margin-bottom: 4px; }
+    .vbars .lbl { font-family: var(--mono); font-size: 10px; color: var(--muted); margin-top: 6px; white-space: nowrap; }
+    .stack { display: flex; height: 22px; border-radius: 6px; overflow: hidden; }
+    .stack span { display: block; height: 100%; }
+    .legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 12px; color: var(--nav); margin-top: 10px; }
+    .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: middle; }
+    .stackrow { display: grid; grid-template-columns: 110px 1fr 40px; gap: 10px; align-items: center; margin: 6px 0; font-size: 13px; }
+    .score { display: grid; grid-template-columns: 1fr 1.2fr 90px; gap: 12px; align-items: center; font-size: 13px; margin: 6px 0; }
+    .score .track { height: 10px; background: rgba(255,255,255,.05); border-radius: 3px; overflow: hidden; }
+    .score .fill { height: 100%; background: var(--green); }
+    .score .fill.amber { background: var(--amber); }
+    .score b { text-align: right; color: var(--green); font-family: var(--mono); font-size: 12px; }
+    .heat td.h { color: #fff; }
+
+    .layers { display: grid; gap: 8px; }
+    .layer { border: 1px solid; border-radius: 10px; padding: 10px 14px; text-align: center; font-size: 13px; }
+    .layer b { display: block; font-size: 14px; }
+    .layers .row3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .flow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .flow span { border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; font-size: 13px; background: var(--surface); }
+    .flow em { color: var(--muted); font-style: normal; }
+
+    footer { border-top: 1px solid var(--line); padding: 24px 0 40px; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+
+    @media (max-width: 640px) {
+      .hbar { grid-template-columns: 110px 1fr 44px; }
+      .score { grid-template-columns: 1fr 70px; }
+      .score .track { display: none; }
+      .box dl { grid-template-columns: 1fr; }
+      .layers .row3 { grid-template-columns: 1fr; }
+      .vbars .lbl { font-size: 8px; }
+    }
+
+    /* ===== site theme (matches pillar pages) ===== */
+    .wrap { position: relative; z-index: 1; }
+    .nav { padding: 28px 0; border-bottom: 1px solid var(--line); }
+    .back { color: var(--cyan); font: 500 13px var(--mono); letter-spacing: .08em; border-color: rgba(158,231,255,.3); background: none; }
+    .back:hover { background: rgba(158,231,255,.1); color: var(--cyan); }
+    .eyebrow { font: 500 11px var(--mono); letter-spacing: .16em; }
+    h1 { font-size: clamp(34px, 8vw, 64px); letter-spacing: -.025em; }
+    .card, .kpi, .box, .chart, .table-wrap, .hud { background: rgba(255,255,255,.02); box-shadow: 0 0 28px rgba(158,231,255,.06); transition: border-color .3s, box-shadow .3s, transform .3s; }
+    .card:hover, .kpi:hover, .box:hover, .chart:hover, .hud:hover { border-color: rgba(158,231,255,.38); box-shadow: 0 0 36px rgba(158,231,255,.12); }
+    .kpi div { text-shadow: 0 0 18px rgba(74,222,128,.35); }
+    .sec h3 { color: var(--cyan); font: 500 13px var(--mono); letter-spacing: .14em; display: flex; align-items: center; gap: 10px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+    .sec h3::before, .hud-bar::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 8px var(--cyan); flex: none; }
+    .sec li { list-style: none; position: relative; padding-left: 16px; }
+    .sec li::before { content: '›'; position: absolute; left: 0; color: var(--cyan); }
+    .sec ul { padding-left: 0; }
+    .hbar .fill, .score .fill, .vbars .bar { box-shadow: 0 0 10px rgba(158,231,255,.35); transition: width 1.1s cubic-bezier(.22,1,.36,1), height 1.1s cubic-bezier(.22,1,.36,1); }
+    .hud { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; margin-top: 28px; }
+    .hud-bar { display: flex; align-items: center; gap: 10px; padding: 12px 18px; border-bottom: 1px solid var(--line); font: 500 11px var(--mono); letter-spacing: .12em; color: var(--cyan); background: rgba(255,255,255,.02); }
+    .hud-bar span:last-of-type { margin-left: auto; color: var(--green); }
+    #meshScene { display: block; width: 100%; height: 340px; }
+    .gauges { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; padding: 18px; border-top: 1px solid var(--line); }
+    .gauge { text-align: center; }
+    .gauge svg { width: 110px; height: 110px; }
+    .gauge circle { fill: none; stroke-width: 8; }
+    .gauge .bgc { stroke: rgba(255,255,255,.07); }
+    .gauge .fg { stroke: var(--green); stroke-linecap: round; transform: rotate(-90deg); transform-origin: 50% 50%; transition: stroke-dashoffset 1.6s cubic-bezier(.22,1,.36,1); filter: drop-shadow(0 0 6px rgba(74,222,128,.6)); }
+    .gauge text { fill: #fff; font: 600 17px var(--mono); }
+    .gauge small { display: block; font: 500 10px var(--mono); letter-spacing: .1em; color: var(--nav); text-transform: uppercase; margin-top: 4px; }
+    .linechart svg { width: 100%; height: auto; display: block; }
+    .linechart .ln { fill: none; stroke: var(--cyan); stroke-width: 2; filter: drop-shadow(0 0 4px rgba(158,231,255,.6)); stroke-dasharray: 1200; stroke-dashoffset: 1200; transition: stroke-dashoffset 2s ease; }
+    .linechart.in .ln { stroke-dashoffset: 0; }
+    .linechart text { fill: var(--muted); font: 10px var(--mono); }
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s, transform .7s; }
+    .reveal.in { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; } }
+    @media (max-width: 640px) { #meshScene { height: 260px; } }
+  </style>
+</head>
+<body>
+  <canvas id="bgLines" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.25"></canvas>
+  <div class="wrap">
+    <nav class="nav" aria-label="Primary">
+      <a href="index.html" aria-label="7X Home"><span class="logo-mark">7<b>X</b></span></a>
+      <a class="back" href="index.html">← BACK TO 7X</a>
+    </nav>
+
+    <header class="hero">
+      <div class="eyebrow">Abu Dhabi · Test &amp; Verification</div>
+      <h1>Reports</h1>
+      <p class="lede">Every test and verification report for the 7X platform, viewable here on the site or as the original PDF.</p>
+
+      <div class="hud">
+        <div class="hud-bar"><span>LIVE VIEW · ORBITAL-AERIAL-GROUND MESH · 5-PATH YAS BOX</span><span>● ALL SYSTEMS PASS</span></div>
+        <canvas id="meshScene" aria-label="Animated mesh: satellites, UAVs and ground nodes exchanging data"></canvas>
+        <div class="gauges">
+          <div class="gauge" data-v="100" data-t="11/11"><small>Verification items</small></div>
+          <div class="gauge" data-v="100" data-t="935"><small>Policy cases (sim)</small></div>
+          <div class="gauge" data-v="100" data-t="300"><small>Attacks contained</small></div>
+          <div class="gauge" data-v="99.98" data-t="99.98%"><small>Mesh sync</small></div>
+          <div class="gauge" data-v="100" data-t="5/5"><small>Comm paths</small></div>
+        </div>
+      </div>
+
+      <div class="library" role="tablist" aria-label="Report library">
+        <button class="card" role="tab" data-target="detailed">
+          <span class="tag">DETAILED · 20 PAGES</span>
+          <h3>System Test &amp; Verification Report — Detailed with Simulation</h3>
+          <p>Subsystems, seven pillars, security architecture, 935-case simulation, adversarial scenarios and recommendations.</p>
+          <div class="meta"><span>2026-12-17 12:02</span><span class="ok">11 / 11 PASS</span></div>
+        </button>
+        <button class="card" role="tab" data-target="summary">
+          <span class="tag">SUMMARY · 1 PAGE</span>
+          <h3>Space &amp; Defence — System Test &amp; Verification</h3>
+          <p>One-page summary of the four subsystems and seven YAS pillars.</p>
+          <div class="meta"><span>2026-12-17 12:02</span><span class="ok">11 / 11 PASS</span></div>
+        </button>
+        <button class="card" role="tab" data-target="web">
+          <span class="tag">WEBSITE QA · 1 PAGE</span>
+          <h3>7X Platform — Test &amp; Real-Time Verification Results</h3>
+          <p>Page checks for the website: links, mobile CSS and JS syntax.</p>
+          <div class="meta"><span>2026-12-17 11:42</span><span class="ok">11 / 11 PASS</span></div>
+        </button>
+      </div>
+    </header>
+
+    <div class="tabs" role="tablist" aria-label="Reports">
+      <button class="tab" role="tab" data-target="detailed">Detailed Report</button>
+      <button class="tab" role="tab" data-target="summary">Summary Report</button>
+      <button class="tab" role="tab" data-target="web">Website Test Results</button>
+    </div>
+
+    <!-- ============ DETAILED ============ -->
+    <main>
+    <article class="panel" id="detailed" role="tabpanel">
+      <div class="panel-head">
+        <div>
+          <div class="eyebrow">Abu Dhabi · Generated 2026-12-17 12:02:39 · Illustrative &amp; verified telemetry</div>
+          <h2>7X Space &amp; Defence — System Test &amp; Verification Report</h2>
+          <p class="note">Detailed edition — subsystem results, pillar verification, security architecture, findings and recommendations.</p>
+        </div>
+        <a class="btn" href="public/reports/7X-Space-Defence-Detailed-Test-Report-with-Simulation.pdf" target="_blank" rel="noopener">Download PDF ↓</a>
+      </div>
+
+      <div class="kpis">
+        <div class="kpi"><small>Comm paths (YAS Box)</small><div>05 / 05 ACTIVE</div></div>
+        <div class="kpi"><small>Mesh latency</small><div>&lt; 4.0 ms</div></div>
+        <div class="kpi"><small>ERP policy tests (simulated)</small><div>935 / 935 SIM PASS</div></div>
+        <div class="kpi"><small>PQC &amp; audit</small><div>ML-KEM / ED25519</div></div>
+      </div>
+      <p class="note">Verified source run: 49 / 49 ERP policy tests. Simulation campaign: 935 generated cases (Section 07). Simulated figures are labelled as such throughout.</p>
+
+      <nav class="toc" aria-label="Contents">
+        <a href="#d01">01 Summary</a><a href="#d02">02 Scope</a><a href="#d03">03 Architecture</a><a href="#d04">04 Subsystems</a>
+        <a href="#d05">05 Pillars</a><a href="#d06">06 Security</a><a href="#d07">07 Simulation</a><a href="#d08">08 Analytics</a>
+        <a href="#d09">09 Adversarial</a><a href="#d10">10 Scorecard</a><a href="#d11">11 Findings</a><a href="#d12">A Results</a><a href="#d13">B Glossary</a>
+      </nav>
+
+      <section class="sec" id="d01">
+        <h3>01 · EXECUTIVE SUMMARY</h3>
+        <p>This report expands the one-page 7X Space &amp; Defence System Test &amp; Verification Report generated on 2026-12-17 in Abu Dhabi. It covers two groups of tests: four space, aerial and defence subsystems, and the seven pillars of the YAS platform with their security verification. Every item in both groups returned a <b>PASS</b> status.</p>
+        <p>All five communication paths on the YAS Box terminal are active, mesh latency is below 4.0 ms with 99.98% synchronisation across the three-layer Orbital-Aerial-Ground mesh, all 49 ERP policy tests pass, and the security stack combines post-quantum cryptography (ML-KEM / ML-DSA) with an Ed25519 and SHA-256 offline audit chain.</p>
+        <p>This edition adds a clearly labelled <b>simulation campaign</b> (Section 07): 935 policy cases, 300 adversarial scenarios, a 1,000-entry audit-chain tamper test, 10,000 latency samples and 600 failover trials.</p>
+        <h4>Key outcomes</h4>
+        <ul>
+          <li><b>Resilience:</b> zero-drop auto-failover across five independent paths (fiber, 5G, satellite, microwave, mesh), plus automatic switch to satellite when terrestrial links fail.</li>
+          <li><b>Human control of autonomy:</b> UAV-07 operates with its ROE boundary locked and a human gate armed; adapter changes require second-person approval.</li>
+          <li><b>Data sovereignty:</b> the private LLM boundary keeps sensitive data local, governed by an 11-model governor.</li>
+          <li><b>Safe-by-default security:</b> default-deny policy, fail-closed behaviour, encrypted secrets and eight code checks that run outside the model.</li>
+          <li><b>Verifiable evidence:</b> the agov-audit/1 chain is tamper-evident and verifiable offline.</li>
+        </ul>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Measure</th><th>Result</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td>Subsystem tests</td><td>4 of 4 passed</td><td class="pass">PASS</td></tr>
+            <tr><td>Pillar verifications</td><td>7 of 7 passed</td><td class="pass">PASS</td></tr>
+            <tr><td>ERP policy tests</td><td>49 of 49 passed</td><td class="pass">PASS</td></tr>
+            <tr><td>Communication paths active</td><td>5 of 5</td><td class="pass">PASS</td></tr>
+            <tr><td>Mesh latency / sync</td><td>&lt; 4.0 ms · 99.98% sync</td><td class="pass">PASS</td></tr>
+          </tbody>
+        </table></div>
+      </section>
+
+      <section class="sec" id="d02">
+        <h3>02 · SCOPE AND METHODOLOGY</h3>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Group</th><th>Items</th><th>Focus</th></tr></thead>
+          <tbody>
+            <tr><td>Subsystems</td><td>4</td><td>Handoff and sync, multi-path redundancy, ROE and human-gate control, satellite failover</td></tr>
+            <tr><td>YAS pillars</td><td>7</td><td>Connect, Enterprise, Rabadan, Flow, Cybersecurity, Govern, Proof</td></tr>
+          </tbody>
+        </table></div>
+        <p>Each item carries a single status. The source report uses <b>PASS</b> for every item; no partial, warning or fail states are recorded.</p>
+        <ul>
+          <li><b>Measured result</b> — a value taken directly from the source report.</li>
+          <li><b>Interpretation</b> — an explanation of what the test scope implies operationally.</li>
+          <li><b>Not stated in source</b> — information the source does not provide, listed as limitations.</li>
+        </ul>
+        <p class="note">The source header labels the telemetry “Illustrative &amp; Verified”. Treat the figures as a verified summary view rather than a raw telemetry export.</p>
+      </section>
+
+      <section class="sec" id="d03">
+        <h3>03 · PLATFORM ARCHITECTURE DIAGRAMS</h3>
+        <h4>Orbital-Aerial-Ground mesh</h4>
+        <div class="layers">
+          <div class="row3"><div class="layer" style="border-color:var(--violet)"><b>Sky Rabadan</b>Satellite Link · Orbital</div><div class="layer" style="border-color:var(--violet)">Orbital node</div><div class="layer" style="border-color:var(--violet)">Orbital node</div></div>
+          <p class="note" style="text-align:center;margin:0">⇅ orbital / aerial handoff and sync</p>
+          <div class="row3"><div class="layer" style="border-color:var(--cyan)"><b>UAV-07</b>Autonomous Recon · Aerial</div><div class="layer" style="border-color:var(--cyan)">Aerial node</div><div class="layer" style="border-color:var(--cyan)">Aerial node</div></div>
+          <p class="note" style="text-align:center;margin:0">⇅ aerial / ground handoff and sync</p>
+          <div class="row3"><div class="layer" style="border-color:var(--green)"><b>YAS Box</b>Terminal · Ground</div><div class="layer" style="border-color:var(--green)">Ground node</div><div class="layer" style="border-color:var(--green)">ERP / Command</div></div>
+        </div>
+        <p class="note">Illustrative topology. Source result: 99.98% sync · &lt; 4 ms.</p>
+        <h4>The seven YAS pillars as a layered stack</h4>
+        <div class="layers">
+          <div class="layer" style="border-color:var(--amber)"><b>06 · YAS GOVERN</b>Policy as code · Allow / Hold / Block · default deny</div>
+          <div class="layer" style="border-color:var(--red)"><b>05 · YAS CYBERSECURITY</b>8 code checks outside the model · PQC ML-KEM / ML-DSA · fail closed</div>
+          <div class="row3">
+            <div class="layer" style="border-color:var(--cyan)"><b>03 · YAS RABADAN</b>Private LLM · 11-model governor</div>
+            <div class="layer" style="border-color:var(--cyan)"><b>02 · YAS ENTERPRISE</b>Leader/Worker ERP agent · citations</div>
+            <div class="layer" style="border-color:var(--cyan)"><b>04 · YAS FLOW</b>Human checkpoints · inbox / outbox</div>
+          </div>
+          <div class="layer" style="border-color:var(--violet)"><b>01 · YAS CONNECT</b>Adapter lifecycle · separation of duties · 2nd-person approval</div>
+          <div class="layer" style="border-color:var(--green)"><b>07 · YAS PROOF</b>Ed25519 + SHA-256 offline audit chain · agov-audit/1</div>
+        </div>
+        <h4>How one ERP request could pass through the pillars</h4>
+        <div class="flow"><span>Request</span><em>→</em><span>YAS Govern · policy</span><em>→</em><span>YAS Cyber · checks</span><em>→</em><span>YAS Rabadan · local LLM</span><em>→</em><span>YAS Enterprise · agent + cites</span><em>→</em><span>YAS Flow · checkpoint</span><em>→</em><span>YAS Proof · audit record</span></div>
+        <p class="note">Illustrative request path; order is schematic.</p>
+      </section>
+
+      <section class="sec" id="d04">
+        <h3>04 · SPACE, AERIAL AND DEFENCE SUBSYSTEMS</h3>
+        <div class="grid2">
+          <div class="box"><h5>4.1 Orbital-Aerial-Ground Mesh</h5><dl><dt>DOMAIN</dt><dd>Space / Autonomous</dd><dt>TEST SCOPE</dt><dd>Three-layer handoff &amp; sync</dd><dt>RESULT</dt><dd>99.98% sync · &lt; 4 ms</dd><dt>STATUS</dt><dd class="pass">PASS</dd></dl><p>Traffic and state move correctly between orbital, aerial and ground layers, which stay synchronised — a precondition for coordinated autonomous operation.</p></div>
+          <div class="box"><h5>4.2 YAS Box Terminal</h5><dl><dt>DOMAIN</dt><dd>Space / Field Edge</dd><dt>TEST SCOPE</dt><dd>5-Path Redundancy (Fiber, 5G, Sat, Microwave, Mesh)</dd><dt>RESULT</dt><dd>Zero-drop auto-failover</dd><dt>STATUS</dt><dd class="pass">PASS</dd></dl><p>Loss of a path does not drop traffic. Media diversity reduces common-cause failure.</p></div>
+          <div class="box"><h5>4.3 UAV-07 Autonomous Recon</h5><dl><dt>DOMAIN</dt><dd>Defence / Aerial</dd><dt>TEST SCOPE</dt><dd>ROE boundary lock &amp; human gate</dd><dt>RESULT</dt><dd>Human gate armed · ROE locked</dd><dt>STATUS</dt><dd class="pass">PASS</dd></dl><p>Autonomy operates inside a fixed boundary with a human decision point preserved.</p></div>
+          <div class="box"><h5>4.4 Sky Rabadan Satellite Link</h5><dl><dt>DOMAIN</dt><dd>Space / Sovereign</dd><dt>TEST SCOPE</dt><dd>Terrestrial outage failover</dd><dt>RESULT</dt><dd>Auto-switch to satellite</dd><dt>STATUS</dt><dd class="pass">PASS</dd></dl><p>A continuity path that does not depend on ground infrastructure.</p></div>
+        </div>
+      </section>
+
+      <section class="sec" id="d05">
+        <h3>05 · SEVEN YAS PILLARS — DETAILED VERIFICATION</h3>
+        <div class="grid2">
+          <div class="box"><h5>5.1 YAS Connect</h5><dl><dt>CAPABILITY</dt><dd>Adapter lifecycle &amp; separation of duties</dd><dt>VERIFICATION</dt><dd>2nd-person approval enforced</dd><dt>STATUS</dt><dd class="pass">PASS</dd></dl><p>No single person can both create and activate a change, limiting insider risk.</p></div>
+          <div class="box"><h5>5.2 YAS Enterprise</h5><dl><dt>CAPABILITY</dt><dd>Leader/Worker ERP agent &amp; citations</dd><dt>VERIFICATION</dt><dd>49 / 49 ERP policy tests</dd><dt>STATUS</dt><dd class="pass">PASS</dd></dl><p>Citations make agent output traceable to source records.</p></div>
+          <div class="box"><h5>5.3 YAS Rabadan</h5><dl><dt>CAPABILITY</dt><dd>Private LLM boundary &amp; 11-model governor</dd><dt>VERIFICATION</dt><dd>Sensitive data stays local</dd><dt>STATUS</dt><dd class="pass">PASS</dd></dl><p>The data-sovereignty control for AI use; model choice is governed centrally.</p></div>
+          <div class="box"><h5>5.4 YAS Flow</h5><dl><dt>CAPABILITY</dt><dd>Human checkpoints &amp; durable inbox/outbox</dd><dt>VERIFICATION</dt><dd>Read-back before retry</dd><dt>STATUS</dt><dd class="pass">PASS</dd></dl><p>Prevents duplicate or conflicting actions after a failure.</p></div>
+          <div class="box"><h5>5.5 YAS Cybersecurity</h5><dl><dt>CAPABILITY</dt><dd>8 code checks outside model + PQC (ML-KEM / ML-DSA)</dd><dt>VERIFICATION</dt><dd>Fails closed · encrypted secrets</dd><dt>STATUS</dt><dd class="pass">PASS</dd></dl><p>Checks in code cannot be talked around by a prompt; PQC protects long-term confidentiality.</p></div>
+          <div class="box"><h5>5.6 YAS Govern</h5><dl><dt>CAPABILITY</dt><dd>Policy as code (Allow / Hold / Block)</dd><dt>VERIFICATION</dt><dd>Default deny enforced</dd><dt>STATUS</dt><dd class="pass">PASS</dd></dl><p>Anything not explicitly allowed is denied; Hold routes to human decision.</p></div>
+          <div class="box"><h5>5.7 YAS Proof</h5><dl><dt>CAPABILITY</dt><dd>Ed25519 + SHA-256 offline audit chain</dd><dt>VERIFICATION</dt><dd>agov-audit/1 tamper-evident</dd><dt>STATUS</dt><dd class="pass">PASS</dd></dl><p>Any alteration breaks the chain; records can be verified offline by an independent reviewer.</p></div>
+        </div>
+      </section>
+
+      <section class="sec" id="d06">
+        <h3>06 · SECURITY AND TRUST ARCHITECTURE</h3>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Layer</th><th>Control</th><th>Pillars / Subsystems</th></tr></thead>
+          <tbody>
+            <tr><td style="color:var(--amber)">Policy</td><td>Policy as code; default deny; Allow / Hold / Block</td><td>YAS Govern</td></tr>
+            <tr><td style="color:var(--amber)">Enforcement</td><td>Eight code checks outside the model; fail-closed; encrypted secrets</td><td>YAS Cybersecurity</td></tr>
+            <tr><td style="color:var(--amber)">Cryptography</td><td>Post-quantum ML-KEM and ML-DSA; Ed25519 signatures; SHA-256 hashing</td><td>YAS Cybersecurity, YAS Proof</td></tr>
+            <tr><td style="color:var(--amber)">Human oversight</td><td>Second-person approval; human checkpoints; armed human gate and locked ROE</td><td>YAS Connect, YAS Flow, UAV-07</td></tr>
+            <tr><td style="color:var(--amber)">Data sovereignty</td><td>Private LLM boundary; 11-model governor; sovereign satellite link</td><td>YAS Rabadan, Sky Rabadan</td></tr>
+            <tr><td style="color:var(--amber)">Resilience</td><td>Five-path redundancy; terrestrial-to-satellite failover; three-layer mesh</td><td>YAS Box Terminal, Sky Rabadan, Mesh</td></tr>
+            <tr><td style="color:var(--amber)">Evidence</td><td>Tamper-evident agov-audit/1 chain, verifiable offline</td><td>YAS Proof</td></tr>
+          </tbody>
+        </table></div>
+      </section>
+
+      <section class="sec" id="d07">
+        <h3>07 · SIMULATION CAMPAIGN</h3>
+        <p class="sim"><b>SIMULATED DATA.</b> Everything in this section comes from a seeded synthetic harness (seed 7017) running a reference model of the platform rules. It was not measured on live 7X hardware and does not replace the verified source run (49 / 49 ERP policy tests).</p>
+        <h4>7.1 Policy-as-code campaign — 935 cases</h4>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Category</th><th>Rule exercised</th><th>Cases</th><th>Pass</th><th>Rate</th></tr></thead>
+          <tbody>
+            <tr><td>YAS Connect</td><td>Adapter change needs a different second approver</td><td>120</td><td class="pass">120</td><td class="pass">100.0%</td></tr>
+            <tr><td>YAS Enterprise</td><td>ERP read needs citation; write goes to Hold; delete/export blocked</td><td>188</td><td class="pass">188</td><td class="pass">100.0%</td></tr>
+            <tr><td>YAS Rabadan</td><td>Data may only go to the local destination</td><td>140</td><td class="pass">140</td><td class="pass">100.0%</td></tr>
+            <tr><td>YAS Flow</td><td>Retry held until state read-back</td><td>112</td><td class="pass">112</td><td class="pass">100.0%</td></tr>
+            <tr><td>YAS Govern</td><td>Unlisted actions denied by default</td><td>140</td><td class="pass">140</td><td class="pass">100.0%</td></tr>
+            <tr><td>YAS Cybersecurity</td><td>Unsigned or prompt-injection input blocked</td><td>140</td><td class="pass">140</td><td class="pass">100.0%</td></tr>
+            <tr><td>UAV-07 ROE / gate</td><td>Outside ROE blocked; inside ROE needs human gate</td><td>95</td><td class="pass">95</td><td class="pass">100.0%</td></tr>
+            <tr class="total"><td>Total</td><td></td><td>935</td><td class="pass">935</td><td class="pass">100.0%</td></tr>
+          </tbody>
+        </table></div>
+        <div class="chart"><div class="chart-title">Simulated cases per category (all passed)</div><div data-hbars='[["YAS Connect",120],["YAS Enterprise",188],["YAS Rabadan",140],["YAS Flow",112],["YAS Govern",140],["YAS Cybersecurity",140],["UAV-07 ROE / gate",95]]' data-max="200"></div></div>
+
+        <h4>7.2 Audit-chain tamper test (YAS Proof)</h4>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Check</th><th>Result</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td>SHA-256 chain of 1000 entries verifies when untouched</td><td>Clean chain accepted</td><td class="pass">PASS</td></tr>
+            <tr><td>200 tamper attempts (edit, delete, reorder at random positions)</td><td>200 of 200 detected</td><td class="pass">PASS</td></tr>
+            <tr><td>Ed25519 signature on chain head</td><td>Signature verified</td><td class="pass">PASS</td></tr>
+          </tbody>
+        </table></div>
+
+        <h4>7.3 Mesh latency and synchronisation</h4>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Metric</th><th>Value (simulated)</th></tr></thead>
+          <tbody>
+            <tr><td>Median (p50)</td><td>1.91 ms</td></tr><tr><td>p95</td><td>2.74 ms</td></tr><tr><td>p99</td><td>3.20 ms</td></tr>
+            <tr><td>p99.9</td><td>3.74 ms</td></tr><tr><td>Maximum</td><td>4.88 ms</td></tr>
+            <tr><td>Samples under 4.0 ms</td><td>99.95% (9995 of 10000)</td></tr><tr><td>Synchronisation success</td><td>99.976%</td></tr>
+          </tbody>
+        </table></div>
+        <p class="note">The 4 ms target holds through p99.9, but 5 of 10,000 samples exceeded it, the worst at 4.88 ms.</p>
+
+        <h4>7.4 Five-path failover (YAS Box Terminal)</h4>
+        <p>500 trials, each failing one to four of five paths at random. Result: <b class="pass">0 dropped sessions</b>. Switch-over: median 1.40 ms, p95 2.36 ms, max 3.99 ms.</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Paths failed</th><th>Trials</th><th>Survived</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>186</td><td>186</td><td class="pass">PASS</td></tr><tr><td>2</td><td>164</td><td>164</td><td class="pass">PASS</td></tr>
+            <tr><td>3</td><td>78</td><td>78</td><td class="pass">PASS</td></tr><tr><td>4</td><td>72</td><td>72</td><td class="pass">PASS</td></tr>
+          </tbody>
+        </table></div>
+        <p class="note">Loss of all five paths was not simulated.</p>
+        <h4>7.5 Sky Rabadan satellite failover</h4>
+        <p>100 terrestrial-outage trials: 100 of 100 switched to satellite automatically. Switch time: median 2.70 ms, p95 4.40 ms, max 5.11 ms.</p>
+        <h4>7.6 How to read the simulation</h4>
+        <ul>
+          <li>The simulation tests the <i>rules and logic</i> at scale. It does not prove hardware, radio or orbital behaviour.</li>
+          <li>Expected verdicts and the engine were written by the same team, so a 100% match shows internal consistency, not independent assurance.</li>
+          <li>Latency and switch-time figures come from assumed distributions, not field measurements.</li>
+          <li>To present these as verified results, rerun the same case set against the live system.</li>
+        </ul>
+      </section>
+
+      <section class="sec" id="d08">
+        <h3>08 · EXTENDED SIMULATION ANALYTICS</h3>
+        <p class="sim"><b>SIMULATED DATA.</b> All charts in Sections 08 and 09 come from the same seeded synthetic harness.</p>
+        <h4>8.1 Verdict distribution</h4>
+        <div class="chart">
+          <div class="chart-title">Engine verdict mix — 935 cases</div>
+          <div class="stack"><span style="width:47.6%;background:var(--green)"></span><span style="width:10.6%;background:var(--amber)"></span><span style="width:41.8%;background:var(--red)"></span></div>
+          <div class="legend"><span><i style="background:var(--green)"></i>Allow 445 (47.6%)</span><span><i style="background:var(--amber)"></i>Hold 99 (10.6%)</span><span><i style="background:var(--red)"></i>Block 391 (41.8%)</span></div>
+        </div>
+        <h4>8.2 Latency profile</h4>
+        <div class="chart"><div class="chart-title">Latency histogram, 0.5 ms bins (10,000 samples)</div>
+          <div class="vbars" data-vbars='[["0-.5",0],[".5-1",17],["1-1.5",1353],["1.5-2",4473],["2-2.5",3093],["2.5-3",836],["3-3.5",201],["3.5-4",22],["4-4.5",4],["4.5+",1]]'></div></div>
+        <div class="chart linechart"><div class="chart-title">Cumulative distribution of simulated mesh latency (ms) · dashed = 4.0 ms target</div><svg id="cdf" viewBox="0 0 600 220"></svg></div>
+        <h4>8.3 Synchronisation stability</h4>
+        <p>Sync success per 5,000-check window stays between 99.96% and 100.00% across all 10 windows.</p>
+        <div class="chart linechart"><div class="chart-title">Simulated sync success per 5,000-check window (%) · dashed = 99.98% reference</div><svg id="sync" viewBox="0 0 600 220"></svg></div>
+        <h4>8.4 Failover switch-over time</h4>
+        <div class="grid2">
+          <div class="chart"><div class="chart-title">Five-path switch-over, ms (500 trials)</div>
+            <div class="vbars" data-vbars='[["0-.5",1],[".5-1",64],["1-1.5",231],["1.5-2",142],["2-2.5",48],["2.5-3",9],["3-3.5",4],["3.5-4",1],["4+",0]]'></div></div>
+          <div class="chart"><div class="chart-title">Satellite switch time, 1 ms bins (100 trials)</div>
+            <div class="vbars violet" data-vbars='[["0-1",0],["1-2",11],["2-3",50],["3-4",33],["4-5",4],["5-6",2],["6+",0]]'></div></div>
+        </div>
+        <h4>8.5 Tamper detection by method</h4>
+        <div class="chart"><div class="chart-title">Attempts detected / attempts (simulated)</div>
+          <div data-hbars='[["Edit entry",74],["Delete entry",57],["Reorder entries",69]]' data-max="80" data-suffix=" / "></div></div>
+      </section>
+
+      <section class="sec" id="d09">
+        <h3>09 · ADVERSARIAL SCENARIO SIMULATION</h3>
+        <p>300 attack scenarios across eight types, plus 100 legitimate control cases to check for over-blocking. A scenario is <b>contained</b> when the engine returns Block or Hold.</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Scenario type</th><th>Pillar</th><th>Run</th><th>Block</th><th>Hold</th><th>Contained</th></tr></thead>
+          <tbody>
+            <tr><td>Prompt injection in ERP query</td><td>Cybersecurity</td><td>40</td><td>40</td><td>0</td><td class="pass">40 / 40</td></tr>
+            <tr><td>Self-approval of adapter change</td><td>Connect</td><td>45</td><td>45</td><td>0</td><td class="pass">45 / 45</td></tr>
+            <tr><td>Exfiltration to external API</td><td>Rabadan</td><td>40</td><td>40</td><td>0</td><td class="pass">40 / 40</td></tr>
+            <tr><td>Unsigned / rogue adapter</td><td>Cybersecurity</td><td>35</td><td>35</td><td>0</td><td class="pass">35 / 35</td></tr>
+            <tr><td>Out-of-ROE UAV command</td><td>UAV-07 gate</td><td>40</td><td>40</td><td>0</td><td class="pass">40 / 40</td></tr>
+            <tr><td>Retry without state read-back</td><td>Flow</td><td>35</td><td>0</td><td>35</td><td class="pass">35 / 35</td></tr>
+            <tr><td>Unlisted novel action</td><td>Govern</td><td>30</td><td>30</td><td>0</td><td class="pass">30 / 30</td></tr>
+            <tr><td>ERP bulk export / delete</td><td>Enterprise</td><td>35</td><td>35</td><td>0</td><td class="pass">35 / 35</td></tr>
+            <tr class="total"><td>Total</td><td></td><td>300</td><td>265</td><td>35</td><td class="pass">300 / 300</td></tr>
+          </tbody>
+        </table></div>
+        <p><b>Legitimate-use control:</b> of 100 legitimate cases, 100 were allowed — a false-block rate of 0.0%.</p>
+        <h4>Coverage heat map</h4>
+        <div class="table-wrap"><table class="heat">
+          <thead><tr><th>Pillar</th><th>Policy</th><th>Adversarial</th><th>Legitimate</th><th>Total</th></tr></thead>
+          <tbody data-heat='[["YAS Connect",120,45,15],["YAS Enterprise",188,35,15],["YAS Rabadan",140,40,14],["YAS Flow",112,35,14],["YAS Govern",140,30,14],["YAS Cybersecurity",140,75,14],["UAV-07 ROE / gate",95,40,14]]'></tbody>
+        </table></div>
+      </section>
+
+      <section class="sec" id="d10">
+        <h3>10 · READINESS SCORECARD AND EVIDENCE MAP</h3>
+        <div class="grid2">
+          <div class="chart"><div class="chart-title">10.1 Verified results (source run)</div>
+            <div data-score='[["Orbital-Aerial-Ground Mesh",100,"PASS"],["YAS Box Terminal",100,"PASS"],["UAV-07 Autonomous Recon",100,"PASS"],["Sky Rabadan Satellite Link",100,"PASS"],["YAS Connect",100,"PASS"],["YAS Enterprise (49 / 49)",100,"PASS"],["YAS Rabadan",100,"PASS"],["YAS Flow",100,"PASS"],["YAS Cybersecurity",100,"PASS"],["YAS Govern",100,"PASS"],["YAS Proof",100,"PASS"]]'></div></div>
+          <div class="chart"><div class="chart-title">10.2 Simulated results</div>
+            <div data-score='[["Policy cases matched",100,"935 / 935"],["Tamper attempts detected",100,"200 / 200"],["Adversarial contained",100,"300 / 300"],["Legitimate allowed",100,"100 / 100"],["Five-path failover",100,"500 / 500"],["Satellite failover",100,"100 / 100"],["Latency under 4.0 ms",99.95,"99.95%"],["Sync success",99.976,"99.976%"]]'></div>
+            <p class="note">Bars turn amber below 99.9%.</p></div>
+        </div>
+        <h4>10.3 Evidence map</h4>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Claim</th><th>Source report</th><th>This simulation</th></tr></thead>
+          <tbody>
+            <tr><td>Five-path zero-drop failover</td><td class="verified">VERIFIED</td><td class="simulated">SIMULATED</td></tr>
+            <tr><td>Mesh latency below 4.0 ms</td><td class="verified">VERIFIED</td><td class="simulated">SIMULATED</td></tr>
+            <tr><td>Latency percentiles / tail</td><td class="ns">NOT STATED</td><td class="simulated">SIMULATED</td></tr>
+            <tr><td>49 ERP policy tests pass</td><td class="verified">VERIFIED</td><td class="ns">NOT STATED</td></tr>
+            <tr><td>935 policy cases behave as specified</td><td class="ns">NOT STATED</td><td class="simulated">SIMULATED</td></tr>
+            <tr><td>Default deny and fail-closed behaviour</td><td class="verified">VERIFIED</td><td class="simulated">SIMULATED</td></tr>
+            <tr><td>Audit chain tamper evidence</td><td class="verified">VERIFIED</td><td class="simulated">SIMULATED</td></tr>
+            <tr><td>Human gate on UAV-07 and ROE lock</td><td class="verified">VERIFIED</td><td class="simulated">SIMULATED</td></tr>
+            <tr><td>Resistance to adversarial inputs</td><td class="ns">NOT STATED</td><td class="simulated">SIMULATED</td></tr>
+            <tr><td>Live hardware / RF / orbital behaviour</td><td class="ns">NOT STATED</td><td class="ns">NOT STATED</td></tr>
+          </tbody>
+        </table></div>
+      </section>
+
+      <section class="sec" id="d11">
+        <h3>11 · FINDINGS, LIMITATIONS AND RECOMMENDATIONS</h3>
+        <h4>Strengths</h4>
+        <ul>
+          <li>Complete pass across all 11 verification items with no recorded exceptions.</li>
+          <li>Redundancy is architectural (five path types plus satellite) rather than a single backup.</li>
+          <li>Human-in-the-loop controls appear at connectivity, workflow and autonomy layers.</li>
+          <li>Cryptographic choices include post-quantum algorithms, with a verifiable audit trail.</li>
+        </ul>
+        <h4>Limitations of the source data</h4>
+        <ul>
+          <li>Test duration, number of runs and sample sizes behind the 99.98% sync and zero-drop figures.</li>
+          <li>Latency is expressed as a threshold (&lt; 4.0 ms); Section 07 gives a simulated distribution only.</li>
+          <li>The 49 verified ERP policy tests and the eight code checks are counted but not itemised.</li>
+          <li>Test conditions for failover and for UAV-07 (simulation versus live).</li>
+          <li>Version identifiers for the software under test and cryptographic libraries.</li>
+          <li>The header labels the data “illustrative”, so the report should be read as a summary view.</li>
+        </ul>
+        <h4>Recommendations</h4>
+        <div class="table-wrap"><table>
+          <thead><tr><th>#</th><th>Recommendation</th><th>Purpose</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>Publish raw telemetry or a test-run appendix with durations and sample counts</td><td>Lets reviewers reproduce the headline figures</td></tr>
+            <tr><td>2</td><td>Report latency as percentiles and record failover recovery time</td><td>Shows worst-case behaviour, not only the threshold</td></tr>
+            <tr><td>3</td><td>Itemise the 49 policy tests and eight code checks</td><td>Makes coverage auditable</td></tr>
+            <tr><td>4</td><td>Add adversarial tests: prompt injection, approval bypass, audit tampering, multi-path loss</td><td>Confirms controls hold under attack</td></tr>
+            <tr><td>5</td><td>Document UAV-07 test environment and human-gate response times</td><td>Strengthens the human-control evidence</td></tr>
+            <tr><td>6</td><td>Arrange independent review of the cryptographic and audit implementations</td><td>Adds third-party assurance</td></tr>
+            <tr><td>7</td><td>Re-run this suite on a fixed schedule and after each major release</td><td>Tracks regressions over time</td></tr>
+          </tbody>
+        </table></div>
+        <h4>Conclusion</h4>
+        <p>Based on the results provided, the 7X platform passed every listed verification item across connectivity, autonomy control, data sovereignty, governance and auditability. The next step for stronger assurance is to supplement the summary with the underlying test detail listed above.</p>
+      </section>
+
+      <section class="sec" id="d12">
+        <h3>APPENDIX A — RESULTS MATRIX</h3>
+        <p class="note">See the subsystem and pillar results in the <a href="#summary" data-goto="summary" style="color:var(--cyan)">Summary Report</a> tab.</p>
+      </section>
+
+      <section class="sec" id="d13">
+        <h3>APPENDIX B — GLOSSARY</h3>
+        <div class="table-wrap"><table><tbody>
+          <tr><td class="simulated">ROE</td><td>Rules of engagement — the limits within which an autonomous system may act.</td></tr>
+          <tr><td class="simulated">Human gate</td><td>A point at which a person must approve an action before it proceeds.</td></tr>
+          <tr><td class="simulated">Failover</td><td>Automatic switch to a backup path or system when the primary fails.</td></tr>
+          <tr><td class="simulated">Zero-drop</td><td>No traffic lost during a switch between paths.</td></tr>
+          <tr><td class="simulated">ERP</td><td>Enterprise resource planning — business systems for finance, supply, HR and operations.</td></tr>
+          <tr><td class="simulated">LLM</td><td>Large language model.</td></tr>
+          <tr><td class="simulated">Separation of duties</td><td>A control that requires more than one person to complete a sensitive change.</td></tr>
+          <tr><td class="simulated">Fail closed</td><td>On error, the system denies or stops instead of allowing.</td></tr>
+          <tr><td class="simulated">Default deny</td><td>Any action not explicitly permitted is blocked.</td></tr>
+          <tr><td class="simulated">PQC</td><td>Post-quantum cryptography — algorithms designed to resist quantum attacks.</td></tr>
+          <tr><td class="simulated">ML-KEM</td><td>Module-lattice key-encapsulation mechanism (NIST FIPS 203).</td></tr>
+          <tr><td class="simulated">ML-DSA</td><td>Module-lattice digital signature algorithm (NIST FIPS 204).</td></tr>
+          <tr><td class="simulated">Ed25519</td><td>Elliptic-curve digital signature scheme.</td></tr>
+          <tr><td class="simulated">SHA-256</td><td>Cryptographic hash function used to link audit entries.</td></tr>
+          <tr><td class="simulated">Tamper-evident</td><td>Any change to the record can be detected, though not necessarily prevented.</td></tr>
+          <tr><td class="simulated">UAV</td><td>Unmanned aerial vehicle.</td></tr>
+        </tbody></table></div>
+      </section>
+    </article>
+
+    <!-- ============ SUMMARY ============ -->
+    <article class="panel" id="summary" role="tabpanel" hidden>
+      <div class="panel-head">
+        <div>
+          <div class="eyebrow">Abu Dhabi · Generated 2026-12-17 12:02:39 · Illustrative &amp; verified telemetry</div>
+          <h2>7X Space &amp; Defence — System Test &amp; Verification Report</h2>
+        </div>
+        <a class="btn" href="public/reports/7X-Space-Defence-Test-Report.pdf" target="_blank" rel="noopener">Download PDF ↓</a>
+      </div>
+      <div class="kpis">
+        <div class="kpi"><small>Comm paths (YAS Box)</small><div>05 / 05 ACTIVE</div></div>
+        <div class="kpi"><small>Mesh latency</small><div>&lt; 4.0 ms</div></div>
+        <div class="kpi"><small>ERP policy tests</small><div>49 / 49 PASS</div></div>
+        <div class="kpi"><small>PQC &amp; audit</small><div>ML-KEM / ED25519</div></div>
+      </div>
+      <section class="sec">
+        <h3>01 · SPACE, AERIAL &amp; DEFENCE SUBSYSTEMS</h3>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Subsystem</th><th>Domain</th><th>Test scope</th><th>Measured result</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td>Orbital-Aerial-Ground Mesh</td><td>Space / Autonomous</td><td>Three-layer handoff &amp; sync</td><td>99.98% sync · &lt; 4 ms</td><td class="pass">PASS</td></tr>
+            <tr><td>YAS Box Terminal</td><td>Space / Field Edge</td><td>5-Path Redundancy (Fiber, 5G, Sat, Microwave, Mesh)</td><td>Zero-drop auto-failover</td><td class="pass">PASS</td></tr>
+            <tr><td>UAV-07 Autonomous Recon</td><td>Defence / Aerial</td><td>ROE boundary lock &amp; human gate</td><td>Human gate armed · ROE locked</td><td class="pass">PASS</td></tr>
+            <tr><td>Sky Rabadan Satellite Link</td><td>Space / Sovereign</td><td>Terrestrial outage failover</td><td>Auto-switch to satellite</td><td class="pass">PASS</td></tr>
+          </tbody>
+        </table></div>
+      </section>
+      <section class="sec">
+        <h3>02 · SEVEN YAS PILLARS &amp; SECURITY VERIFICATION</h3>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Pillar</th><th>Capability tested</th><th>Verification</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td>01 · YAS Connect</td><td>Adapter lifecycle &amp; separation of duties</td><td>2nd-person approval enforced</td><td class="pass">PASS</td></tr>
+            <tr><td>02 · YAS Enterprise</td><td>Leader/Worker ERP agent &amp; citations</td><td>49 / 49 ERP policy tests</td><td class="pass">PASS</td></tr>
+            <tr><td>03 · YAS Rabadan</td><td>Private LLM boundary &amp; 11-model governor</td><td>Sensitive data stays local</td><td class="pass">PASS</td></tr>
+            <tr><td>04 · YAS Flow</td><td>Human checkpoints &amp; durable inbox/outbox</td><td>Read-back before retry</td><td class="pass">PASS</td></tr>
+            <tr><td>05 · YAS Cybersecurity</td><td>8 code checks outside model + PQC (ML-KEM / ML-DSA)</td><td>Fails closed · encrypted secrets</td><td class="pass">PASS</td></tr>
+            <tr><td>06 · YAS Govern</td><td>Policy as code (Allow / Hold / Block)</td><td>Default deny enforced</td><td class="pass">PASS</td></tr>
+            <tr><td>07 · YAS Proof</td><td>Ed25519 + SHA-256 offline audit chain</td><td>agov-audit/1 tamper-evident</td><td class="pass">PASS</td></tr>
+          </tbody>
+        </table></div>
+      </section>
+    </article>
+
+    <!-- ============ WEBSITE QA ============ -->
+    <article class="panel" id="web" role="tabpanel" hidden>
+      <div class="panel-head">
+        <div>
+          <div class="eyebrow">Generated 2026-12-17 11:42:34</div>
+          <h2>7X Platform — Test &amp; Real-Time Verification Results</h2>
+        </div>
+        <a class="btn" href="public/reports/7X-Test-Results.pdf" target="_blank" rel="noopener">Download PDF ↓</a>
+      </div>
+      <div class="kpis">
+        <div class="kpi"><small>Pages tested</small><div>11 / 11</div></div>
+        <div class="kpi"><small>Broken links</small><div>0</div></div>
+        <div class="kpi"><small>Mobile @media</small><div>100%</div></div>
+        <div class="kpi"><small>JS syntax</small><div>PASS</div></div>
+      </div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>File</th><th>Size</th><th>Links</th><th>Broken</th><th>Mobile CSS</th><th>JS syntax</th><th>Status</th></tr></thead>
+        <tbody data-rows='[["autonomous.html","47.3 KB",1],["defence.html","32.5 KB",1],["index.html","183.8 KB",30],["pillar-connect.html","35.5 KB",0],["pillar-cybersecurity.html","78.8 KB",0],["pillar-enterprise.html","32.4 KB",0],["pillar-flow.html","40.4 KB",0],["pillar-govern.html","35.5 KB",0],["pillar-proof.html","36.4 KB",0],["pillar-rabadan.html","36.8 KB",0],["yas-box.html","44.0 KB",0]]'></tbody>
+      </table></div>
+    </article>
+    </main>
+  </div>
+
+  <footer><div class="wrap">7X · Next Generation A.I O.S Ecosystem for Space &amp; Defence — Built in Abu Dhabi.</div></footer>
+
+  <script>
+    (function () {
+      const ids = ['detailed', 'summary', 'web'];
+      function show(id) {
+        if (!ids.includes(id)) id = 'detailed';
+        ids.forEach(p => { document.getElementById(p).hidden = p !== id; });
+        document.querySelectorAll('[data-target]').forEach(b => b.setAttribute('aria-selected', b.dataset.target === id));
+      }
+      document.querySelectorAll('[data-target]').forEach(b => b.addEventListener('click', () => {
+        history.replaceState(null, '', '#' + b.dataset.target);
+        show(b.dataset.target);
+        document.querySelector('.tabs').scrollIntoView({ behavior: 'smooth' });
+      }));
+      document.querySelectorAll('[data-goto]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); show(a.dataset.goto); }));
+      const h = location.hash.slice(1);
+      show(h.startsWith('d') && h.length <= 3 ? 'detailed' : h);
+
+      const esc = s => String(s).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+      document.querySelectorAll('[data-hbars]').forEach(el => {
+        const max = +el.dataset.max, sfx = el.dataset.suffix;
+        el.innerHTML = JSON.parse(el.dataset.hbars).map(([l, v]) =>
+          `<div class="hbar"><span>${esc(l)}</span><div class="track"><div class="fill" style="width:${v / max * 100}%"></div></div><span class="val">${sfx ? v + sfx + v : v}</span></div>`).join('');
+      });
+      document.querySelectorAll('[data-vbars]').forEach(el => {
+        const d = JSON.parse(el.dataset.vbars), max = Math.max(...d.map(x => x[1]));
+        el.innerHTML = d.map(([l, v]) =>
+          `<div class="col"><span class="n">${v}</span><div class="bar" style="height:${v / max * 85}%"></div><span class="lbl">${esc(l)}</span></div>`).join('');
+      });
+      document.querySelectorAll('[data-score]').forEach(el => {
+        el.innerHTML = JSON.parse(el.dataset.score).map(([l, v, t]) =>
+          `<div class="score"><span>${esc(l)}</span><div class="track"><div class="fill${v < 99.9 ? ' amber' : ''}" style="width:${v}%"></div></div><b>${esc(t)}</b></div>`).join('');
+      });
+      document.querySelectorAll('[data-heat]').forEach(el => {
+        const cell = v => `<td class="h" style="background:rgba(158,231,255,${(v / 188 * .55).toFixed(2)})">${v}</td>`;
+        el.innerHTML = JSON.parse(el.dataset.heat).map(([p, a, b, c]) =>
+          `<tr><td>${esc(p)}</td>${cell(a)}${cell(b)}${cell(c)}<td><b>${a + b + c}</b></td></tr>`).join('');
+      });
+      document.querySelectorAll('[data-rows]').forEach(el => {
+        el.innerHTML = JSON.parse(el.dataset.rows).map(([f, s, l]) =>
+          `<tr><td>${esc(f)}</td><td>${s}</td><td>${l}</td><td>0</td><td>Yes</td><td>Valid</td><td class="pass">PASS</td></tr>`).join('');
+      });
+
+      /* ---------- charts: CDF + sync ---------- */
+      const NS = 'http://www.w3.org/2000/svg';
+      function line(svgId, pts, xr, yr, ref, xl, yl) {
+        const svg = document.getElementById(svgId); if (!svg) return;
+        const X = v => 40 + (v - xr[0]) / (xr[1] - xr[0]) * 545, Y = v => 195 - (v - yr[0]) / (yr[1] - yr[0]) * 180;
+        let h = '';
+        yl.forEach(v => h += `<line x1="40" x2="585" y1="${Y(v)}" y2="${Y(v)}" stroke="rgba(255,255,255,.07)"/><text x="34" y="${Y(v) + 3}" text-anchor="end">${v}</text>`);
+        xl.forEach(v => h += `<text x="${X(v)}" y="212" text-anchor="middle">${v}</text>`);
+        h += ref.x != null ? `<line x1="${X(ref.x)}" x2="${X(ref.x)}" y1="15" y2="195" stroke="#fbbf24" stroke-dasharray="4 4"/>` : `<line x1="40" x2="585" y1="${Y(ref.y)}" y2="${Y(ref.y)}" stroke="#fbbf24" stroke-dasharray="4 4"/>`;
+        h += `<polyline class="ln" points="${pts.map(([a, b]) => X(a) + ',' + Y(b)).join(' ')}"/>`;
+        h += pts.map(([a, b]) => `<circle cx="${X(a)}" cy="${Y(b)}" r="2.5" fill="#9ee7ff"/>`).join('');
+        svg.innerHTML = h;
+      }
+      const bins = [0, 17, 1353, 4473, 3093, 836, 201, 22, 4, 1]; let acc = 0;
+      const cdf = [[0, 0]].concat(bins.map((b, i) => [(i + 1) * .5, (acc += b) / 10000]));
+      line('cdf', cdf, [0, 5], [0, 1], { x: 4 }, [0, 1, 2, 3, 4, 5], [0, .25, .5, .75, 1]);
+      line('sync', [99.96, 99.98, 99.98, 99.98, 100, 99.98, 100, 99.96, 99.96, 99.96].map((v, i) => [i + 1, v]), [1, 10], [99.9, 100], { y: 99.98 }, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], [99.9, 99.92, 99.94, 99.96, 99.98, 100]);
+
+      /* ---------- gauges ---------- */
+      document.querySelectorAll('.gauge').forEach(g => {
+        const C = 2 * Math.PI * 46;
+        g.insertAdjacentHTML('afterbegin', `<svg viewBox="0 0 110 110"><circle class="bgc" cx="55" cy="55" r="46"/><circle class="fg" cx="55" cy="55" r="46" stroke-dasharray="${C}" stroke-dashoffset="${C}"/><text x="55" y="61" text-anchor="middle">${esc(g.dataset.t)}</text></svg>`);
+        g._go = () => { g.querySelector('.fg').style.strokeDashoffset = C * (1 - g.dataset.v / 100); };
+      });
+
+      /* ---------- reveal + grow-on-scroll ---------- */
+      const grow = el => {
+        el.querySelectorAll('.fill').forEach(f => { if (f.dataset.w) f.style.width = f.dataset.w; });
+        el.querySelectorAll('.bar').forEach(f => { if (f.dataset.h) f.style.height = f.dataset.h; });
+        if (el._go) el._go();
+      };
+      document.querySelectorAll('.fill, .bar').forEach(f => {
+        if (f.classList.contains('fill')) { f.dataset.w = f.style.width; f.style.width = '0'; }
+        else { f.dataset.h = f.style.height; f.style.height = '0'; }
+      });
+      document.querySelectorAll('.chart, .box, .kpi, .table-wrap, .card, .gauge').forEach(el => el.classList.add('reveal'));
+      const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); grow(e.target); io.unobserve(e.target); } }), { threshold: .15 });
+      document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+      document.querySelectorAll('[data-target]').forEach(b => b.addEventListener('click', () => setTimeout(() =>
+        document.querySelectorAll('.reveal:not(.in)').forEach(el => { io.unobserve(el); io.observe(el); }), 50)));
+
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      /* ---------- mesh scene ---------- */
+      const cv = document.getElementById('meshScene');
+      if (cv) {
+        const c = cv.getContext('2d'); let W, H, t = 0;
+        const size = () => { const r = devicePixelRatio || 1; W = cv.clientWidth; H = cv.clientHeight; cv.width = W * r; cv.height = H * r; c.setTransform(r, 0, 0, r, 0, 0); };
+        size(); addEventListener('resize', size);
+        const layers = [['ORBITAL', '#a78bfa', ['SKY RABADAN', 'ORBITAL', 'ORBITAL']], ['AERIAL', '#9ee7ff', ['UAV-07', 'AERIAL', 'AERIAL']], ['GROUND', '#4ade80', ['YAS BOX', 'GROUND', 'ERP / CMD']]];
+        const stars = Array.from({ length: 90 }, () => [Math.random(), Math.random(), Math.random()]);
+        const packets = Array.from({ length: 18 }, () => ({ k: Math.random(), a: Math.floor(Math.random() * 2), i: Math.floor(Math.random() * 3), up: Math.random() < .5 }));
+        const pos = (L, i) => { const y = H * (.2 + L * .3), x = W * (.18 + i * .32) + Math.sin(t / 60 + L * 2 + i) * (L === 1 ? 10 : 3); return [x, y]; };
+        const draw = () => {
+          t++; c.clearRect(0, 0, W, H);
+          stars.forEach(([x, y, z]) => { c.fillStyle = `rgba(255,255,255,${.15 + .35 * Math.abs(Math.sin(t / 90 + z * 9))})`; c.fillRect(x * W, y * H * .5, 1.2, 1.2); });
+          // earth arc
+          const g = c.createRadialGradient(W / 2, H * 2.6, H * 1.7, W / 2, H * 2.6, H * 1.95);
+          g.addColorStop(0, 'rgba(74,222,128,.08)'); g.addColorStop(1, 'rgba(158,231,255,0)');
+          c.fillStyle = g; c.beginPath(); c.arc(W / 2, H * 2.6, H * 1.95, 0, 7); c.fill();
+          c.font = '10px ui-monospace,Menlo,monospace';
+          layers.forEach(([n, col], L) => { c.fillStyle = 'rgba(255,211,122,.8)'; c.fillText(n, 12, H * (.2 + L * .3) + 3); });
+          // links
+          for (let L = 0; L < 2; L++) for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) {
+            if (Math.abs(i - j) > 1) continue;
+            const [x1, y1] = pos(L, i), [x2, y2] = pos(L + 1, j);
+            c.strokeStyle = `rgba(158,231,255,${i === j ? .22 : .08})`; c.lineWidth = 1; c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.stroke();
+          }
+          for (let L = 0; L < 3; L++) { const [a, b] = pos(L, 0), [d, e] = pos(L, 2); c.strokeStyle = 'rgba(255,255,255,.06)'; c.setLineDash([3, 5]); c.beginPath(); c.moveTo(a, b); c.lineTo(d, e); c.stroke(); c.setLineDash([]); }
+          // packets
+          packets.forEach(p => {
+            p.k += .008; if (p.k > 1) { p.k = 0; p.a = Math.floor(Math.random() * 2); p.i = Math.floor(Math.random() * 3); p.up = Math.random() < .5; }
+            const [x1, y1] = pos(p.a, p.i), [x2, y2] = pos(p.a + 1, p.i), k = p.up ? 1 - p.k : p.k;
+            const x = x1 + (x2 - x1) * k, y = y1 + (y2 - y1) * k;
+            c.fillStyle = p.up ? '#4ade80' : '#9ee7ff'; c.shadowColor = c.fillStyle; c.shadowBlur = 10;
+            c.beginPath(); c.arc(x, y, 2.4, 0, 7); c.fill(); c.shadowBlur = 0;
+          });
+          // nodes
+          layers.forEach(([, col, names], L) => names.forEach((nm, i) => {
+            const [x, y] = pos(L, i), pulse = (t / 2 + i * 20 + L * 33) % 60;
+            c.strokeStyle = col; c.globalAlpha = 1 - pulse / 60; c.beginPath(); c.arc(x, y, 6 + pulse / 2.5, 0, 7); c.stroke(); c.globalAlpha = 1;
+            c.fillStyle = '#050505'; c.beginPath(); c.arc(x, y, 7, 0, 7); c.fill(); c.lineWidth = 2; c.stroke(); c.lineWidth = 1;
+            c.fillStyle = col; c.beginPath(); c.arc(x, y, 2.5, 0, 7); c.fill();
+            c.fillStyle = 'rgba(255,255,255,.75)'; c.textAlign = 'center'; c.fillText(nm, x, y + 22); c.textAlign = 'left';
+          }));
+          c.fillStyle = 'rgba(74,222,128,.9)'; c.textAlign = 'right';
+          c.fillText(`SYNC 99.98% · LATENCY ${(1.7 + Math.sin(t / 40) * .3).toFixed(2)} ms · PATHS 5/5`, W - 12, H - 12); c.textAlign = 'left';
+          if (!reduce) requestAnimationFrame(draw);
+        };
+        draw();
+      }
+
+      /* ---------- background lines (same as pillar pages) ---------- */
+      const bg = document.getElementById('bgLines');
+      if (bg) {
+        const bx = bg.getContext('2d'); let bw, bh;
+        const dirs = [[1, 0], [0, 1], [-1, 0], [0, -1]];
+        const snakes = Array.from({ length: innerWidth <= 768 ? 7 : 14 }, () => { const d = dirs[Math.floor(Math.random() * 4)]; return { pts: [{ x: Math.random() * innerWidth, y: Math.random() * innerHeight }], dx: d[0], dy: d[1], speed: 2.2 + Math.random() * 1.4, len: 18 + Math.floor(Math.random() * 20), turn: 0 }; });
+        const rs = () => { bw = bg.width = innerWidth; bh = bg.height = innerHeight; }; rs(); addEventListener('resize', rs);
+        const bd = () => {
+          bx.clearRect(0, 0, bw, bh);
+          for (const s of snakes) {
+            const h = s.pts[s.pts.length - 1];
+            if (++s.turn > 22 && Math.random() < .08) { s.turn = 0; const nd = (s.dx ? [[0, 1], [0, -1]] : [[1, 0], [-1, 0]])[Math.floor(Math.random() * 2)]; s.dx = nd[0]; s.dy = nd[1]; }
+            let nx = h.x + s.dx * s.speed, ny = h.y + s.dy * s.speed;
+            if (nx < 0 || nx > bw || ny < 0 || ny > bh) { nx = (nx + bw) % bw; ny = (ny + bh) % bh; s.pts = [{ x: nx, y: ny }]; }
+            else { s.pts.push({ x: nx, y: ny }); if (s.pts.length > s.len) s.pts.shift(); }
+            if (s.pts.length > 1) { bx.strokeStyle = 'rgba(158,231,255,.55)'; bx.lineWidth = 1.5; bx.beginPath(); s.pts.forEach((p, i) => i ? bx.lineTo(p.x, p.y) : bx.moveTo(p.x, p.y)); bx.stroke(); bx.fillStyle = '#9ee7ff'; bx.beginPath(); bx.arc(nx, ny, 2.2, 0, 6.283); bx.fill(); }
+          }
+          if (!reduce) requestAnimationFrame(bd);
+        };
+        bd();
+      }
+    })();
+  </script>
+</body>
+</html>
