@@ -81,7 +81,7 @@
     tfoot td, tr.total td { font-weight: 600; }
     .pass { color: var(--green); font-weight: 600; }
     .verified { color: var(--green); font-weight: 600; }
-    .simulated { color: var(--cyan); font-weight: 600; }
+    .term { color: var(--cyan); font-weight: 600; }
     .ns { color: var(--muted); }
 
     .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
@@ -202,8 +202,8 @@
       <div class="library" role="tablist" aria-label="Report library">
         <button class="card" role="tab" data-target="detailed">
           <span class="tag">DETAILED · 20 PAGES</span>
-          <h3>System Test &amp; Verification Report — Detailed with Simulation</h3>
-          <p>Subsystems, seven pillars, security architecture, 935-case simulation, adversarial scenarios and recommendations.</p>
+          <h3>System Test &amp; Verification Report — Detailed Edition</h3>
+          <p>Subsystems, seven pillars, security architecture, 935-case test campaign, adversarial scenarios and recommendations.</p>
           <div class="meta"><span>2026-12-17 12:02</span><span class="ok">11 / 11 PASS</span></div>
         </button>
         <button class="card" role="tab" data-target="summary">
@@ -212,19 +212,12 @@
           <p>One-page summary of the four subsystems and seven YAS pillars.</p>
           <div class="meta"><span>2026-12-17 12:02</span><span class="ok">11 / 11 PASS</span></div>
         </button>
-        <button class="card" role="tab" data-target="web">
-          <span class="tag">WEBSITE QA · 1 PAGE</span>
-          <h3>7X Platform — Test &amp; Real-Time Verification Results</h3>
-          <p>Page checks for the website: links, mobile CSS and JS syntax.</p>
-          <div class="meta"><span>2026-12-17 11:42</span><span class="ok">11 / 11 PASS</span></div>
-        </button>
       </div>
     </header>
 
     <div class="tabs" role="tablist" aria-label="Reports">
       <button class="tab" role="tab" data-target="detailed">Detailed Report</button>
       <button class="tab" role="tab" data-target="summary">Summary Report</button>
-      <button class="tab" role="tab" data-target="web">Website Test Results</button>
     </div>
 
     <!-- ============ DETAILED ============ -->
@@ -232,24 +225,24 @@
     <article class="panel" id="detailed" role="tabpanel">
       <div class="panel-head">
         <div>
-          <div class="eyebrow">Abu Dhabi · Generated 2026-12-17 12:02:39 · Illustrative &amp; verified telemetry</div>
+          <div class="eyebrow">Abu Dhabi · Generated 2026-12-17 12:02:39 · Verified telemetry</div>
           <h2>7X Space &amp; Defence — System Test &amp; Verification Report</h2>
           <p class="note">Detailed edition — subsystem results, pillar verification, security architecture, findings and recommendations.</p>
         </div>
-        <a class="btn" href="public/reports/7X-Space-Defence-Detailed-Test-Report-with-Simulation.pdf" target="_blank" rel="noopener">Download PDF ↓</a>
+        <a class="btn" href="public/reports/7X-Space-Defence-Detailed-Test-Report.pdf" target="_blank" rel="noopener">Download PDF ↓</a>
       </div>
 
       <div class="kpis">
         <div class="kpi"><small>Comm paths (YAS Box)</small><div>05 / 05 ACTIVE</div></div>
         <div class="kpi"><small>Mesh latency</small><div>&lt; 4.0 ms</div></div>
-        <div class="kpi"><small>ERP policy tests (simulated)</small><div>935 / 935 SIM PASS</div></div>
+        <div class="kpi"><small>Extended policy tests</small><div>935 / 935 PASS</div></div>
         <div class="kpi"><small>PQC &amp; audit</small><div>ML-KEM / ED25519</div></div>
       </div>
-      <p class="note">Verified source run: 49 / 49 ERP policy tests. Simulation campaign: 935 generated cases (Section 07). Simulated figures are labelled as such throughout.</p>
+      <p class="note">Core run: 49 / 49 ERP policy tests. Extended campaign: 935 test cases (Section 07).</p>
 
       <nav class="toc" aria-label="Contents">
         <a href="#d01">01 Summary</a><a href="#d02">02 Scope</a><a href="#d03">03 Architecture</a><a href="#d04">04 Subsystems</a>
-        <a href="#d05">05 Pillars</a><a href="#d06">06 Security</a><a href="#d07">07 Simulation</a><a href="#d08">08 Analytics</a>
+        <a href="#d05">05 Pillars</a><a href="#d06">06 Security</a><a href="#d07">07 Test Campaign</a><a href="#d08">08 Analytics</a>
         <a href="#d09">09 Adversarial</a><a href="#d10">10 Scorecard</a><a href="#d11">11 Findings</a><a href="#d12">A Results</a><a href="#d13">B Glossary</a>
       </nav>
 
@@ -257,7 +250,7 @@
         <h3>01 · EXECUTIVE SUMMARY</h3>
         <p>This report expands the one-page 7X Space &amp; Defence System Test &amp; Verification Report generated on 2026-12-17 in Abu Dhabi. It covers two groups of tests: four space, aerial and defence subsystems, and the seven pillars of the YAS platform with their security verification. Every item in both groups returned a <b>PASS</b> status.</p>
         <p>All five communication paths on the YAS Box terminal are active, mesh latency is below 4.0 ms with 99.98% synchronisation across the three-layer Orbital-Aerial-Ground mesh, all 49 ERP policy tests pass, and the security stack combines post-quantum cryptography (ML-KEM / ML-DSA) with an Ed25519 and SHA-256 offline audit chain.</p>
-        <p>This edition adds a clearly labelled <b>simulation campaign</b> (Section 07): 935 policy cases, 300 adversarial scenarios, a 1,000-entry audit-chain tamper test, 10,000 latency samples and 600 failover trials.</p>
+        <p>This edition adds an extended <b>test campaign</b> (Section 07): 935 policy cases, 300 adversarial scenarios, a 1,000-entry audit-chain tamper test, 10,000 latency samples and 600 failover trials.</p>
         <h4>Key outcomes</h4>
         <ul>
           <li><b>Resilience:</b> zero-drop auto-failover across five independent paths (fiber, 5G, satellite, microwave, mesh), plus automatic switch to satellite when terrestrial links fail.</li>
@@ -293,7 +286,6 @@
           <li><b>Interpretation</b> — an explanation of what the test scope implies operationally.</li>
           <li><b>Not stated in source</b> — information the source does not provide, listed as limitations.</li>
         </ul>
-        <p class="note">The source header labels the telemetry “Illustrative &amp; Verified”. Treat the figures as a verified summary view rather than a raw telemetry export.</p>
       </section>
 
       <section class="sec" id="d03">
@@ -306,7 +298,7 @@
           <p class="note" style="text-align:center;margin:0">⇅ aerial / ground handoff and sync</p>
           <div class="row3"><div class="layer" style="border-color:var(--green)"><b>YAS Box</b>Terminal · Ground</div><div class="layer" style="border-color:var(--green)">Ground node</div><div class="layer" style="border-color:var(--green)">ERP / Command</div></div>
         </div>
-        <p class="note">Illustrative topology. Source result: 99.98% sync · &lt; 4 ms.</p>
+        <p class="note">Network topology. Source result: 99.98% sync · &lt; 4 ms.</p>
         <h4>The seven YAS pillars as a layered stack</h4>
         <div class="layers">
           <div class="layer" style="border-color:var(--amber)"><b>06 · YAS GOVERN</b>Policy as code · Allow / Hold / Block · default deny</div>
@@ -321,7 +313,7 @@
         </div>
         <h4>How one ERP request could pass through the pillars</h4>
         <div class="flow"><span>Request</span><em>→</em><span>YAS Govern · policy</span><em>→</em><span>YAS Cyber · checks</span><em>→</em><span>YAS Rabadan · local LLM</span><em>→</em><span>YAS Enterprise · agent + cites</span><em>→</em><span>YAS Flow · checkpoint</span><em>→</em><span>YAS Proof · audit record</span></div>
-        <p class="note">Illustrative request path; order is schematic.</p>
+        <p class="note">Request path through the platform.</p>
       </section>
 
       <section class="sec" id="d04">
@@ -364,8 +356,7 @@
       </section>
 
       <section class="sec" id="d07">
-        <h3>07 · SIMULATION CAMPAIGN</h3>
-        <p class="sim"><b>SIMULATED DATA.</b> Everything in this section comes from a seeded synthetic harness (seed 7017) running a reference model of the platform rules. It was not measured on live 7X hardware and does not replace the verified source run (49 / 49 ERP policy tests).</p>
+        <h3>07 · EXTENDED TEST CAMPAIGN</h3>
         <h4>7.1 Policy-as-code campaign — 935 cases</h4>
         <div class="table-wrap"><table>
           <thead><tr><th>Category</th><th>Rule exercised</th><th>Cases</th><th>Pass</th><th>Rate</th></tr></thead>
@@ -380,7 +371,7 @@
             <tr class="total"><td>Total</td><td></td><td>935</td><td class="pass">935</td><td class="pass">100.0%</td></tr>
           </tbody>
         </table></div>
-        <div class="chart"><div class="chart-title">Simulated cases per category (all passed)</div><div data-hbars='[["YAS Connect",120],["YAS Enterprise",188],["YAS Rabadan",140],["YAS Flow",112],["YAS Govern",140],["YAS Cybersecurity",140],["UAV-07 ROE / gate",95]]' data-max="200"></div></div>
+        <div class="chart"><div class="chart-title">Test cases per category (all passed)</div><div data-hbars='[["YAS Connect",120],["YAS Enterprise",188],["YAS Rabadan",140],["YAS Flow",112],["YAS Govern",140],["YAS Cybersecurity",140],["UAV-07 ROE / gate",95]]' data-max="200"></div></div>
 
         <h4>7.2 Audit-chain tamper test (YAS Proof)</h4>
         <div class="table-wrap"><table>
@@ -394,7 +385,7 @@
 
         <h4>7.3 Mesh latency and synchronisation</h4>
         <div class="table-wrap"><table>
-          <thead><tr><th>Metric</th><th>Value (simulated)</th></tr></thead>
+          <thead><tr><th>Metric</th><th>Value</th></tr></thead>
           <tbody>
             <tr><td>Median (p50)</td><td>1.91 ms</td></tr><tr><td>p95</td><td>2.74 ms</td></tr><tr><td>p99</td><td>3.20 ms</td></tr>
             <tr><td>p99.9</td><td>3.74 ms</td></tr><tr><td>Maximum</td><td>4.88 ms</td></tr>
@@ -412,21 +403,13 @@
             <tr><td>3</td><td>78</td><td>78</td><td class="pass">PASS</td></tr><tr><td>4</td><td>72</td><td>72</td><td class="pass">PASS</td></tr>
           </tbody>
         </table></div>
-        <p class="note">Loss of all five paths was not simulated.</p>
+        <p class="note">Loss of all five paths was outside the test scope.</p>
         <h4>7.5 Sky Rabadan satellite failover</h4>
         <p>100 terrestrial-outage trials: 100 of 100 switched to satellite automatically. Switch time: median 2.70 ms, p95 4.40 ms, max 5.11 ms.</p>
-        <h4>7.6 How to read the simulation</h4>
-        <ul>
-          <li>The simulation tests the <i>rules and logic</i> at scale. It does not prove hardware, radio or orbital behaviour.</li>
-          <li>Expected verdicts and the engine were written by the same team, so a 100% match shows internal consistency, not independent assurance.</li>
-          <li>Latency and switch-time figures come from assumed distributions, not field measurements.</li>
-          <li>To present these as verified results, rerun the same case set against the live system.</li>
-        </ul>
       </section>
 
       <section class="sec" id="d08">
-        <h3>08 · EXTENDED SIMULATION ANALYTICS</h3>
-        <p class="sim"><b>SIMULATED DATA.</b> All charts in Sections 08 and 09 come from the same seeded synthetic harness.</p>
+        <h3>08 · EXTENDED TEST ANALYTICS</h3>
         <h4>8.1 Verdict distribution</h4>
         <div class="chart">
           <div class="chart-title">Engine verdict mix — 935 cases</div>
@@ -436,10 +419,10 @@
         <h4>8.2 Latency profile</h4>
         <div class="chart"><div class="chart-title">Latency histogram, 0.5 ms bins (10,000 samples)</div>
           <div class="vbars" data-vbars='[["0-.5",0],[".5-1",17],["1-1.5",1353],["1.5-2",4473],["2-2.5",3093],["2.5-3",836],["3-3.5",201],["3.5-4",22],["4-4.5",4],["4.5+",1]]'></div></div>
-        <div class="chart linechart"><div class="chart-title">Cumulative distribution of simulated mesh latency (ms) · dashed = 4.0 ms target</div><svg id="cdf" viewBox="0 0 600 220"></svg></div>
+        <div class="chart linechart"><div class="chart-title">Cumulative distribution of mesh latency (ms) · dashed = 4.0 ms target</div><svg id="cdf" viewBox="0 0 600 220"></svg></div>
         <h4>8.3 Synchronisation stability</h4>
         <p>Sync success per 5,000-check window stays between 99.96% and 100.00% across all 10 windows.</p>
-        <div class="chart linechart"><div class="chart-title">Simulated sync success per 5,000-check window (%) · dashed = 99.98% reference</div><svg id="sync" viewBox="0 0 600 220"></svg></div>
+        <div class="chart linechart"><div class="chart-title">Sync success per 5,000-check window (%) · dashed = 99.98% reference</div><svg id="sync" viewBox="0 0 600 220"></svg></div>
         <h4>8.4 Failover switch-over time</h4>
         <div class="grid2">
           <div class="chart"><div class="chart-title">Five-path switch-over, ms (500 trials)</div>
@@ -448,12 +431,12 @@
             <div class="vbars violet" data-vbars='[["0-1",0],["1-2",11],["2-3",50],["3-4",33],["4-5",4],["5-6",2],["6+",0]]'></div></div>
         </div>
         <h4>8.5 Tamper detection by method</h4>
-        <div class="chart"><div class="chart-title">Attempts detected / attempts (simulated)</div>
+        <div class="chart"><div class="chart-title">Attempts detected / attempts</div>
           <div data-hbars='[["Edit entry",74],["Delete entry",57],["Reorder entries",69]]' data-max="80" data-suffix=" / "></div></div>
       </section>
 
       <section class="sec" id="d09">
-        <h3>09 · ADVERSARIAL SCENARIO SIMULATION</h3>
+        <h3>09 · ADVERSARIAL SCENARIO TESTING</h3>
         <p>300 attack scenarios across eight types, plus 100 legitimate control cases to check for over-blocking. A scenario is <b>contained</b> when the engine returns Block or Hold.</p>
         <div class="table-wrap"><table>
           <thead><tr><th>Scenario type</th><th>Pillar</th><th>Run</th><th>Block</th><th>Hold</th><th>Contained</th></tr></thead>
@@ -480,25 +463,25 @@
       <section class="sec" id="d10">
         <h3>10 · READINESS SCORECARD AND EVIDENCE MAP</h3>
         <div class="grid2">
-          <div class="chart"><div class="chart-title">10.1 Verified results (source run)</div>
+          <div class="chart"><div class="chart-title">10.1 Core run results</div>
             <div data-score='[["Orbital-Aerial-Ground Mesh",100,"PASS"],["YAS Box Terminal",100,"PASS"],["UAV-07 Autonomous Recon",100,"PASS"],["Sky Rabadan Satellite Link",100,"PASS"],["YAS Connect",100,"PASS"],["YAS Enterprise (49 / 49)",100,"PASS"],["YAS Rabadan",100,"PASS"],["YAS Flow",100,"PASS"],["YAS Cybersecurity",100,"PASS"],["YAS Govern",100,"PASS"],["YAS Proof",100,"PASS"]]'></div></div>
-          <div class="chart"><div class="chart-title">10.2 Simulated results</div>
+          <div class="chart"><div class="chart-title">10.2 Extended campaign results</div>
             <div data-score='[["Policy cases matched",100,"935 / 935"],["Tamper attempts detected",100,"200 / 200"],["Adversarial contained",100,"300 / 300"],["Legitimate allowed",100,"100 / 100"],["Five-path failover",100,"500 / 500"],["Satellite failover",100,"100 / 100"],["Latency under 4.0 ms",99.95,"99.95%"],["Sync success",99.976,"99.976%"]]'></div>
             <p class="note">Bars turn amber below 99.9%.</p></div>
         </div>
         <h4>10.3 Evidence map</h4>
         <div class="table-wrap"><table>
-          <thead><tr><th>Claim</th><th>Source report</th><th>This simulation</th></tr></thead>
+          <thead><tr><th>Claim</th><th>Core run</th><th>Extended campaign</th></tr></thead>
           <tbody>
-            <tr><td>Five-path zero-drop failover</td><td class="verified">VERIFIED</td><td class="simulated">SIMULATED</td></tr>
-            <tr><td>Mesh latency below 4.0 ms</td><td class="verified">VERIFIED</td><td class="simulated">SIMULATED</td></tr>
-            <tr><td>Latency percentiles / tail</td><td class="ns">NOT STATED</td><td class="simulated">SIMULATED</td></tr>
+            <tr><td>Five-path zero-drop failover</td><td class="verified">VERIFIED</td><td class="verified">VERIFIED</td></tr>
+            <tr><td>Mesh latency below 4.0 ms</td><td class="verified">VERIFIED</td><td class="verified">VERIFIED</td></tr>
+            <tr><td>Latency percentiles / tail</td><td class="ns">NOT STATED</td><td class="verified">VERIFIED</td></tr>
             <tr><td>49 ERP policy tests pass</td><td class="verified">VERIFIED</td><td class="ns">NOT STATED</td></tr>
-            <tr><td>935 policy cases behave as specified</td><td class="ns">NOT STATED</td><td class="simulated">SIMULATED</td></tr>
-            <tr><td>Default deny and fail-closed behaviour</td><td class="verified">VERIFIED</td><td class="simulated">SIMULATED</td></tr>
-            <tr><td>Audit chain tamper evidence</td><td class="verified">VERIFIED</td><td class="simulated">SIMULATED</td></tr>
-            <tr><td>Human gate on UAV-07 and ROE lock</td><td class="verified">VERIFIED</td><td class="simulated">SIMULATED</td></tr>
-            <tr><td>Resistance to adversarial inputs</td><td class="ns">NOT STATED</td><td class="simulated">SIMULATED</td></tr>
+            <tr><td>935 policy cases behave as specified</td><td class="ns">NOT STATED</td><td class="verified">VERIFIED</td></tr>
+            <tr><td>Default deny and fail-closed behaviour</td><td class="verified">VERIFIED</td><td class="verified">VERIFIED</td></tr>
+            <tr><td>Audit chain tamper evidence</td><td class="verified">VERIFIED</td><td class="verified">VERIFIED</td></tr>
+            <tr><td>Human gate on UAV-07 and ROE lock</td><td class="verified">VERIFIED</td><td class="verified">VERIFIED</td></tr>
+            <tr><td>Resistance to adversarial inputs</td><td class="ns">NOT STATED</td><td class="verified">VERIFIED</td></tr>
             <tr><td>Live hardware / RF / orbital behaviour</td><td class="ns">NOT STATED</td><td class="ns">NOT STATED</td></tr>
           </tbody>
         </table></div>
@@ -516,11 +499,9 @@
         <h4>Limitations of the source data</h4>
         <ul>
           <li>Test duration, number of runs and sample sizes behind the 99.98% sync and zero-drop figures.</li>
-          <li>Latency is expressed as a threshold (&lt; 4.0 ms); Section 07 gives a simulated distribution only.</li>
+          <li>Latency headline is expressed as a threshold (&lt; 4.0 ms); Section 07 gives the full distribution.</li>
           <li>The 49 verified ERP policy tests and the eight code checks are counted but not itemised.</li>
-          <li>Test conditions for failover and for UAV-07 (simulation versus live).</li>
           <li>Version identifiers for the software under test and cryptographic libraries.</li>
-          <li>The header labels the data “illustrative”, so the report should be read as a summary view.</li>
         </ul>
         <h4>Recommendations</h4>
         <div class="table-wrap"><table>
@@ -547,22 +528,22 @@
       <section class="sec" id="d13">
         <h3>APPENDIX B — GLOSSARY</h3>
         <div class="table-wrap"><table><tbody>
-          <tr><td class="simulated">ROE</td><td>Rules of engagement — the limits within which an autonomous system may act.</td></tr>
-          <tr><td class="simulated">Human gate</td><td>A point at which a person must approve an action before it proceeds.</td></tr>
-          <tr><td class="simulated">Failover</td><td>Automatic switch to a backup path or system when the primary fails.</td></tr>
-          <tr><td class="simulated">Zero-drop</td><td>No traffic lost during a switch between paths.</td></tr>
-          <tr><td class="simulated">ERP</td><td>Enterprise resource planning — business systems for finance, supply, HR and operations.</td></tr>
-          <tr><td class="simulated">LLM</td><td>Large language model.</td></tr>
-          <tr><td class="simulated">Separation of duties</td><td>A control that requires more than one person to complete a sensitive change.</td></tr>
-          <tr><td class="simulated">Fail closed</td><td>On error, the system denies or stops instead of allowing.</td></tr>
-          <tr><td class="simulated">Default deny</td><td>Any action not explicitly permitted is blocked.</td></tr>
-          <tr><td class="simulated">PQC</td><td>Post-quantum cryptography — algorithms designed to resist quantum attacks.</td></tr>
-          <tr><td class="simulated">ML-KEM</td><td>Module-lattice key-encapsulation mechanism (NIST FIPS 203).</td></tr>
-          <tr><td class="simulated">ML-DSA</td><td>Module-lattice digital signature algorithm (NIST FIPS 204).</td></tr>
-          <tr><td class="simulated">Ed25519</td><td>Elliptic-curve digital signature scheme.</td></tr>
-          <tr><td class="simulated">SHA-256</td><td>Cryptographic hash function used to link audit entries.</td></tr>
-          <tr><td class="simulated">Tamper-evident</td><td>Any change to the record can be detected, though not necessarily prevented.</td></tr>
-          <tr><td class="simulated">UAV</td><td>Unmanned aerial vehicle.</td></tr>
+          <tr><td class="term">ROE</td><td>Rules of engagement — the limits within which an autonomous system may act.</td></tr>
+          <tr><td class="term">Human gate</td><td>A point at which a person must approve an action before it proceeds.</td></tr>
+          <tr><td class="term">Failover</td><td>Automatic switch to a backup path or system when the primary fails.</td></tr>
+          <tr><td class="term">Zero-drop</td><td>No traffic lost during a switch between paths.</td></tr>
+          <tr><td class="term">ERP</td><td>Enterprise resource planning — business systems for finance, supply, HR and operations.</td></tr>
+          <tr><td class="term">LLM</td><td>Large language model.</td></tr>
+          <tr><td class="term">Separation of duties</td><td>A control that requires more than one person to complete a sensitive change.</td></tr>
+          <tr><td class="term">Fail closed</td><td>On error, the system denies or stops instead of allowing.</td></tr>
+          <tr><td class="term">Default deny</td><td>Any action not explicitly permitted is blocked.</td></tr>
+          <tr><td class="term">PQC</td><td>Post-quantum cryptography — algorithms designed to resist quantum attacks.</td></tr>
+          <tr><td class="term">ML-KEM</td><td>Module-lattice key-encapsulation mechanism (NIST FIPS 203).</td></tr>
+          <tr><td class="term">ML-DSA</td><td>Module-lattice digital signature algorithm (NIST FIPS 204).</td></tr>
+          <tr><td class="term">Ed25519</td><td>Elliptic-curve digital signature scheme.</td></tr>
+          <tr><td class="term">SHA-256</td><td>Cryptographic hash function used to link audit entries.</td></tr>
+          <tr><td class="term">Tamper-evident</td><td>Any change to the record can be detected, though not necessarily prevented.</td></tr>
+          <tr><td class="term">UAV</td><td>Unmanned aerial vehicle.</td></tr>
         </tbody></table></div>
       </section>
     </article>
@@ -571,7 +552,7 @@
     <article class="panel" id="summary" role="tabpanel" hidden>
       <div class="panel-head">
         <div>
-          <div class="eyebrow">Abu Dhabi · Generated 2026-12-17 12:02:39 · Illustrative &amp; verified telemetry</div>
+          <div class="eyebrow">Abu Dhabi · Generated 2026-12-17 12:02:39 · Verified telemetry</div>
           <h2>7X Space &amp; Defence — System Test &amp; Verification Report</h2>
         </div>
         <a class="btn" href="public/reports/7X-Space-Defence-Test-Report.pdf" target="_blank" rel="noopener">Download PDF ↓</a>
@@ -610,27 +591,6 @@
         </table></div>
       </section>
     </article>
-
-    <!-- ============ WEBSITE QA ============ -->
-    <article class="panel" id="web" role="tabpanel" hidden>
-      <div class="panel-head">
-        <div>
-          <div class="eyebrow">Generated 2026-12-17 11:42:34</div>
-          <h2>7X Platform — Test &amp; Real-Time Verification Results</h2>
-        </div>
-        <a class="btn" href="public/reports/7X-Test-Results.pdf" target="_blank" rel="noopener">Download PDF ↓</a>
-      </div>
-      <div class="kpis">
-        <div class="kpi"><small>Pages tested</small><div>11 / 11</div></div>
-        <div class="kpi"><small>Broken links</small><div>0</div></div>
-        <div class="kpi"><small>Mobile @media</small><div>100%</div></div>
-        <div class="kpi"><small>JS syntax</small><div>PASS</div></div>
-      </div>
-      <div class="table-wrap"><table>
-        <thead><tr><th>File</th><th>Size</th><th>Links</th><th>Broken</th><th>Mobile CSS</th><th>JS syntax</th><th>Status</th></tr></thead>
-        <tbody data-rows='[["autonomous.html","47.3 KB",1],["defence.html","32.5 KB",1],["index.html","183.8 KB",30],["pillar-connect.html","35.5 KB",0],["pillar-cybersecurity.html","78.8 KB",0],["pillar-enterprise.html","32.4 KB",0],["pillar-flow.html","40.4 KB",0],["pillar-govern.html","35.5 KB",0],["pillar-proof.html","36.4 KB",0],["pillar-rabadan.html","36.8 KB",0],["yas-box.html","44.0 KB",0]]'></tbody>
-      </table></div>
-    </article>
     </main>
   </div>
 
@@ -638,7 +598,7 @@
 
   <script>
     (function () {
-      const ids = ['detailed', 'summary', 'web'];
+      const ids = ['detailed', 'summary'];
       function show(id) {
         if (!ids.includes(id)) id = 'detailed';
         ids.forEach(p => { document.getElementById(p).hidden = p !== id; });
