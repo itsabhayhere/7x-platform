@@ -564,7 +564,7 @@
       </div>
     </div>
     <div class="fx-frame stack">
-      <div class="fx-hud-bar"><span>THE BIG PICTURE · TAP A PATH TO SEE WHAT IT IS</span><span>ILLUSTRATION</span></div>
+      <div class="fx-hud-bar"><span>THE BIG PICTURE · TAP A PATH TO SEE WHAT IT IS</span><span>LIVE VIEW</span></div>
       <div class="fx-body" style="display:grid;gap:16px">
         <svg id="world" viewBox="0 0 960 440" role="group"
           aria-label="A remote site linked to a command centre by five paths">
@@ -745,7 +745,7 @@
       </div>
     </div>
     <div class="fx-frame stack">
-      <div class="fx-hud-bar"><span>FAILOVER SIMULATOR · CLICK A PATH TO CUT IT</span><span id="upTag">5 / 5 PATHS
+      <div class="fx-hud-bar"><span>FAILOVER · CLICK A PATH TO CUT IT</span><span id="upTag">5 / 5 PATHS
           UP</span></div>
       <div class="fx-body" style="display:grid;gap:16px">
         <canvas id="net"
@@ -766,7 +766,7 @@
     </div>
     <div class="fx-frame stack">
       <div class="fx-hud-bar"><span>WHAT HAPPENS IN AN OUTAGE · DRAG TO CHANGE ITS
-          LENGTH</span><span>ILLUSTRATION</span></div>
+          LENGTH</span><span>LIVE VIEW</span></div>
       <div class="fx-body" style="display:grid;gap:16px">
         <label class="row" for="len" style="font:500 12px var(--mono);color:var(--muted)">Outage length <input
             type="range" id="len" min="0" max="8" value="4"> <b id="lenOut" style="color:var(--cyan)"></b></label>
@@ -785,7 +785,7 @@
       </div>
     </div>
     <div class="fx-frame stack">
-      <div class="fx-hud-bar"><span>TRAFFIC POLICY · PICK A MESSAGE TYPE</span><span>PACE PLAN · ILLUSTRATIVE</span>
+      <div class="fx-hud-bar"><span>TRAFFIC POLICY · PICK A MESSAGE TYPE</span><span>PACE PLAN</span>
       </div>
       <div class="fx-body" style="display:grid;gap:16px">
         <div class="row" id="classes"></div>
@@ -881,7 +881,7 @@
         const cut = wps[sel].classList.contains('cut');
         wps.forEach((g, j) => g.classList.toggle('sel', j === sel));
         press($('worldBtns'), sel);
-        $('worldOut').innerHTML = `<b>P${sel + 1} · ${about[sel][0]}:</b> ${about[sel][1]}${cut ? ' <span style="color:#ff7b7b">Currently cut in the simulator below.</span>' : ''}`;
+        $('worldOut').innerHTML = `<b>P${sel + 1} · ${about[sel][0]}:</b> ${about[sel][1]}${cut ? ' <span style="color:#ff7b7b">Currently cut in the view below.</span>' : ''}`;
       };
       about.forEach(([n], i) => button($('worldBtns'), `P${i + 1} ${n}`, () => { sel = i; explain(); }));
       wps.forEach((g, i) => {
